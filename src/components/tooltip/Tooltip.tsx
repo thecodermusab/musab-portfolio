@@ -1,4 +1,4 @@
-import { forwardRef, useState, type ReactNode } from 'react';
+import { forwardRef, useState, useId, type ReactNode } from 'react';
 import './Tooltip.css';
 
 interface TooltipProps {
@@ -11,20 +11,29 @@ interface TooltipProps {
 const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
   ({ text, position = 'top', children, className = '' }, ref) => {
     const [visible, setVisible] = useState(false);
+    const bubbleId = useId();
+
+    const show = () => setVisible(true);
+    const hide = () => setVisible(false);
 
     return (
       <div
         ref={ref}
         className={`tooltip-wrapper ${className}`}
-        onMouseEnter={() => setVisible(true)}
-        onMouseLeave={() => setVisible(false)}
+        aria-describedby={bubbleId}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
       >
         {children}
-        {visible && (
-          <span className={`tooltip-bubble tooltip-${position}`} role="tooltip">
-            {text}
-          </span>
-        )}
+        <span
+          id={bubbleId}
+          role="tooltip"
+          className={`tooltip-bubble tooltip-${position}${visible ? ' tooltip-visible' : ''}`}
+        >
+          {text}
+        </span>
       </div>
     );
   },
