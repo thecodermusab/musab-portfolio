@@ -63,6 +63,8 @@
   margin-bottom: var(--space-2);
 }
 
+/* The global reset in index.css strips list markers; blog prose needs them back,
+   since an ordered list without numbers loses the meaning of its sequence. */
 .blog-list {
   padding-left: var(--space-10);
   display: flex;
@@ -70,6 +72,20 @@
   gap: var(--space-3);
   color: var(--text-secondary);
   margin-bottom: var(--space-8);
+}
+
+ol.blog-list {
+  list-style: decimal;
+}
+
+ul.blog-list {
+  list-style: disc;
+}
+
+.blog-list li {
+  /* display:flex on the parent removes the marker box from list items,
+     so restore list-item display on the children. */
+  display: list-item;
 }
 
 .blog-image {
@@ -80,6 +96,15 @@
   display: flex;
   gap: var(--space-6);
   margin-bottom: var(--space-8);
+}
+.blog-images-row .blog-image {
+  /* Without an explicit min-width, a replaced element's flex auto-minimum is
+     clamped to its max-width (100% of the row), not its available share of
+     the row — so two images refuse to shrink below full-row width each and
+     blow out the row (and the page) horizontally. flex:1 1 0 splits the row
+     evenly; min-width:0 lets each image shrink below that floor. */
+  flex: 1 1 0;
+  min-width: 0;
 }
 .blog-emoji {
   display: inline-block;

@@ -6,11 +6,15 @@ import {
   BlogParagraph,
   WhiteBoldHighlight,
   NormalHighlight,
+  CustomColorHighlight,
   BlogTip,
   BlogWarn,
   BlogDontDo,
   BlogOrderedList,
   BlogUnorderedList,
+  BlogImage,
+  BlogImages,
+  BlogEmoji,
   BlogTerminal,
   BlogCodeBlock,
   BlogTextLine,
@@ -43,6 +47,11 @@ function HowIPlanBeforeIBuild() {
         ]}
       />
 
+      <BlogParagraph>
+        Here's a snapshot of a project I built by following exactly that checklist:
+      </BlogParagraph>
+      <BlogImage src="/images/projects/memoryos.png" alt="Screenshot of the MemoryOS project dashboard" />
+
       <BlogHeader>2. Set up the project</BlogHeader>
       <BlogTerminal commands={['pnpm create vite@latest my-app -- --template react-ts', 'cd my-app', 'pnpm install']} title="Getting Started" />
 
@@ -57,12 +66,28 @@ function HowIPlanBeforeIBuild() {
         language="JSON"
       />
 
+      <BlogParagraph>
+        A couple of other projects that started from the same{' '}
+        <CustomColorHighlight color="var(--accent-green-surface)">small first step</CustomColorHighlight>:
+      </BlogParagraph>
+      <BlogImages
+        images={[
+          { src: '/images/projects/devboard.png', alt: 'Screenshot of the DevBoard project' },
+          { src: '/images/projects/pyautomate.png', alt: 'Screenshot of the PyAutomate project' },
+        ]}
+      />
+
       <BlogHeader>3. Know what to avoid</BlogHeader>
       <BlogDontDo>Don't add a feature "because it might be useful later." That's how scope creep starts.</BlogDontDo>
 
       <BlogUnorderedList items={['Skip abstractions until you have 3 real use cases.', 'Skip config until you have 2 real environments.']} />
 
       <BlogTextLine icon={<HiOutlineRocketLaunch />}>That's it — plan small, build small, ship.</BlogTextLine>
+
+      <BlogParagraph>
+        <BlogEmoji src="/images/profile/avatar.png" alt="Author avatar" size="small" /> That's me — still following this
+        exact checklist today.
+      </BlogParagraph>
 
       <BlogParagraph>
         Read more about the stack this site is built with on{' '}
