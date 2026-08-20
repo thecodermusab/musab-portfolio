@@ -9,6 +9,7 @@ import { lazyWithDelay } from './utils/lazyWithDelay';
 const Home = lazyWithDelay(() => import('./pages/home/Home'));
 const ProjectsLayout = lazyWithDelay(() => import('./pages/ProjectsLayout'));
 const BlogLayout = lazyWithDelay(() => import('./pages/blogs/BlogLayout'));
+const HowIPlanBeforeIBuild = lazyWithDelay(() => import('./pages/blogs/HowIPlanBeforeIBuild'));
 const UsesLayout = lazyWithDelay(() => import('./pages/uses/UsesLayout'));
 const ResumeLayout = lazyWithDelay(() => import('./pages/resume/ResumeLayout'));
 const PageNotFound = lazyWithDelay(() => import('./pages/notFound/PageNotFound'));
@@ -24,6 +25,7 @@ function App() {
             <Route path="/home" element={<Home />} />
             <Route path="/projects" element={<ProjectsLayout />} />
             <Route path="/blogs" element={<BlogLayout />} />
+            <Route path="/blogs/how-i-plan-before-i-build" element={<HowIPlanBeforeIBuild />} />
             <Route path="/uses" element={<UsesLayout />} />
             <Route path="/resume" element={<ResumeLayout />} />
             <Route path="*" element={<PageNotFound />} />

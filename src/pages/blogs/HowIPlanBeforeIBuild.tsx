@@ -1,0 +1,85 @@
+import BlogLayoutContainer from '../../components/blogs/BlogLayoutContainer';
+import {
+  BlogTitle,
+  BlogHeader,
+  BlogDesc,
+  BlogParagraph,
+  WhiteBoldHighlight,
+  NormalHighlight,
+  BlogTip,
+  BlogWarn,
+  BlogDontDo,
+  BlogOrderedList,
+  BlogUnorderedList,
+  BlogTerminal,
+  BlogCodeBlock,
+  BlogTextLine,
+  BlogLink,
+  BlogButton,
+  BlogButtonsContainer,
+  BlogAuthor,
+} from '../../components/blogs/components';
+import { HiOutlineRocketLaunch } from 'react-icons/hi2';
+
+function HowIPlanBeforeIBuild() {
+  return (
+    <BlogLayoutContainer>
+      <BlogTitle>How I Plan Before I Build</BlogTitle>
+      <BlogDesc>A short test post that exercises every component in this blog system.</BlogDesc>
+
+      <BlogParagraph>
+        Before writing a line of code, I like to <WhiteBoldHighlight>write the plan down</WhiteBoldHighlight> — even a
+        rough one. It turns a vague idea into a <NormalHighlight>checklist</NormalHighlight> I can actually work through.
+      </BlogParagraph>
+
+      <BlogHeader>1. Start small</BlogHeader>
+      <BlogTip title="Pro tip">Ship the smallest version that proves the idea works, then iterate.</BlogTip>
+
+      <BlogOrderedList
+        items={[
+          'Write down the core user flow in one sentence.',
+          'List the two or three screens or endpoints that flow needs.',
+          'Build only those.',
+        ]}
+      />
+
+      <BlogHeader>2. Set up the project</BlogHeader>
+      <BlogTerminal commands={['pnpm create vite@latest my-app -- --template react-ts', 'cd my-app', 'pnpm install']} title="Getting Started" />
+
+      <BlogWarn title="Watch out">Don't reach for a database or auth provider before you've validated the idea.</BlogWarn>
+
+      <BlogCodeBlock
+        code={`{
+  "status": "ok",
+  "message": "plan before you build"
+}`}
+        filename="response.json"
+        language="JSON"
+      />
+
+      <BlogHeader>3. Know what to avoid</BlogHeader>
+      <BlogDontDo>Don't add a feature "because it might be useful later." That's how scope creep starts.</BlogDontDo>
+
+      <BlogUnorderedList items={['Skip abstractions until you have 3 real use cases.', 'Skip config until you have 2 real environments.']} />
+
+      <BlogTextLine icon={<HiOutlineRocketLaunch />}>That's it — plan small, build small, ship.</BlogTextLine>
+
+      <BlogParagraph>
+        Read more about the stack this site is built with on{' '}
+        <BlogLink href="https://vitejs.dev" external>
+          Vite's docs
+        </BlogLink>
+        .
+      </BlogParagraph>
+
+      <BlogButtonsContainer>
+        <BlogButton href="/projects">See my projects</BlogButton>
+        <BlogButton href="mailto:hello.muscab@gmail.com">Get in touch</BlogButton>
+      </BlogButtonsContainer>
+
+      <BlogAuthor>Thanks for reading — this was a test post to shake out the blog component system.</BlogAuthor>
+    </BlogLayoutContainer>
+  );
+}
+
+export default HowIPlanBeforeIBuild;
