@@ -4,6 +4,7 @@ import { HiOutlineQrCode, HiOutlineEnvelope } from 'react-icons/hi2';
 import { profile } from '../../data/profile';
 import { userImages } from '../../data/images';
 import { socialLinks } from '../../data/socialLinks';
+import { resolveIcon } from '../../data/iconRegistry';
 import { getTodaysDecoration } from '../../utils/ImageDecoration';
 import Tooltip from '../tooltip/Tooltip';
 import './HeroSection.css';
@@ -70,18 +71,21 @@ function HeroSection() {
         </a>
         {socialLinks
           .filter((s) => s.name !== 'Email')
-          .map((s) => (
-            <a
-              key={s.name}
-              className="hero-icon-btn"
-              href={s.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={s.name}
-            >
-              {s.icon}
-            </a>
-          ))}
+          .map((s) => {
+            const Icon = resolveIcon(s.icon);
+            return (
+              <a
+                key={s.name}
+                className="hero-icon-btn"
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.name}
+              >
+                <Icon />
+              </a>
+            );
+          })}
         <FaLinkedin
           className="hero-icon-inactive"
           title="LinkedIn — coming soon"

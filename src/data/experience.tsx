@@ -1,5 +1,10 @@
-import type { ReactNode } from 'react';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import type { IconName } from './iconRegistry';
+
+export interface ExperienceLink {
+  url: string;
+  icon: IconName;
+  label: string;
+}
 
 export interface ExperienceEntry {
   company: string;
@@ -8,7 +13,7 @@ export interface ExperienceEntry {
   status: 'present' | 'past' | 'future';
   logoUrl: string;
   description: string[];
-  links?: { url: string; icon: ReactNode; label: string }[];
+  links?: ExperienceLink[];
 }
 
 export const experienceEntries: ExperienceEntry[] = [
@@ -25,7 +30,7 @@ export const experienceEntries: ExperienceEntry[] = [
     links: [
       {
         url: 'https://github.com/thecodermusab',
-        icon: <FaExternalLinkAlt />,
+        icon: 'FaExternalLinkAlt',
         label: 'MemoryOS on GitHub',
       },
     ],

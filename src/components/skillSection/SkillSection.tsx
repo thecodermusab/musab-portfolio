@@ -1,5 +1,6 @@
 import SectionTitle from '../sectionTitle/SectionTitle';
 import { technologies, tools, type SkillItem } from '../../data/skills';
+import { resolveIcon } from '../../data/iconRegistry';
 import './SkillSection.css';
 
 function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean }) {
@@ -7,16 +8,19 @@ function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean 
   return (
     <div className="marquee-row">
       <div className={`marquee-track${reverse ? ' marquee-reverse' : ''}`}>
-        {doubled.map((item, i) => (
-          <span
-            key={`${item.name}-${i}`}
-            className="skill-pill"
-            style={{ color: item.color }}
-            aria-hidden={i >= items.length ? true : undefined}
-          >
-            {item.icon} {item.name}
-          </span>
-        ))}
+        {doubled.map((item, i) => {
+          const Icon = resolveIcon(item.icon);
+          return (
+            <span
+              key={`${item.name}-${i}`}
+              className="skill-pill"
+              style={{ color: item.color }}
+              aria-hidden={i >= items.length ? true : undefined}
+            >
+              <Icon /> {item.name}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

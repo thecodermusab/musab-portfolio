@@ -1,4 +1,5 @@
 import { socialLinks } from '../../data/socialLinks';
+import { resolveIcon } from '../../data/iconRegistry';
 import './ContactMe.css';
 
 function ContactMe() {
@@ -10,6 +11,7 @@ function ContactMe() {
         <div className="contact-links">
           {socialLinks.map((link) => {
             const isExternal = !link.url.startsWith('mailto:');
+            const Icon = resolveIcon(link.icon);
             return (
               <a
                 key={link.name}
@@ -18,7 +20,7 @@ function ContactMe() {
                 rel={isExternal ? 'noreferrer' : undefined}
                 className="contact-link"
               >
-                {link.icon} {link.name}
+                <Icon /> {link.name}
               </a>
             );
           })}

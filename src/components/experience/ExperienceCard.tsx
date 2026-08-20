@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
 import { HiChevronDown } from 'react-icons/hi2';
+import { resolveIcon, type IconName } from '../../data/iconRegistry';
 import './Experience.css';
 
 interface ExperienceCardProps {
   logoUrl: string;
   company: string;
-  links?: { url: string; icon: ReactNode; label: string }[];
+  links?: { url: string; icon: IconName; label: string }[];
   status: 'present' | 'past' | 'future';
   role: string;
   dates: string;
@@ -41,18 +41,21 @@ function ExperienceCard({
           <span className={`experience-status experience-status-${status}`}>
             {STATUS_LABEL[status]}
           </span>
-          {links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="experience-link"
-              aria-label={link.label}
-            >
-              {link.icon}
-            </a>
-          ))}
+          {links.map((link) => {
+            const Icon = resolveIcon(link.icon);
+            return (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="experience-link"
+                aria-label={link.label}
+              >
+                <Icon />
+              </a>
+            );
+          })}
         </div>
         <p className="experience-role">{role}</p>
         <button className="experience-toggle" onClick={onToggle} aria-expanded={isExpanded}>
