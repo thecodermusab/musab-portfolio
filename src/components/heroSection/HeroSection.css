@@ -17,10 +17,17 @@
   object-fit: cover;
 }
 
-.hero-qr-toggle {
+/* Tooltip's wrapper is position:relative, so it — not .hero-avatar-wrap — would
+   otherwise become the containing block for anything absolute inside it. Position
+   the wrapper itself so the button lands on the avatar's corner. */
+.hero-avatar-wrap > .tooltip-wrapper {
   position: absolute;
   bottom: -10px;
   right: -10px;
+  z-index: 2;
+}
+
+.hero-qr-toggle {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-full);
@@ -35,6 +42,14 @@
 
 .hero-qr-toggle:hover {
   border-color: var(--border-hover);
+}
+
+.hero-decoration {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 .hero-name {

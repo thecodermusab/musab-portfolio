@@ -26,13 +26,20 @@ function HeroSection() {
         <img
           className="hero-avatar"
           src={showQR ? userImages.profile.qrCode : userImages.profile.avatar}
-          alt={profile.name}
+          alt={showQR ? 'QR code linking to Musab Moahmed’s GitHub profile' : profile.name}
           width={140}
           height={140}
         />
-        <Decoration style={{ position: 'absolute', top: -8, right: -8 }} />
+        <span className="hero-decoration">
+          <Decoration />
+        </span>
         <Tooltip text={showQR ? 'Show photo' : 'Show QR code'}>
-          <button className="hero-qr-toggle" onClick={() => setShowQR((v) => !v)} aria-label="Toggle QR code">
+          <button
+            className="hero-qr-toggle"
+            onClick={() => setShowQR((v) => !v)}
+            aria-label="Toggle QR code"
+            aria-pressed={showQR}
+          >
             <HiOutlineQrCode />
           </button>
         </Tooltip>
