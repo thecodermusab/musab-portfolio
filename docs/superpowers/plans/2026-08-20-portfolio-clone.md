@@ -722,28 +722,32 @@ function ClickSpark({
 }: ClickSparkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sparksRef = useRef<Spark[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // The canvas is fixed at inset:0, so its rendered box IS the viewport. Size the
+    // drawing buffer to the viewport (never to the content wrapper, whose height is
+    // content-driven — that would stretch and displace every spark), and scale by
+    // devicePixelRatio so strokes stay crisp on retina displays.
     const resize = () => {
-      canvas.width = container.clientWidth;
-      canvas.height = container.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    window.addEventListener('resize', resize);
 
     const ease = easeFn(easing);
     let raf = 0;
 
     const draw = (now: number) => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Cleared in CSS pixels because setTransform already applied the DPR scale.
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       sparksRef.current = sparksRef.current.filter((spark) => {
         const elapsed = now - spark.startTime;
         if (elapsed >= duration) return false;
@@ -768,15 +772,14 @@ function ClickSpark({
 
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
+      window.removeEventListener('resize', resize);
     };
   }, [sparkColor, sparkSize, sparkRadius, duration, easing, extraScale]);
 
   const handleClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    // Canvas is fixed to the viewport, so viewport coordinates are canvas coordinates.
+    const x = e.clientX;
+    const y = e.clientY;
     const now = performance.now();
     const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
       x,
@@ -788,12 +791,16 @@ function ClickSpark({
   }, [sparkCount]);
 
   return (
-    <div ref={containerRef} onClick={handleClick} style={{ position: 'relative' }}>
+    <div onClick={handleClick} style={{ position: 'relative' }}>
       <canvas
         ref={canvasRef}
         style={{
           position: 'fixed',
           inset: 0,
+          // Explicit 100% removes any ambiguity about a replaced element's used size
+          // under inset:0, keeping the CSS box exactly one viewport.
+          width: '100%',
+          height: '100%',
           pointerEvents: 'none',
           zIndex: 9999,
         }}
@@ -857,7 +864,9 @@ export default Navbar;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(11, 13, 14, 0.6);
+  /* 60% of the page background, derived from the token rather than hand-decomposed
+     into raw RGB — so a change to --bg-primary carries through here too. */
+  background: color-mix(in srgb, var(--bg-primary) 60%, transparent);
   backdrop-filter: blur(12px);
 }
 
@@ -891,6 +900,9 @@ export default Navbar;
   align-items: center;
   gap: var(--space-3);
   background: var(--bg-surface);
+  /* An explicit border is required for the hover rule below to have anything to
+     change — border-color alone does nothing while border-style defaults to none. */
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
   padding: var(--space-3) var(--space-6);
   font-size: var(--text-base);
@@ -908,7 +920,7 @@ export default Navbar;
 
 @media (max-width: 400px) {
   .navbar-inner {
-    padding: 12px 0;
+    padding: var(--space-6) 0;
   }
 }
 
@@ -1144,13 +1156,29 @@ export default Tooltip;
   transform: translateY(-50%) scale(1);
 }
 
+/* Reduced motion drops only the scale-in, never the centering offset. A blanket
+   `transform: none` on .tooltip-bubble would tie on specificity with each position
+   rule and win on source order, stripping translateX/Y(-50%) and mis-placing the
+   bubble — so each position is restated explicitly here instead. */
 @media (prefers-reduced-motion: reduce) {
   .tooltip-bubble {
     transition: opacity var(--duration-fast) ease;
-    transform: none;
   }
-  .tooltip-bubble.tooltip-visible {
-    transform: none;
+  .tooltip-top,
+  .tooltip-top.tooltip-visible {
+    transform: translateX(-50%);
+  }
+  .tooltip-bottom,
+  .tooltip-bottom.tooltip-visible {
+    transform: translateX(-50%);
+  }
+  .tooltip-left,
+  .tooltip-left.tooltip-visible {
+    transform: translateY(-50%);
+  }
+  .tooltip-right,
+  .tooltip-right.tooltip-visible {
+    transform: translateY(-50%);
   }
 }
 ```
@@ -1274,11 +1302,50 @@ Expected: `public/images/profile/qr-code.png` exists and is a valid PNG. If `npx
 
 - [ ] **Step 3: Create a placeholder resume PDF**
 
+Task 11 embeds this file in an `<iframe>`, so it must be a structurally valid PDF — a
+viewer that refuses to render it would look like a broken page on the live site. Build it
+with a script that computes the stream `/Length` and a real cross-reference table rather
+than hardcoding byte counts by hand.
+
 ```bash
-printf '%%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>endobj\n4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\n5 0 obj<</Length 88>>stream\nBT /F1 24 Tf 72 700 Td (Musab Moahmed - Resume placeholder, replace this file) Tj ET\nendstream\nendobj\ntrailer<</Root 1 0 R>>\n' > public/resume/resume.pdf
+python3 - <<'EOF'
+from pathlib import Path
+
+# 14pt keeps the 52-character line inside the 540pt text column; at 24pt it
+# overflows the page and clips mid-word.
+content = b"BT /F1 14 Tf 72 700 Td (Musab Moahmed - Resume placeholder, replace this file) Tj ET\n"
+
+bodies = [
+    b"<</Type/Catalog/Pages 2 0 R>>",
+    b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+    b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]"
+    b"/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>",
+    b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+    # The trailing newline before `endobj` is appended below; `endstream` must not
+    # run into it, or the object becomes the invalid token `endstreamendobj`.
+    b"<</Length %d>>stream\n" % len(content) + content + b"endstream\n",
+]
+
+out = bytearray(b"%PDF-1.4\n")
+offsets = []
+for num, body in enumerate(bodies, start=1):
+    offsets.append(len(out))
+    out += b"%d 0 obj" % num + body + b"endobj\n"
+
+xref_pos = len(out)
+size = len(bodies) + 1
+out += b"xref\n0 %d\n" % size
+out += b"0000000000 65535 f \n"
+for off in offsets:
+    out += b"%010d 00000 n \n" % off
+out += b"trailer<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%EOF\n" % (size, xref_pos)
+
+Path("public/resume/resume.pdf").write_bytes(bytes(out))
+EOF
 ```
 
-Expected: `public/resume/resume.pdf` opens in a PDF viewer showing the placeholder line.
+Verify it actually opens: `python3 -c "import sys;d=open('public/resume/resume.pdf','rb').read();assert d.startswith(b'%PDF-');assert b'startxref' in d;print('ok',len(d),'bytes')"`,
+and open it in a viewer to confirm the placeholder line renders.
 
 - [ ] **Step 4: Write decoration components (simple SVG ornaments, not bespoke illustration assets)**
 
