@@ -1192,11 +1192,21 @@ git commit -m "Add Tooltip and SectionTitle primitives"
 
 - [ ] **Step 1: Copy the avatar and create favicon**
 
+The source image is 1024×1024 and ~1.4 MB, but the avatar renders at 140px and the favicon
+at 32px. Shipping the original would make it the single heaviest asset on the site for no
+visual benefit, so downscale both with `sips` (built into macOS — not a new dependency).
+
 ```bash
 mkdir -p public/images/profile public/resume
-cp "/Users/maahir/Downloads/Maahir-logo.png" public/images/profile/avatar.png
-cp "/Users/maahir/Downloads/Maahir-logo.png" public/favicon.png
+# Avatar: 2x the 140px display size for crisp rendering on retina displays.
+sips -Z 280 "/Users/maahir/Downloads/Maahir-logo.png" --out public/images/profile/avatar.png
+# Favicon: 64px covers the 32px tab icon at 2x.
+sips -Z 64 "/Users/maahir/Downloads/Maahir-logo.png" --out public/favicon.png
 ```
+
+Verify both files are well under 100 KB (`ls -lh public/images/profile/avatar.png public/favicon.png`)
+and still open as valid PNGs. If `sips` is unavailable, copy the originals unmodified and
+report it as a concern rather than adding an image library.
 
 - [ ] **Step 2: Generate the QR code (ephemeral tool call, not a project dependency)**
 
