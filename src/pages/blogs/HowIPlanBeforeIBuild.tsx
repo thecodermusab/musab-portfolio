@@ -29,7 +29,7 @@ function HowIPlanBeforeIBuild() {
   return (
     <BlogLayoutContainer>
       <BlogTitle>How I Plan Before I Build</BlogTitle>
-      <BlogDesc>A short test post that exercises every component in this blog system.</BlogDesc>
+      <BlogDesc>How I break a project down before writing any code — and what I skip.</BlogDesc>
 
       <BlogParagraph>
         Before writing a line of code, I like to{' '}
@@ -130,7 +130,7 @@ function HowIPlanBeforeIBuild() {
       </BlogButtonsContainer>
 
       <BlogAuthor>
-        Thanks for reading — this was a test post to shake out the blog component system.
+        Thanks for reading. If you plan things differently, I'd genuinely like to hear about it.
       </BlogAuthor>
     </BlogLayoutContainer>
   );

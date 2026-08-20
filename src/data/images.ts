@@ -5,7 +5,5 @@ export const userImages = {
   },
   projects: {
     project1: '/images/projects/memoryos.png',
-    project2: '/images/projects/devboard.png',
-    project3: '/images/projects/pyautomate.png',
   },
 };

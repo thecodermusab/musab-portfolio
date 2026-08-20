@@ -12,6 +12,8 @@ export interface ProjectData {
   stats?: string;
 }
 
+// Add your projects here. `banner` points at an image in public/images/projects/.
+// Optional flags: live, isUnderDevelopment, isPrivate, stats.
 export const featuredProjects: ProjectData[] = [
   {
     banner: userImages.projects.project1,
@@ -20,20 +22,6 @@ export const featuredProjects: ProjectData[] = [
     tech: ['Next.js', 'TypeScript', 'Python', 'PostgreSQL'],
     github: 'https://github.com/thecodermusab',
     isUnderDevelopment: true,
-  },
-  {
-    banner: userImages.projects.project2,
-    name: 'DevBoard',
-    desc: 'Example project — replace with a real one. A personal dashboard for tracking tasks and habits.',
-    tech: ['Next.js', 'Node.js', 'JavaScript'],
-    github: 'https://github.com/thecodermusab',
-  },
-  {
-    banner: userImages.projects.project3,
-    name: 'PyAutomate',
-    desc: 'Example project — replace with a real one. A small Python CLI toolkit for automating repetitive tasks.',
-    tech: ['Python'],
-    github: 'https://github.com/thecodermusab',
   },
 ];
 
