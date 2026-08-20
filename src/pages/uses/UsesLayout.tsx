@@ -4,7 +4,7 @@ import { usesData } from '../../data/uses';
 function UsesLayout() {
   return (
     <main className="container" style={{ marginTop: 'var(--space-24)' }}>
-      <SectionTitle>/uses</SectionTitle>
+      <SectionTitle as="h1">/uses</SectionTitle>
       {usesData.map((category) => (
         <div key={category.category} style={{ marginBottom: 'var(--space-16)' }}>
           <h2 style={{ color: 'var(--text-primary)', marginBottom: 'var(--space-6)' }}>{category.category}</h2>
