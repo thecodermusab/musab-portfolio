@@ -1,0 +1,28 @@
+.resume-layout {
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.resume-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-8);
+}
+
+.resume-download {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-8);
+  color: var(--text-primary);
+}
+
+.resume-frame {
+  width: 100%;
+  height: 80vh;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-skeleton);
+}
