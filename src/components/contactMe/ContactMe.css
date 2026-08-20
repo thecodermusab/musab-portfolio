@@ -37,7 +37,9 @@
   padding: var(--space-4) var(--space-6);
   color: var(--text-primary);
   font-size: var(--text-base);
-  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+  transition:
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .contact-link:hover {

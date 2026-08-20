@@ -97,19 +97,22 @@ function ClickSpark({
     };
   }, [sparkColor, sparkSize, sparkRadius, duration, easing, extraScale]);
 
-  const handleClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    // Canvas is fixed to the viewport, so viewport coordinates are canvas coordinates.
-    const x = e.clientX;
-    const y = e.clientY;
-    const now = performance.now();
-    const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
-      x,
-      y,
-      angle: (2 * Math.PI * i) / sparkCount,
-      startTime: now,
-    }));
-    sparksRef.current.push(...newSparks);
-  }, [sparkCount]);
+  const handleClick = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      // Canvas is fixed to the viewport, so viewport coordinates are canvas coordinates.
+      const x = e.clientX;
+      const y = e.clientY;
+      const now = performance.now();
+      const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
+        x,
+        y,
+        angle: (2 * Math.PI * i) / sparkCount,
+        startTime: now,
+      }));
+      sparksRef.current.push(...newSparks);
+    },
+    [sparkCount],
+  );
 
   return (
     <div onClick={handleClick} style={{ position: 'relative' }}>

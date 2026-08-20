@@ -11,7 +11,15 @@ function Loading() {
         fill="none"
         aria-hidden="true"
       >
-        <rect x="40" y="40" width="40" height="40" rx="4" stroke="var(--accent-green)" strokeWidth="2" />
+        <rect
+          x="40"
+          y="40"
+          width="40"
+          height="40"
+          rx="4"
+          stroke="var(--accent-green)"
+          strokeWidth="2"
+        />
         <path
           className="loading-trace-path"
           d="M60 10 V40 M60 80 V110 M10 60 H40 M80 60 H110"

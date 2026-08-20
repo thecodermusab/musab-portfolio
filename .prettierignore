@@ -1,0 +1,8 @@
+# Reference docs and planning material are inputs, not source. Prettier
+# reflows their markdown tables, which adds churn without value.
+*.md
+docs/
+
+# Generated / vendored
+pnpm-lock.yaml
+dist/

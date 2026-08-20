@@ -18,7 +18,11 @@ function HeroSection() {
     return () => clearInterval(id);
   }, []);
 
-  const timeString = time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const timeString = time.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
 
   return (
     <section className="hero-section container">
@@ -67,7 +71,14 @@ function HeroSection() {
         {socialLinks
           .filter((s) => s.name !== 'Email')
           .map((s) => (
-            <a key={s.name} className="hero-icon-btn" href={s.url} target="_blank" rel="noreferrer" aria-label={s.name}>
+            <a
+              key={s.name}
+              className="hero-icon-btn"
+              href={s.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={s.name}
+            >
               {s.icon}
             </a>
           ))}

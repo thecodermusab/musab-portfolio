@@ -1,7 +1,15 @@
 import { useState, useRef, useEffect } from 'react';
 import { FiCopy, FiCheck } from 'react-icons/fi';
 
-export function BlogCodeBlock({ code, filename, language }: { code: string; filename: string; language: string }) {
+export function BlogCodeBlock({
+  code,
+  filename,
+  language,
+}: {
+  code: string;
+  filename: string;
+  language: string;
+}) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 

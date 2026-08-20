@@ -18,7 +18,15 @@ export function BlogImages({ images }: { images: { src: string; alt: string }[] 
   );
 }
 
-export function BlogEmoji({ src, alt, size = 'medium' }: { src: string; alt: string; size?: 'small' | 'medium' | 'large' }) {
+export function BlogEmoji({
+  src,
+  alt,
+  size = 'medium',
+}: {
+  src: string;
+  alt: string;
+  size?: 'small' | 'medium' | 'large';
+}) {
   const px = size === 'small' ? 20 : size === 'large' ? 40 : 28;
   return <img className="blog-emoji" src={src} alt={alt} width={px} height={px} />;
 }

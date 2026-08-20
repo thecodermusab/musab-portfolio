@@ -32,12 +32,15 @@ function HowIPlanBeforeIBuild() {
       <BlogDesc>A short test post that exercises every component in this blog system.</BlogDesc>
 
       <BlogParagraph>
-        Before writing a line of code, I like to <WhiteBoldHighlight>write the plan down</WhiteBoldHighlight> — even a
-        rough one. It turns a vague idea into a <NormalHighlight>checklist</NormalHighlight> I can actually work through.
+        Before writing a line of code, I like to{' '}
+        <WhiteBoldHighlight>write the plan down</WhiteBoldHighlight> — even a rough one. It turns a
+        vague idea into a <NormalHighlight>checklist</NormalHighlight> I can actually work through.
       </BlogParagraph>
 
       <BlogHeader>1. Start small</BlogHeader>
-      <BlogTip title="Pro tip">Ship the smallest version that proves the idea works, then iterate.</BlogTip>
+      <BlogTip title="Pro tip">
+        Ship the smallest version that proves the idea works, then iterate.
+      </BlogTip>
 
       <BlogOrderedList
         items={[
@@ -50,12 +53,24 @@ function HowIPlanBeforeIBuild() {
       <BlogParagraph>
         Here's a snapshot of a project I built by following exactly that checklist:
       </BlogParagraph>
-      <BlogImage src="/images/projects/memoryos.png" alt="Screenshot of the MemoryOS project dashboard" />
+      <BlogImage
+        src="/images/projects/memoryos.png"
+        alt="Screenshot of the MemoryOS project dashboard"
+      />
 
       <BlogHeader>2. Set up the project</BlogHeader>
-      <BlogTerminal commands={['pnpm create vite@latest my-app -- --template react-ts', 'cd my-app', 'pnpm install']} title="Getting Started" />
+      <BlogTerminal
+        commands={[
+          'pnpm create vite@latest my-app -- --template react-ts',
+          'cd my-app',
+          'pnpm install',
+        ]}
+        title="Getting Started"
+      />
 
-      <BlogWarn title="Watch out">Don't reach for a database or auth provider before you've validated the idea.</BlogWarn>
+      <BlogWarn title="Watch out">
+        Don't reach for a database or auth provider before you've validated the idea.
+      </BlogWarn>
 
       <BlogCodeBlock
         code={`{
@@ -68,7 +83,10 @@ function HowIPlanBeforeIBuild() {
 
       <BlogParagraph>
         A couple of other projects that started from the same{' '}
-        <CustomColorHighlight color="var(--accent-green-surface)">small first step</CustomColorHighlight>:
+        <CustomColorHighlight color="var(--accent-green-surface)">
+          small first step
+        </CustomColorHighlight>
+        :
       </BlogParagraph>
       <BlogImages
         images={[
@@ -78,15 +96,24 @@ function HowIPlanBeforeIBuild() {
       />
 
       <BlogHeader>3. Know what to avoid</BlogHeader>
-      <BlogDontDo>Don't add a feature "because it might be useful later." That's how scope creep starts.</BlogDontDo>
+      <BlogDontDo>
+        Don't add a feature "because it might be useful later." That's how scope creep starts.
+      </BlogDontDo>
 
-      <BlogUnorderedList items={['Skip abstractions until you have 3 real use cases.', 'Skip config until you have 2 real environments.']} />
+      <BlogUnorderedList
+        items={[
+          'Skip abstractions until you have 3 real use cases.',
+          'Skip config until you have 2 real environments.',
+        ]}
+      />
 
-      <BlogTextLine icon={<HiOutlineRocketLaunch />}>That's it — plan small, build small, ship.</BlogTextLine>
+      <BlogTextLine icon={<HiOutlineRocketLaunch />}>
+        That's it — plan small, build small, ship.
+      </BlogTextLine>
 
       <BlogParagraph>
-        <BlogEmoji src="/images/profile/avatar.png" alt="Author avatar" size="small" /> That's me — still following this
-        exact checklist today.
+        <BlogEmoji src="/images/profile/avatar.png" alt="Author avatar" size="small" /> That's me —
+        still following this exact checklist today.
       </BlogParagraph>
 
       <BlogParagraph>
@@ -102,7 +129,9 @@ function HowIPlanBeforeIBuild() {
         <BlogButton href="mailto:hello.muscab@gmail.com">Get in touch</BlogButton>
       </BlogButtonsContainer>
 
-      <BlogAuthor>Thanks for reading — this was a test post to shake out the blog component system.</BlogAuthor>
+      <BlogAuthor>
+        Thanks for reading — this was a test post to shake out the blog component system.
+      </BlogAuthor>
     </BlogLayoutContainer>
   );
 }

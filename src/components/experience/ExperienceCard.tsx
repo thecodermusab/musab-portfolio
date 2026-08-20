@@ -20,7 +20,17 @@ const STATUS_LABEL: Record<ExperienceCardProps['status'], string> = {
   future: 'Upcoming',
 };
 
-function ExperienceCard({ logoUrl, company, links = [], status, role, dates, description, isExpanded, onToggle }: ExperienceCardProps) {
+function ExperienceCard({
+  logoUrl,
+  company,
+  links = [],
+  status,
+  role,
+  dates,
+  description,
+  isExpanded,
+  onToggle,
+}: ExperienceCardProps) {
   return (
     <div className="experience-card">
       <div className={`experience-dot experience-dot-${status}`} />
@@ -28,9 +38,17 @@ function ExperienceCard({ logoUrl, company, links = [], status, role, dates, des
       <div className="experience-body">
         <div className="experience-header">
           <span className="experience-company">{company}</span>
-          <span className={`experience-status experience-status-${status}`}>{STATUS_LABEL[status]}</span>
+          <span className={`experience-status experience-status-${status}`}>
+            {STATUS_LABEL[status]}
+          </span>
           {links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="experience-link">
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className="experience-link"
+            >
               {link.icon}
             </a>
           ))}
@@ -39,7 +57,10 @@ function ExperienceCard({ logoUrl, company, links = [], status, role, dates, des
         <button className="experience-toggle" onClick={onToggle} aria-expanded={isExpanded}>
           {dates} <HiChevronDown className={isExpanded ? 'experience-chevron-open' : ''} />
         </button>
-        <div className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`} inert={!isExpanded}>
+        <div
+          className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}
+          inert={!isExpanded}
+        >
           <ul className="experience-desc">
             {description.map((line) => (
               <li key={line}>{line}</li>

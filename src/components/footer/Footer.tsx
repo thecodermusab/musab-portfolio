@@ -13,7 +13,11 @@ function Footer() {
   }, []);
 
   const year = now.getFullYear();
-  const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const time = now.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
 
   return (
     <footer className="footer container">
@@ -23,7 +27,10 @@ function Footer() {
       </p>
       <div className="footer-bottom">
         <span>{year}. All rights reserved</span>
-        <span>{!loading && visitorCount !== null ? `${visitorCount} visitors · ` : ''}{time}</span>
+        <span>
+          {!loading && visitorCount !== null ? `${visitorCount} visitors · ` : ''}
+          {time}
+        </span>
       </div>
     </footer>
   );

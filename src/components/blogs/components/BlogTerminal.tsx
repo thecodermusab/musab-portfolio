@@ -1,7 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import { FiCopy, FiCheck, FiTerminal } from 'react-icons/fi';
 
-export function BlogTerminal({ commands, title = 'Terminal' }: { commands: string[]; title?: string }) {
+export function BlogTerminal({
+  commands,
+  title = 'Terminal',
+}: {
+  commands: string[];
+  title?: string;
+}) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -30,9 +36,7 @@ export function BlogTerminal({ commands, title = 'Terminal' }: { commands: strin
           {copied ? <FiCheck /> : <FiCopy />}
         </button>
       </div>
-      <pre className="blog-terminal-body">
-        {commands.map((cmd) => `$ ${cmd}`).join('\n')}
-      </pre>
+      <pre className="blog-terminal-body">{commands.map((cmd) => `$ ${cmd}`).join('\n')}</pre>
     </div>
   );
 }

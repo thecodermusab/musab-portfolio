@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react';
-import { HiOutlineLightBulb, HiOutlineExclamationTriangle, HiOutlineXCircle } from 'react-icons/hi2';
+import {
+  HiOutlineLightBulb,
+  HiOutlineExclamationTriangle,
+  HiOutlineXCircle,
+} from 'react-icons/hi2';
 
 interface AlertProps {
   title?: string;

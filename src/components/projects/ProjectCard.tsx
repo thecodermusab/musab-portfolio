@@ -2,11 +2,27 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
-function ProjectCard({ banner, name, desc, tech, github, live, isUnderDevelopment, isPrivate, stats }: ProjectData) {
+function ProjectCard({
+  banner,
+  name,
+  desc,
+  tech,
+  github,
+  live,
+  isUnderDevelopment,
+  isPrivate,
+  stats,
+}: ProjectData) {
   return (
     <article className="project-card">
       <div className="project-banner-wrap">
-        <img className="project-banner" src={banner} alt={`${name} preview`} width={300} height={158} />
+        <img
+          className="project-banner"
+          src={banner}
+          alt={`${name} preview`}
+          width={300}
+          height={158}
+        />
         {stats && <span className="project-stats-badge">{stats}</span>}
       </div>
       <div className="project-info">
