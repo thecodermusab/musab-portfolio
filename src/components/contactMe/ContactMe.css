@@ -1,0 +1,45 @@
+.contact-section {
+  margin-top: var(--space-24);
+}
+
+.contact-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+  text-align: center;
+}
+
+.contact-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.contact-desc {
+  color: var(--text-secondary);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-10);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.contact-link:hover {
+  border-color: var(--border-hover);
+}

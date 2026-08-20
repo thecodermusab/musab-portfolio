@@ -1,0 +1,45 @@
+.footer {
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+  text-align: center;
+}
+
+.footer-quote {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: var(--text-body-lg);
+}
+
+.footer-attribution {
+  margin-top: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.footer-heart {
+  color: var(--accent-red);
+  animation: heart-beat 2s infinite;
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.footer-bottom {
+  margin-top: var(--space-10);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-faintest);
+}

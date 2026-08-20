@@ -3,6 +3,8 @@ import SkillSection from '../../components/skillSection/SkillSection';
 import Experience from '../../components/experience/Experience';
 import Projects from '../../components/projects/Projects';
 import UsesSection from '../../components/uses/UsesSection';
+import ContactMe from '../../components/contactMe/ContactMe';
+import Footer from '../../components/footer/Footer';
 
 function Home() {
   return (
@@ -12,6 +14,8 @@ function Home() {
       <Experience />
       <Projects />
       <UsesSection />
+      <ContactMe />
+      <Footer />
     </main>
   );
 }
