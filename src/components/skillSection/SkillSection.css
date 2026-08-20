@@ -49,3 +49,24 @@
     padding: var(--space-3) var(--space-8);
   }
 }
+
+/* Continuous 60s motion is exactly what this preference exists to suppress.
+   Stop the animation, drop the duplicate half (it exists only to make the loop
+   seamless), and let the real items wrap onto multiple lines so every skill
+   stays visible without any movement. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-row {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .marquee-track > [aria-hidden='true'] {
+    display: none;
+  }
+}
