@@ -1018,8 +1018,20 @@ This task creates primitives only — it does not modify any page. Tasks 5+ cons
 - [ ] **Step 1: Write `Tooltip`**
 
 `src/components/tooltip/Tooltip.tsx`:
+Two details matter here beyond the obvious:
+
+1. **The bubble is always mounted and toggled with a class**, never conditionally rendered.
+   A conditionally-mounted element has no prior state to interpolate from, so a CSS
+   transition on it never runs — the spring easing DESIGN.md calls for would be dead code.
+   Hidden state is `opacity: 0` + `pointer-events: none` rather than `visibility: hidden`,
+   because `visibility: hidden` would drop the text out of the accessibility tree and break
+   the `aria-describedby` association below.
+2. **Focus triggers the tooltip, not just hover.** WCAG 1.4.13 requires content shown on
+   hover to be reachable by keyboard, and `aria-describedby` is what actually associates the
+   bubble with its trigger — `role="tooltip"` alone associates nothing.
+
 ```tsx
-import { forwardRef, useState, type ReactNode } from 'react';
+import { forwardRef, useState, useId, type ReactNode } from 'react';
 import './Tooltip.css';
 
 interface TooltipProps {
@@ -1032,20 +1044,29 @@ interface TooltipProps {
 const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
   ({ text, position = 'top', children, className = '' }, ref) => {
     const [visible, setVisible] = useState(false);
+    const bubbleId = useId();
+
+    const show = () => setVisible(true);
+    const hide = () => setVisible(false);
 
     return (
       <div
         ref={ref}
         className={`tooltip-wrapper ${className}`}
-        onMouseEnter={() => setVisible(true)}
-        onMouseLeave={() => setVisible(false)}
+        aria-describedby={bubbleId}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
       >
         {children}
-        {visible && (
-          <span className={`tooltip-bubble tooltip-${position}`} role="tooltip">
-            {text}
-          </span>
-        )}
+        <span
+          id={bubbleId}
+          role="tooltip"
+          className={`tooltip-bubble tooltip-${position}${visible ? ' tooltip-visible' : ''}`}
+        >
+          {text}
+        </span>
       </div>
     );
   },
@@ -1074,28 +1095,63 @@ export default Tooltip;
   box-shadow: var(--shadow-md);
   white-space: nowrap;
   z-index: 100;
-  transition: all var(--duration-normal) var(--ease-spring);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-normal) var(--ease-spring),
+    transform var(--duration-normal) var(--ease-spring);
 }
 
+.tooltip-visible {
+  opacity: 1;
+}
+
+/* Each position keeps its centering transform and adds a slight scale-in,
+   so the spring easing has something to animate. */
 .tooltip-top {
   bottom: calc(100% + var(--space-3));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(0.9);
 }
+.tooltip-top.tooltip-visible {
+  transform: translateX(-50%) scale(1);
+}
+
 .tooltip-bottom {
   top: calc(100% + var(--space-3));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(0.9);
 }
+.tooltip-bottom.tooltip-visible {
+  transform: translateX(-50%) scale(1);
+}
+
 .tooltip-left {
   right: calc(100% + var(--space-3));
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scale(0.9);
 }
+.tooltip-left.tooltip-visible {
+  transform: translateY(-50%) scale(1);
+}
+
 .tooltip-right {
   left: calc(100% + var(--space-3));
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scale(0.9);
+}
+.tooltip-right.tooltip-visible {
+  transform: translateY(-50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip-bubble {
+    transition: opacity var(--duration-fast) ease;
+    transform: none;
+  }
+  .tooltip-bubble.tooltip-visible {
+    transform: none;
+  }
 }
 ```
 
