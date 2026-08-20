@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { FaLinkedin, FaMedium } from 'react-icons/fa6';
 import { HiOutlineQrCode, HiOutlineEnvelope } from 'react-icons/hi2';
-import { profile } from '../../data/profile';
+import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
-import { socialLinks } from '../../data/socialLinks';
 import { resolveIcon } from '../../data/iconRegistry';
 import { getTodaysDecoration } from '../../utils/ImageDecoration';
 import Tooltip from '../tooltip/Tooltip';
 import './HeroSection.css';
 
 function HeroSection() {
+  const { profile, socialLinks } = useContent().content;
   const [time, setTime] = useState(new Date());
   const [showQR, setShowQR] = useState(false);
   const Decoration = getTodaysDecoration();
@@ -69,7 +69,7 @@ function HeroSection() {
         <a className="hero-email-btn" href={`mailto:${profile.email}`}>
           <HiOutlineEnvelope /> Email Me
         </a>
-        {socialLinks
+        {socialLinks.items
           .filter((s) => s.name !== 'Email')
           .map((s) => {
             const Icon = resolveIcon(s.icon);

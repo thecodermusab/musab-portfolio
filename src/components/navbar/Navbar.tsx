@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { FaGithub, FaStar } from 'react-icons/fa';
-import { profile } from '../../data/profile';
+import { useContent } from '../../contexts/ContentContext';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -12,6 +12,7 @@ const NAV_LINKS = [
 ];
 
 function Navbar() {
+  const { profile } = useContent().content;
   return (
     <header className="navbar">
       <div className="navbar-inner container">

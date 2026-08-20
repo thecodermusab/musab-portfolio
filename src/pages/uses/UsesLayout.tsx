@@ -1,14 +1,15 @@
 import { usePageMeta } from '../../hooks/usePageMeta';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
-import { usesData } from '../../data/uses';
+import { useContent } from '../../contexts/ContentContext';
 
 function UsesLayout() {
   usePageMeta('Uses — Musab Moahmed');
+  const { uses } = useContent().content;
 
   return (
     <main className="container" style={{ marginTop: 'var(--space-24)' }}>
       <SectionTitle as="h1">/uses</SectionTitle>
-      {usesData.map((category) => (
+      {uses.categories.map((category) => (
         <div key={category.category} style={{ marginBottom: 'var(--space-16)' }}>
           <h2 style={{ color: 'var(--text-primary)', marginBottom: 'var(--space-6)' }}>
             {category.category}

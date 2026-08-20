@@ -1,8 +1,10 @@
 import ProjectCard from './ProjectCard';
-import { allProjects } from '../../data/projects';
+import { useContent } from '../../contexts/ContentContext';
 import './Projects.css';
 
 function AllProjects() {
+  const { projects } = useContent().content;
+  const allProjects = [...projects.featured, ...projects.additional];
   return (
     <div className="project-grid">
       {allProjects.map((project) => (

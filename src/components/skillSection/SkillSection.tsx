@@ -1,5 +1,6 @@
 import SectionTitle from '../sectionTitle/SectionTitle';
-import { technologies, tools, type SkillItem } from '../../data/skills';
+import type { SkillItem } from '../../data/skills';
+import { useContent } from '../../contexts/ContentContext';
 import { resolveIcon } from '../../data/iconRegistry';
 import './SkillSection.css';
 
@@ -27,11 +28,12 @@ function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean 
 }
 
 function SkillSection() {
+  const { skills } = useContent().content;
   return (
     <section className="skill-section container">
       <SectionTitle as="h2">My Skills</SectionTitle>
-      <MarqueeRow items={technologies} />
-      <MarqueeRow items={tools} reverse />
+      <MarqueeRow items={skills.technologies} />
+      <MarqueeRow items={skills.tools} reverse />
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import GitHubCalendar from 'react-github-calendar';
-import { profile } from '../../data/profile';
+import { useContent } from '../../contexts/ContentContext';
 import './Calendar.css';
 
 // These must stay in sync with --cal-level-0 … --cal-level-4 in src/App.css.
@@ -9,6 +9,7 @@ const THEME = {
 };
 
 function Calendar() {
+  const { profile } = useContent().content;
   return (
     <div className="calendar-card">
       <GitHubCalendar
