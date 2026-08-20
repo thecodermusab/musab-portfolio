@@ -204,10 +204,13 @@ dist-ssr
 .env.*.local
 .DS_Store
 *.log
+*.tsbuildinfo
 .superpowers
 ```
 
-(`.superpowers` holds the execution workspace's scratch files — it must stay ignored.)
+(`.superpowers` holds the execution workspace's scratch files — it must stay ignored.
+`*.tsbuildinfo` is the incremental-build cache `tsc -b` emits at the repo root; without
+this line every later task's `git add -A` would sweep it into a commit.)
 
 `.env.example`:
 ```
