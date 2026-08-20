@@ -570,18 +570,34 @@ git commit -m "Scaffold Vite + React + TS project with design token system"
 
 - [ ] **Step 1: Write `src/utils/lazyWithDelay.ts`**
 
+The artificial delay exists for one reason: to make the loading animation visible. It is
+therefore applied to the **first** lazy load of a session only — the initial page load,
+which is the only time a `<Suspense>` fallback actually renders.
+
+React Router v7 wraps navigations in `startTransition`, which deliberately keeps the
+current page on screen instead of showing the fallback. So a per-navigation delay would
+produce a dead click — 2.5 seconds of nothing visibly happening — without ever showing the
+animation it was meant to showcase. A session-scoped flag gives the intended reveal on
+arrival and instant in-app navigation thereafter.
+
 ```typescript
 import { lazy, type ComponentType } from 'react';
+
+// The loading animation is only ever visible on the initial mount, so only the
+// first lazy load pays the delay. Later navigations resolve immediately.
+let isFirstLoad = true;
 
 export function lazyWithDelay<T extends ComponentType<unknown>>(
   factory: () => Promise<{ default: T }>,
   delayMs = 2500,
 ) {
-  return lazy(() =>
-    Promise.all([factory(), new Promise((resolve) => setTimeout(resolve, delayMs))]).then(
+  return lazy(() => {
+    const delay = isFirstLoad ? delayMs : 0;
+    isFirstLoad = false;
+    return Promise.all([factory(), new Promise((resolve) => setTimeout(resolve, delay))]).then(
       ([module]) => module,
-    ),
-  );
+    );
+  });
 }
 ```
 
