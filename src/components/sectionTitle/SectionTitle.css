@@ -1,0 +1,33 @@
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  padding: var(--space-4) var(--space-8);
+  margin-bottom: var(--space-10);
+  border: 1px dashed var(--border-faintest, var(--text-faintest));
+  border-radius: var(--radius-sm);
+}
+
+.section-title::before,
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--text-secondary);
+  border-style: solid;
+}
+
+.section-title::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.section-title::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
