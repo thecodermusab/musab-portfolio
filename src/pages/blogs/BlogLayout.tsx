@@ -19,7 +19,9 @@ function BlogLayout() {
               color: 'var(--text-primary)',
             }}
           >
-            <h2 style={{ marginBottom: 'var(--space-3)' }}>{post.title}</h2>
+            <h2 style={{ marginBottom: 'var(--space-3)', fontSize: 'var(--text-lg)' }}>
+              {post.title}
+            </h2>
             <p style={{ color: 'var(--text-secondary)' }}>{post.desc}</p>
           </Link>
         ))}
