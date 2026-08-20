@@ -39,7 +39,7 @@ function ExperienceCard({ logoUrl, company, links = [], status, role, dates, des
         <button className="experience-toggle" onClick={onToggle} aria-expanded={isExpanded}>
           {dates} <HiChevronDown className={isExpanded ? 'experience-chevron-open' : ''} />
         </button>
-        <div className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}>
+        <div className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`} inert={!isExpanded}>
           <ul className="experience-desc">
             {description.map((line) => (
               <li key={line}>{line}</li>

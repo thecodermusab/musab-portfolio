@@ -23,7 +23,7 @@
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 .experience-dot-present {
@@ -71,7 +71,7 @@
 
 .experience-status {
   font-size: var(--text-xs);
-  padding: 2px var(--space-3);
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-lg);
 }
 .experience-status-present {
