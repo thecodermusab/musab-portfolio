@@ -82,11 +82,11 @@ function HowIPlanBeforeIBuild() {
       />
 
       <BlogParagraph>
-        A couple of other projects that started from the same{' '}
+        Screenshots help too — they show a reader what the{' '}
         <CustomColorHighlight color="var(--accent-green-surface)">
           small first step
-        </CustomColorHighlight>
-        :
+        </CustomColorHighlight>{' '}
+        actually looked like:
       </BlogParagraph>
       <BlogImages
         images={[

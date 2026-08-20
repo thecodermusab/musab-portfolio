@@ -1,5 +1,3 @@
-import { userImages } from './images';
-
 export interface ProjectData {
   banner: string;
   name: string;
@@ -12,11 +10,14 @@ export interface ProjectData {
   stats?: string;
 }
 
-// Add your projects here. `banner` points at an image in public/images/projects/.
+// Add your projects here. `banner` points at an image in public/images/projects/
+// (registered in ./images as `userImages.projects`). Leaving `banner` empty renders
+// a labelled placeholder on the card, so a project without a screenshot still looks
+// deliberate — drop a real image in public/images/projects/ and point `banner` at it.
 // Optional flags: live, isUnderDevelopment, isPrivate, stats.
 export const featuredProjects: ProjectData[] = [
   {
-    banner: userImages.projects.project1,
+    banner: '',
     name: 'MemoryOS',
     desc: 'A personal memory and knowledge system for capturing, organizing, and recalling what you learn.',
     tech: ['Next.js', 'TypeScript', 'Python', 'PostgreSQL'],

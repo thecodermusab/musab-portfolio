@@ -33,6 +33,21 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Shown when a project has no banner yet. Deliberately reads as an intentional
+   placeholder rather than a failed image load. Matches the 300x158 box the <img>
+   occupies, so swapping in a real screenshot changes nothing about the layout. */
+.project-banner-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 300 / 158;
+  background: var(--bg-skeleton);
+  border: 1px dashed var(--border-default);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--text-base-sm);
+}
+
 .project-stats-badge {
   position: absolute;
   top: var(--space-3);

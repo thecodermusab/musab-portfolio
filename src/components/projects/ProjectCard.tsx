@@ -24,13 +24,21 @@ function ProjectCard({
   return (
     <article className="project-card">
       <div className="project-banner-wrap">
-        <img
-          className="project-banner"
-          src={banner}
-          alt={`${name} preview`}
-          width={300}
-          height={158}
-        />
+        {banner ? (
+          <img
+            className="project-banner"
+            src={banner}
+            alt={`${name} preview`}
+            width={300}
+            height={158}
+          />
+        ) : (
+          /* aria-hidden: the card heading already announces the project name, so
+             repeating it here would just be noise for a screen reader. */
+          <div className="project-banner project-banner-empty" aria-hidden="true">
+            <span>{name}</span>
+          </div>
+        )}
         {stats && <span className="project-stats-badge">{stats}</span>}
       </div>
       <div className="project-info">
