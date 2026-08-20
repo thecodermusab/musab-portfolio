@@ -1,5 +1,38 @@
+import { Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import Navbar from './components/navbar/Navbar';
+import Loading from './components/loading/Loading';
+import ClickSpark from './components/ClickSpark';
+import { lazyWithDelay } from './utils/lazyWithDelay';
+
+const Home = lazyWithDelay(() => import('./pages/home/Home'));
+const ProjectsLayout = lazyWithDelay(() => import('./pages/ProjectsLayout'));
+const BlogLayout = lazyWithDelay(() => import('./pages/blogs/BlogLayout'));
+const UsesLayout = lazyWithDelay(() => import('./pages/uses/UsesLayout'));
+const ResumeLayout = lazyWithDelay(() => import('./pages/resume/ResumeLayout'));
+const PageNotFound = lazyWithDelay(() => import('./pages/notFound/PageNotFound'));
+
 function App() {
-  return <div className="container">Scaffold OK</div>;
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <ClickSpark sparkColor="#ffffff" sparkSize={10} sparkRadius={15} sparkCount={8}>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/projects" element={<ProjectsLayout />} />
+            <Route path="/blogs" element={<BlogLayout />} />
+            <Route path="/uses" element={<UsesLayout />} />
+            <Route path="/resume" element={<ResumeLayout />} />
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </Suspense>
+        <Analytics />
+      </ClickSpark>
+    </BrowserRouter>
+  );
 }
 
 export default App;
