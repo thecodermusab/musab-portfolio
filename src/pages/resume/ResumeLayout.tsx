@@ -1,8 +1,11 @@
 import { HiOutlineArrowDownTray } from 'react-icons/hi2';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import './ResumeLayout.css';
 
 function ResumeLayout() {
+  usePageMeta('Resume — Musab Moahmed');
+
   return (
     <main className="resume-layout container">
       <SectionTitle as="h1">Resume</SectionTitle>

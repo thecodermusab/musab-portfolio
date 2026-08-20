@@ -1,5 +1,5 @@
-import { Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/navbar/Navbar';
 import Loading from './components/loading/Loading';
@@ -14,9 +14,20 @@ const UsesLayout = lazyWithDelay(() => import('./pages/uses/UsesLayout'));
 const ResumeLayout = lazyWithDelay(() => import('./pages/resume/ResumeLayout'));
 const PageNotFound = lazyWithDelay(() => import('./pages/notFound/PageNotFound'));
 
+/** Resets scroll on route change. Needs router context, so it lives inside
+ *  <BrowserRouter> rather than in App itself. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Navbar />
       <ClickSpark sparkColor="#ffffff" sparkSize={10} sparkRadius={15} sparkCount={8}>
         <Suspense fallback={<Loading />}>

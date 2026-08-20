@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import { posts } from '../../data/posts';
 
 function BlogLayout() {
+  usePageMeta('Blog — Musab Moahmed');
+
   return (
     <main className="container" style={{ marginTop: 'var(--space-24)' }}>
       <SectionTitle as="h1">Blog</SectionTitle>

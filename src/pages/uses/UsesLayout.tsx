@@ -1,7 +1,10 @@
+import { usePageMeta } from '../../hooks/usePageMeta';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import { usesData } from '../../data/uses';
 
 function UsesLayout() {
+  usePageMeta('Uses — Musab Moahmed');
+
   return (
     <main className="container" style={{ marginTop: 'var(--space-24)' }}>
       <SectionTitle as="h1">/uses</SectionTitle>

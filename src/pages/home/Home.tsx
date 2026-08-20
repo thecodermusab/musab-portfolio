@@ -1,3 +1,4 @@
+import { usePageMeta } from '../../hooks/usePageMeta';
 import HeroSection from '../../components/heroSection/HeroSection';
 import SkillSection from '../../components/skillSection/SkillSection';
 import Experience from '../../components/experience/Experience';
@@ -7,6 +8,8 @@ import ContactMe from '../../components/contactMe/ContactMe';
 import Footer from '../../components/footer/Footer';
 
 function Home() {
+  usePageMeta('Musab Moahmed — Full Stack Developer');
+
   return (
     <main>
       <HeroSection />

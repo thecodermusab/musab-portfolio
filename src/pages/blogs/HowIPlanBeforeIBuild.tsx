@@ -1,3 +1,4 @@
+import { usePageMeta } from '../../hooks/usePageMeta';
 import BlogLayoutContainer from '../../components/blogs/BlogLayoutContainer';
 import {
   BlogTitle,
@@ -26,6 +27,8 @@ import {
 import { HiOutlineRocketLaunch } from 'react-icons/hi2';
 
 function HowIPlanBeforeIBuild() {
+  usePageMeta('How I Plan Before I Build — Musab Moahmed');
+
   return (
     <BlogLayoutContainer>
       <BlogTitle>How I Plan Before I Build</BlogTitle>

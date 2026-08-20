@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import './PageNotFound.css';
 
 function PageNotFound() {
+  usePageMeta('Page not found — Musab Moahmed');
+
   return (
     <main className="not-found">
       <div className="not-found-bg" />

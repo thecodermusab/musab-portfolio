@@ -7,6 +7,7 @@ export interface Profile {
   status: { text: string; url?: string };
   email: string;
   githubUsername: string;
+  githubUrl: string;
 }
 
 export const profile: Profile = {
@@ -22,4 +23,6 @@ export const profile: Profile = {
   status: { text: 'Building MemoryOS' },
   email: 'hello.muscab@gmail.com',
   githubUsername: 'thecodermusab',
+  // Points at the profile until this portfolio's own repo is published.
+  githubUrl: 'https://github.com/thecodermusab',
 };
