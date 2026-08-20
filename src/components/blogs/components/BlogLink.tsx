@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { FiExternalLink } from 'react-icons/fi';
 
 export function BlogLink({
@@ -33,6 +34,18 @@ export function BlogButton({
   children: ReactNode;
   icon?: ReactNode;
 }) {
+  // An internal href has to route through react-router: a plain <a> would do a full
+  // document navigation, re-downloading the bundle and replaying the loading screen.
+  const isInternal = typeof href === 'string' && href.startsWith('/');
+
+  if (isInternal) {
+    return (
+      <Link className="blog-button" to={href} onClick={onClick}>
+        {icon} {children}
+      </Link>
+    );
+  }
+
   const Tag = href ? 'a' : 'button';
   return (
     <Tag className="blog-button" href={href} onClick={onClick}>
