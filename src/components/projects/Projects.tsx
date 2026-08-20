@@ -1,0 +1,24 @@
+import { Link } from 'react-router-dom';
+import { HiArrowRight } from 'react-icons/hi2';
+import SectionTitle from '../sectionTitle/SectionTitle';
+import ProjectCard from './ProjectCard';
+import { featuredProjects } from '../../data/projects';
+import './Projects.css';
+
+function Projects() {
+  return (
+    <section className="projects-section container">
+      <SectionTitle>My Projects</SectionTitle>
+      <div className="project-grid">
+        {featuredProjects.map((project) => (
+          <ProjectCard key={project.name} {...project} />
+        ))}
+      </div>
+      <Link to="/projects" className="projects-view-all">
+        More Projects <HiArrowRight />
+      </Link>
+    </section>
+  );
+}
+
+export default Projects;
