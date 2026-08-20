@@ -143,3 +143,11 @@
   left: 0;
   color: var(--text-muted);
 }
+
+/* An indefinitely pulsing dot is motion a user may have asked not to see.
+   Keep the dot and its status colour — only the animation stops. */
+@media (prefers-reduced-motion: reduce) {
+  .experience-dot-present {
+    animation: none;
+  }
+}

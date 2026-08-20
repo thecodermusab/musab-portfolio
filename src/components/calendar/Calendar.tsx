@@ -2,6 +2,8 @@ import GitHubCalendar from 'react-github-calendar';
 import { profile } from '../../data/profile';
 import './Calendar.css';
 
+// These must stay in sync with --cal-level-0 … --cal-level-4 in src/App.css.
+// The library takes a JS array, so it can't read the CSS custom properties directly.
 const THEME = {
   dark: ['#383838', '#606060', '#8C8C8C', '#BABABA', '#EBEBEB'],
 };
