@@ -43,3 +43,10 @@
   font-size: var(--text-sm);
   color: var(--text-faintest);
 }
+
+/* The heart beats indefinitely; honour a user's request for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .footer-heart {
+    animation: none;
+  }
+}
