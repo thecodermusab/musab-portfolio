@@ -1,0 +1,90 @@
+.admin-auth,
+.admin-shell {
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.admin-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-10);
+}
+
+.admin-notice {
+  border: 1px solid var(--accent-yellow);
+  background: color-mix(in srgb, var(--accent-yellow) 10%, transparent);
+  color: var(--accent-yellow);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-bottom: var(--space-10);
+  font-size: var(--text-base-sm);
+  line-height: 1.6;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 380px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-secondary);
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.admin-field input:hover,
+.admin-field textarea:hover,
+.admin-field select:hover {
+  border-color: var(--border-hover);
+}
+
+.admin-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.admin-button {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-10);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.admin-button:hover:not(:disabled) {
+  border-color: var(--border-hover);
+}
+
+.admin-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-error {
+  color: var(--accent-red);
+  font-size: var(--text-base-sm);
+}
