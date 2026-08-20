@@ -54,7 +54,7 @@ function HowIPlanBeforeIBuild() {
       />
 
       <BlogParagraph>
-        Here's a snapshot of a project I built by following exactly that checklist:
+        Here's where a screenshot would go — I'll add one once there's something worth showing:
       </BlogParagraph>
       <BlogImage src="/images/projects/memoryos.png" alt="Placeholder image" />
 
