@@ -63,12 +63,28 @@
   transform: translateY(-50%) scale(1);
 }
 
+/* Reduced motion drops only the scale-in, never the centering offset. A blanket
+   `transform: none` on .tooltip-bubble would tie on specificity with each position
+   rule and win on source order, stripping translateX/Y(-50%) and mis-placing the
+   bubble — so each position is restated explicitly here instead. */
 @media (prefers-reduced-motion: reduce) {
   .tooltip-bubble {
     transition: opacity var(--duration-fast) ease;
-    transform: none;
   }
-  .tooltip-bubble.tooltip-visible {
-    transform: none;
+  .tooltip-top,
+  .tooltip-top.tooltip-visible {
+    transform: translateX(-50%);
+  }
+  .tooltip-bottom,
+  .tooltip-bottom.tooltip-visible {
+    transform: translateX(-50%);
+  }
+  .tooltip-left,
+  .tooltip-left.tooltip-visible {
+    transform: translateY(-50%);
+  }
+  .tooltip-right,
+  .tooltip-right.tooltip-visible {
+    transform: translateY(-50%);
   }
 }
