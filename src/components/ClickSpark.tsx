@@ -43,28 +43,32 @@ function ClickSpark({
 }: ClickSparkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sparksRef = useRef<Spark[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // The canvas is fixed at inset:0, so its rendered box IS the viewport. Size the
+    // drawing buffer to the viewport (never to the content wrapper, whose height is
+    // content-driven — that would stretch and displace every spark), and scale by
+    // devicePixelRatio so strokes stay crisp on retina displays.
     const resize = () => {
-      canvas.width = container.clientWidth;
-      canvas.height = container.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    window.addEventListener('resize', resize);
 
     const ease = easeFn(easing);
     let raf = 0;
 
     const draw = (now: number) => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Cleared in CSS pixels because setTransform already applied the DPR scale.
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       sparksRef.current = sparksRef.current.filter((spark) => {
         const elapsed = now - spark.startTime;
         if (elapsed >= duration) return false;
@@ -89,15 +93,14 @@ function ClickSpark({
 
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
+      window.removeEventListener('resize', resize);
     };
   }, [sparkColor, sparkSize, sparkRadius, duration, easing, extraScale]);
 
   const handleClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    // Canvas is fixed to the viewport, so viewport coordinates are canvas coordinates.
+    const x = e.clientX;
+    const y = e.clientY;
     const now = performance.now();
     const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
       x,
@@ -109,12 +112,16 @@ function ClickSpark({
   }, [sparkCount]);
 
   return (
-    <div ref={containerRef} onClick={handleClick} style={{ position: 'relative' }}>
+    <div onClick={handleClick} style={{ position: 'relative' }}>
       <canvas
         ref={canvasRef}
         style={{
           position: 'fixed',
           inset: 0,
+          // Explicit 100% removes any ambiguity about a replaced element's used size
+          // under inset:0, keeping the CSS box exactly one viewport.
+          width: '100%',
+          height: '100%',
           pointerEvents: 'none',
           zIndex: 9999,
         }}
