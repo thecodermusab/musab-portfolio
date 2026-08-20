@@ -204,7 +204,10 @@ dist-ssr
 .env.*.local
 .DS_Store
 *.log
+.superpowers
 ```
+
+(`.superpowers` holds the execution workspace's scratch files — it must stay ignored.)
 
 `.env.example`:
 ```
@@ -795,6 +798,7 @@ import './Navbar.css';
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/projects', label: 'Projects' },
+  { to: '/blogs', label: 'Blog' },
   { to: '/resume', label: 'Resume' },
   { to: '/uses', label: 'Uses' },
 ];
@@ -986,7 +990,8 @@ git commit -m "Add routing shell: Navbar, Loading, ClickSpark, lazy routes"
 **Files:**
 - Create: `src/components/tooltip/Tooltip.tsx`, `src/components/tooltip/Tooltip.css`
 - Create: `src/components/sectionTitle/SectionTitle.tsx`, `src/components/sectionTitle/SectionTitle.css`
-- Modify: `src/pages/home/Home.tsx` (temporary demo usage, to be replaced by real content in Task 5+ — leave as-is here, later tasks overwrite this file wholesale)
+
+This task creates primitives only — it does not modify any page. Tasks 5+ consume them.
 
 **Interfaces:**
 - Produces: `<Tooltip text={string} position?={'top'|'bottom'|'left'|'right'} className?={string}>{children}</Tooltip>` (forwardRef to the wrapper div). `<SectionTitle>{children}</SectionTitle>`.
@@ -1153,7 +1158,7 @@ git commit -m "Add Tooltip and SectionTitle primitives"
 
 **Files:**
 - Create: `src/data/profile.ts`, `src/data/images.ts`, `src/data/socialLinks.tsx`, `src/data/projects.ts`, `src/data/uses.ts`
-- Create: `public/images/decorations/*.tsx` — **note:** decoration files must be `.tsx`-importable React components, placed instead at `src/components/decorations/*.tsx` (see Step 4)
+- Create: `src/components/decorations/decorations.tsx` (five inline-SVG ornament components — see Step 4)
 - Create: `public/images/profile/avatar.png` (copy of user's uploaded photo), `public/images/profile/qr-code.png` (generated)
 - Create: `public/favicon.png`
 - Create: `public/resume/resume.pdf` (placeholder)
@@ -1733,37 +1738,42 @@ git commit -m "Add HeroSection with daily decoration and QR toggle"
 ## Task 6: SkillSection (marquee)
 
 **Files:**
+- Create: `src/data/skills.tsx`
 - Create: `src/components/skillSection/SkillSection.tsx`, `src/components/skillSection/SkillSection.css`
 - Modify: `src/pages/home/Home.tsx`
 
 **Interfaces:**
 - Consumes: `SectionTitle` (Task 3).
-- Produces: `SkillSection` default export.
+- Produces: `SkillItem` interface + `technologies: SkillItem[]` + `tools: SkillItem[]` from `src/data/skills.tsx`. `SkillSection` default export.
 
-- [ ] **Step 1: Write `SkillSection.tsx`**
+- [ ] **Step 1: Write `src/data/skills.tsx`**
+
+Content lives in `src/data/`, never hardcoded in the component (Global Constraints).
 
 ```tsx
 import type { ReactNode } from 'react';
+import { FaReact, FaNodeJs, FaPython, FaGitAlt, FaGithub, FaDocker } from 'react-icons/fa';
 import {
-  FaReact,
-  FaNodeJs,
-  FaPython,
-  FaGitAlt,
-  FaGithub,
-  FaDocker,
-} from 'react-icons/fa';
-import { SiNextdotjs, SiTypescript, SiJavascript, SiExpress, SiPostgresql, SiMongodb, SiTailwindcss, SiVercel, SiRedis, SiGraphql } from 'react-icons/si';
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiExpress,
+  SiPostgresql,
+  SiMongodb,
+  SiTailwindcss,
+  SiVercel,
+  SiRedis,
+  SiGraphql,
+} from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
-import SectionTitle from '../sectionTitle/SectionTitle';
-import './SkillSection.css';
 
-interface SkillItem {
+export interface SkillItem {
   name: string;
   icon: ReactNode;
   color: string;
 }
 
-const technologies: SkillItem[] = [
+export const technologies: SkillItem[] = [
   { name: 'JavaScript', icon: <SiJavascript />, color: '#f7df1e' },
   { name: 'TypeScript', icon: <SiTypescript />, color: '#3178c6' },
   { name: 'Python', icon: <FaPython />, color: '#3776ab' },
@@ -1778,13 +1788,21 @@ const technologies: SkillItem[] = [
   { name: 'Redis', icon: <SiRedis />, color: '#dc382d' },
 ];
 
-const tools: SkillItem[] = [
+export const tools: SkillItem[] = [
   { name: 'VS Code', icon: <VscVscode />, color: '#007acc' },
   { name: 'Git', icon: <FaGitAlt />, color: '#f05032' },
   { name: 'GitHub', icon: <FaGithub />, color: '#ffffff' },
   { name: 'Docker', icon: <FaDocker />, color: '#2496ed' },
   { name: 'Vercel', icon: <SiVercel />, color: '#ffffff' },
 ];
+```
+
+- [ ] **Step 1b: Write `SkillSection.tsx`**
+
+```tsx
+import SectionTitle from '../sectionTitle/SectionTitle';
+import { technologies, tools, type SkillItem } from '../../data/skills';
+import './SkillSection.css';
 
 function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean }) {
   const doubled = [...items, ...items];
@@ -1911,13 +1929,14 @@ git commit -m "Add SkillSection marquee"
 ## Task 7: Experience + ExperienceCard + Calendar
 
 **Files:**
+- Create: `src/data/experience.tsx`
 - Create: `src/components/experience/Experience.tsx`, `src/components/experience/ExperienceCard.tsx`, `src/components/experience/Experience.css`
 - Create: `src/components/calendar/Calendar.tsx`, `src/components/calendar/Calendar.css`
 - Modify: `src/pages/home/Home.tsx`
 
 **Interfaces:**
 - Consumes: `SectionTitle` (Task 3), `react-github-calendar`, `profile.githubUsername` (Task 4).
-- Produces: `ExperienceCard` props: `{ logoUrl: string; company: string; links?: { url: string; icon: ReactNode }[]; status: 'present' | 'past' | 'future'; role: string; dates: string; description: string[]; isExpanded: boolean; onToggle: () => void }`. `Experience` and `Calendar` default exports.
+- Produces: `ExperienceEntry` interface + `experienceEntries: ExperienceEntry[]` from `src/data/experience.tsx`. `ExperienceCard` props: `{ logoUrl: string; company: string; links?: { url: string; icon: ReactNode }[]; status: 'present' | 'past' | 'future'; role: string; dates: string; description: string[]; isExpanded: boolean; onToggle: () => void }`. `Experience` and `Calendar` default exports.
 
 - [ ] **Step 1: Write `ExperienceCard.tsx`**
 
@@ -1978,22 +1997,30 @@ function ExperienceCard({ logoUrl, company, links = [], status, role, dates, des
 export default ExperienceCard;
 ```
 
-- [ ] **Step 2: Write `Experience.tsx`**
+- [ ] **Step 1b: Write `src/data/experience.tsx`**
+
+Content lives in `src/data/`, never hardcoded in the component (Global Constraints).
 
 ```tsx
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
-import SectionTitle from '../sectionTitle/SectionTitle';
-import ExperienceCard from './ExperienceCard';
-import Calendar from '../calendar/Calendar';
-import './Experience.css';
 
-const EXPERIENCE = [
+export interface ExperienceEntry {
+  company: string;
+  role: string;
+  dates: string;
+  status: 'present' | 'past' | 'future';
+  logoUrl: string;
+  description: string[];
+  links?: { url: string; icon: ReactNode }[];
+}
+
+export const experienceEntries: ExperienceEntry[] = [
   {
     company: 'MemoryOS',
     role: 'Founder & Developer',
     dates: 'Present',
-    status: 'present' as const,
+    status: 'present',
     logoUrl: '/images/profile/avatar.png',
     description: [
       'Designing and building a personal memory and knowledge system from the ground up.',
@@ -2002,6 +2029,17 @@ const EXPERIENCE = [
     links: [{ url: 'https://github.com/thecodermusab', icon: <FaExternalLinkAlt /> }],
   },
 ];
+```
+
+- [ ] **Step 2: Write `Experience.tsx`**
+
+```tsx
+import { useState } from 'react';
+import SectionTitle from '../sectionTitle/SectionTitle';
+import ExperienceCard from './ExperienceCard';
+import Calendar from '../calendar/Calendar';
+import { experienceEntries } from '../../data/experience';
+import './Experience.css';
 
 function Experience() {
   const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
@@ -2010,7 +2048,7 @@ function Experience() {
     <section className="experience-section container">
       <SectionTitle>Work Experience</SectionTitle>
       <div className="experience-timeline">
-        {EXPERIENCE.map((entry, i) => (
+        {experienceEntries.map((entry, i) => (
           <ExperienceCard
             key={entry.company}
             {...entry}
@@ -2179,8 +2217,12 @@ export default Experience;
 
 - [ ] **Step 4: Write `Calendar.tsx`**
 
+`transformData` runs during render, so it MUST stay side-effect-free — calling `setState`
+inside it triggers React's render-phase-update warning. Record the sum into a ref during
+render, then commit it to state from a post-render effect guarded by an equality check.
+
 ```tsx
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import GitHubCalendar from 'react-github-calendar';
 import { profile } from '../../data/profile';
 import './Calendar.css';
@@ -2190,7 +2232,15 @@ const THEME = {
 };
 
 function Calendar() {
+  const totalRef = useRef<number | null>(null);
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
+
+  // Runs after every render; commits the ref the (pure) transformData filled in.
+  useEffect(() => {
+    if (totalRef.current !== null && totalRef.current !== totalContributions) {
+      setTotalContributions(totalRef.current);
+    }
+  });
 
   return (
     <div className="calendar-card">
@@ -2202,8 +2252,7 @@ function Calendar() {
         blockSize={11}
         blockMargin={4}
         transformData={(contributions) => {
-          const total = contributions.reduce((sum, day) => sum + day.count, 0);
-          setTotalContributions(total);
+          totalRef.current = contributions.reduce((sum, day) => sum + day.count, 0);
           return contributions;
         }}
       />
@@ -2216,6 +2265,9 @@ function Calendar() {
 
 export default Calendar;
 ```
+
+**Acceptance for this step:** with `pnpm dev` running and `/` open, the browser console shows
+no "Cannot update a component while rendering a different component" warning.
 
 - [ ] **Step 5: Write `Calendar.css`**
 
@@ -2912,14 +2964,22 @@ export default ContactMe;
 - [ ] **Step 6: Write `Footer.tsx`**
 
 ```tsx
+import { useEffect, useState } from 'react';
 import { BsFillArrowThroughHeartFill } from 'react-icons/bs';
 import { useVisitorCounter } from '../../hooks/useVisitorCounter';
 import './Footer.css';
 
 function Footer() {
   const { visitorCount, loading } = useVisitorCounter();
-  const year = new Date().getFullYear();
-  const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const year = now.getFullYear();
+  const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
   return (
     <footer className="footer container">
@@ -3679,13 +3739,14 @@ git commit -m "Add full blog component library"
 ## Task 13: Sample Blog Post + BlogLayout Listing Page
 
 **Files:**
+- Create: `src/data/posts.ts`
 - Create: `src/pages/blogs/HowIPlanBeforeIBuild.tsx`
 - Modify: `src/pages/blogs/BlogLayout.tsx`
 - Modify: `src/App.tsx`
 
 **Interfaces:**
 - Consumes: every export from `src/components/blogs/components/index.ts` (Task 12), `BlogLayoutContainer` (Task 12).
-- Produces: route `/blogs/how-i-plan-before-i-build`.
+- Produces: `BlogPostMeta` interface + `posts: BlogPostMeta[]` from `src/data/posts.ts`. Route `/blogs/how-i-plan-before-i-build`.
 
 - [ ] **Step 1: Write the sample post, exercising every blog component**
 
@@ -3778,26 +3839,39 @@ function HowIPlanBeforeIBuild() {
 export default HowIPlanBeforeIBuild;
 ```
 
-- [ ] **Step 2: Write `BlogLayout.tsx` listing page**
+- [ ] **Step 1b: Write `src/data/posts.ts`**
 
-```tsx
-import { Link } from 'react-router-dom';
-import SectionTitle from '../../components/sectionTitle/SectionTitle';
+Content lives in `src/data/`, never hardcoded in the component (Global Constraints).
 
-const POSTS = [
+```typescript
+export interface BlogPostMeta {
+  slug: string;
+  title: string;
+  desc: string;
+}
+
+export const posts: BlogPostMeta[] = [
   {
     slug: '/blogs/how-i-plan-before-i-build',
     title: 'How I Plan Before I Build',
     desc: 'A short test post that exercises every component in this blog system.',
   },
 ];
+```
+
+- [ ] **Step 2: Write `BlogLayout.tsx` listing page**
+
+```tsx
+import { Link } from 'react-router-dom';
+import SectionTitle from '../../components/sectionTitle/SectionTitle';
+import { posts } from '../../data/posts';
 
 function BlogLayout() {
   return (
     <main className="container" style={{ marginTop: 'var(--space-24)' }}>
       <SectionTitle>Blog</SectionTitle>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-10)' }}>
-        {POSTS.map((post) => (
+        {posts.map((post) => (
           <Link
             key={post.slug}
             to={post.slug}
