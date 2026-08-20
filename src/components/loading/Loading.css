@@ -26,6 +26,16 @@
   }
 }
 
+/* The base path ships stroke-dasharray/offset of 30 on a 30-unit subpath, which is
+   entirely inside the dash gap — visible only because the animation moves it. So
+   cancelling the animation must also pull the offset to 0, or the trace disappears. */
+@media (prefers-reduced-motion: reduce) {
+  .loading-trace-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 .loading-text {
   font-family: var(--font-mono);
   color: var(--text-dim);

@@ -9,6 +9,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Deliberately dark-only site: without this, non-WebKit scrollbars, form controls
+     and the /resume PDF iframe chrome render light against the dark page. */
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -33,6 +42,13 @@ a {
 button {
   font: inherit;
   cursor: pointer;
+}
+
+/* Keyboard equivalent for the hover states used throughout the site. */
+:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 ul,

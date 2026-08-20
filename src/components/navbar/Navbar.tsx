@@ -28,7 +28,8 @@ function Navbar() {
           ))}
         </nav>
         <a className="navbar-star" href={profile.githubUrl} target="_blank" rel="noreferrer">
-          <FaGithub /> <FaStar className="navbar-star-icon" /> Open-source
+          <FaGithub aria-hidden="true" /> <FaStar className="navbar-star-icon" aria-hidden="true" />{' '}
+          Open-source
         </a>
       </div>
     </header>

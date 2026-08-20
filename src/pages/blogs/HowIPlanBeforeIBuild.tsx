@@ -56,10 +56,7 @@ function HowIPlanBeforeIBuild() {
       <BlogParagraph>
         Here's a snapshot of a project I built by following exactly that checklist:
       </BlogParagraph>
-      <BlogImage
-        src="/images/projects/memoryos.png"
-        alt="Screenshot of the MemoryOS project dashboard"
-      />
+      <BlogImage src="/images/projects/memoryos.png" alt="Placeholder image" />
 
       <BlogHeader>2. Set up the project</BlogHeader>
       <BlogTerminal
@@ -93,8 +90,8 @@ function HowIPlanBeforeIBuild() {
       </BlogParagraph>
       <BlogImages
         images={[
-          { src: '/images/projects/devboard.png', alt: 'Screenshot of the DevBoard project' },
-          { src: '/images/projects/pyautomate.png', alt: 'Screenshot of the PyAutomate project' },
+          { src: '/images/projects/devboard.png', alt: 'Placeholder image' },
+          { src: '/images/projects/pyautomate.png', alt: 'Placeholder image' },
         ]}
       />
 

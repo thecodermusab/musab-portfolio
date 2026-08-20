@@ -8,7 +8,7 @@ export interface ExperienceEntry {
   status: 'present' | 'past' | 'future';
   logoUrl: string;
   description: string[];
-  links?: { url: string; icon: ReactNode }[];
+  links?: { url: string; icon: ReactNode; label: string }[];
 }
 
 export const experienceEntries: ExperienceEntry[] = [
@@ -22,6 +22,12 @@ export const experienceEntries: ExperienceEntry[] = [
       'Designing and building a personal memory and knowledge system from the ground up.',
       'Working across the stack with Next.js, TypeScript, and Python.',
     ],
-    links: [{ url: 'https://github.com/thecodermusab', icon: <FaExternalLinkAlt /> }],
+    links: [
+      {
+        url: 'https://github.com/thecodermusab',
+        icon: <FaExternalLinkAlt />,
+        label: 'MemoryOS on GitHub',
+      },
+    ],
   },
 ];

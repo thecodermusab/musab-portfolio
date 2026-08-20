@@ -82,8 +82,12 @@ function HeroSection() {
               {s.icon}
             </a>
           ))}
-        <FaLinkedin className="hero-icon-inactive" title="LinkedIn — coming soon" />
-        <FaMedium className="hero-icon-inactive" title="Medium — coming soon" />
+        <FaLinkedin
+          className="hero-icon-inactive"
+          title="LinkedIn — coming soon"
+          aria-hidden="true"
+        />
+        <FaMedium className="hero-icon-inactive" title="Medium — coming soon" aria-hidden="true" />
       </div>
     </section>
   );

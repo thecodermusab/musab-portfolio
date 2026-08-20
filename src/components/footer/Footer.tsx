@@ -23,7 +23,8 @@ function Footer() {
     <footer className="footer container">
       <p className="footer-quote">"Nothing Is Perfect — But You Can Make It Better."</p>
       <p className="footer-attribution">
-        Designed &amp; Made with <BsFillArrowThroughHeartFill className="footer-heart" />
+        Designed &amp; Made with{' '}
+        <BsFillArrowThroughHeartFill className="footer-heart" aria-hidden="true" />
       </p>
       <div className="footer-bottom">
         <span>{year}. All rights reserved</span>

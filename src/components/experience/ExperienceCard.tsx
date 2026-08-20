@@ -5,7 +5,7 @@ import './Experience.css';
 interface ExperienceCardProps {
   logoUrl: string;
   company: string;
-  links?: { url: string; icon: ReactNode }[];
+  links?: { url: string; icon: ReactNode; label: string }[];
   status: 'present' | 'past' | 'future';
   role: string;
   dates: string;
@@ -48,6 +48,7 @@ function ExperienceCard({
               target="_blank"
               rel="noreferrer"
               className="experience-link"
+              aria-label={link.label}
             >
               {link.icon}
             </a>

@@ -1,4 +1,12 @@
-import { forwardRef, useState, useId, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useState,
+  useId,
+  cloneElement,
+  isValidElement,
+  type ReactNode,
+  type ReactElement,
+} from 'react';
 import './Tooltip.css';
 
 interface TooltipProps {
@@ -16,17 +24,24 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
     const show = () => setVisible(true);
     const hide = () => setVisible(false);
 
+    // aria-describedby does not inherit, so it has to sit on the focusable child
+    // itself — on the wrapper it would never reach the control a screen reader lands on.
+    const describedChild = isValidElement(children)
+      ? cloneElement(children as ReactElement<{ 'aria-describedby'?: string }>, {
+          'aria-describedby': bubbleId,
+        })
+      : children;
+
     return (
       <div
         ref={ref}
         className={`tooltip-wrapper ${className}`}
-        aria-describedby={bubbleId}
         onMouseEnter={show}
         onMouseLeave={hide}
         onFocus={show}
         onBlur={hide}
       >
-        {children}
+        {describedChild}
         <span
           id={bubbleId}
           role="tooltip"
