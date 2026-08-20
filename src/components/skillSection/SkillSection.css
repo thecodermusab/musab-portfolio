@@ -9,7 +9,6 @@
 
 .marquee-track {
   display: flex;
-  gap: var(--space-8);
   width: max-content;
   animation: marquee 60s linear infinite;
 }
@@ -32,6 +31,12 @@
   letter-spacing: var(--tracking-widest, 0.5px);
   white-space: nowrap;
   color: var(--text-primary);
+  /* Each pill carries its own trailing space instead of using container `gap`.
+     With `gap`, a doubled track has an odd number of gaps (2n-1), so
+     translateX(-50%) lands g/2 short of the true copy boundary and the loop
+     visibly snaps. Per-item margin makes each copy's span self-contained, so
+     -50% is exactly one copy. */
+  margin-right: var(--space-8);
 }
 
 @keyframes marquee {
@@ -64,6 +69,7 @@
     animation: none;
     width: 100%;
     flex-wrap: wrap;
+    row-gap: var(--space-4);
   }
 
   .marquee-track > [aria-hidden='true'] {
