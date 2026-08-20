@@ -2220,12 +2220,17 @@ export default Experience;
 
 - [ ] **Step 4: Write `Calendar.tsx`**
 
-`transformData` runs during render, so it MUST stay side-effect-free — calling `setState`
-inside it triggers React's render-phase-update warning. Record the sum into a ref during
-render, then commit it to state from a post-render effect guarded by an equality check.
+The library renders its own total-count line and lets you supply the wording via
+`labels.totalCount`, which supports a `{{count}}` placeholder. Use that — it produces the
+reference site's exact sentence with no component state, no ref, and no effect. Do NOT
+call `setState` from `transformData`: that function runs during render, and updating state
+there triggers React's render-phase-update warning.
+
+Verified against the installed typings (`react-activity-calendar@2.7.15`): `ThemeInput`
+accepts a `dark`-only scale, and `labels`, `colorScheme`, `blockSize`, `blockMargin`, and
+`fontSize` are all valid props.
 
 ```tsx
-import { useState, useRef, useEffect } from 'react';
 import GitHubCalendar from 'react-github-calendar';
 import { profile } from '../../data/profile';
 import './Calendar.css';
@@ -2235,16 +2240,6 @@ const THEME = {
 };
 
 function Calendar() {
-  const totalRef = useRef<number | null>(null);
-  const [totalContributions, setTotalContributions] = useState<number | null>(null);
-
-  // Runs after every render; commits the ref the (pure) transformData filled in.
-  useEffect(() => {
-    if (totalRef.current !== null && totalRef.current !== totalContributions) {
-      setTotalContributions(totalRef.current);
-    }
-  });
-
   return (
     <div className="calendar-card">
       <GitHubCalendar
@@ -2254,14 +2249,8 @@ function Calendar() {
         fontSize={12}
         blockSize={11}
         blockMargin={4}
-        transformData={(contributions) => {
-          totalRef.current = contributions.reduce((sum, day) => sum + day.count, 0);
-          return contributions;
-        }}
+        labels={{ totalCount: 'This year, I achieved {{count}} contributions' }}
       />
-      {totalContributions !== null && (
-        <p className="calendar-total">This year, I achieved {totalContributions} contributions</p>
-      )}
     </div>
   );
 }
@@ -2269,19 +2258,24 @@ function Calendar() {
 export default Calendar;
 ```
 
-**Acceptance for this step:** with `pnpm dev` running and `/` open, the browser console shows
-no "Cannot update a component while rendering a different component" warning.
+**Acceptance for this step:** with `pnpm dev` running and `/` open, the calendar renders
+real contribution squares for `thecodermusab`, the total line reads "This year, I achieved
+N contributions", and the browser console shows no React warnings.
 
 - [ ] **Step 5: Write `Calendar.css`**
+
+The total-count line and legend are rendered by the library inside a `<footer>`, so style
+them with descendant selectors rather than a class of our own.
 
 ```css
 .calendar-card {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   padding: var(--space-10);
+  overflow-x: auto;
 }
 
-.calendar-total {
+.calendar-card footer {
   margin-top: var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
