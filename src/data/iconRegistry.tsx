@@ -122,5 +122,7 @@ export const iconNames = Object.keys(iconRegistry) as IconName[];
  * visible placeholder instead of a blank page.
  */
 export function resolveIcon(name: string): IconType {
-  return (iconRegistry as Record<string, IconType>)[name] ?? HiOutlineQuestionMarkCircle;
+  return (
+    (iconRegistry as Record<string, IconType | undefined>)[name] ?? HiOutlineQuestionMarkCircle
+  );
 }

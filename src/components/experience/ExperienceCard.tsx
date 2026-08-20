@@ -1,11 +1,12 @@
 import { HiChevronDown } from 'react-icons/hi2';
-import { resolveIcon, type IconName } from '../../data/iconRegistry';
+import { resolveIcon } from '../../data/iconRegistry';
+import type { ExperienceLink } from '../../data/experience';
 import './Experience.css';
 
 interface ExperienceCardProps {
   logoUrl: string;
   company: string;
-  links?: { url: string; icon: IconName; label: string }[];
+  links?: ExperienceLink[];
   status: 'present' | 'past' | 'future';
   role: string;
   dates: string;
