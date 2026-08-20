@@ -20,7 +20,11 @@ export async function fetchAllContent(): Promise<SiteContent> {
       try {
         const snap = await getDoc(doc(db!, 'content', key));
         return [key, guardSection(key, snap.exists() ? snap.data() : undefined)] as const;
-      } catch {
+      } catch (error) {
+        // Falling back to the compiled default for this section only. Logged
+        // because a silent fallback is very hard to diagnose — a permission-denied
+        // from a misconfigured security rule looks identical to "no edits yet".
+        console.warn(`[content] Failed to load section "${key}"; using default.`, error);
         return [key, defaultContent[key]] as const;
       }
     }),
