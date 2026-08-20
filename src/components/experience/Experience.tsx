@@ -10,7 +10,7 @@ function Experience() {
 
   return (
     <section className="experience-section container">
-      <SectionTitle>Work Experience</SectionTitle>
+      <SectionTitle as="h2">Work Experience</SectionTitle>
       <div className="experience-timeline">
         {experienceEntries.map((entry, i) => (
           <ExperienceCard

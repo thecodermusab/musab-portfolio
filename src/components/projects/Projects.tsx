@@ -8,7 +8,7 @@ import './Projects.css';
 function Projects() {
   return (
     <section className="projects-section container">
-      <SectionTitle>My Projects</SectionTitle>
+      <SectionTitle as="h2">My Projects</SectionTitle>
       <div className="project-grid">
         {featuredProjects.map((project) => (
           <ProjectCard key={project.name} {...project} />

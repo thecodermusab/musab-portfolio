@@ -2,6 +2,12 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
+interface ProjectCardProps extends ProjectData {
+  /** Heading level for the card title. h3 on the home page (nested under the
+   *  "My Projects" h2); h2 on /projects, where the page h1 is the only heading above it. */
+  titleAs?: 'h2' | 'h3';
+}
+
 function ProjectCard({
   banner,
   name,
@@ -12,7 +18,9 @@ function ProjectCard({
   isUnderDevelopment,
   isPrivate,
   stats,
-}: ProjectData) {
+  titleAs = 'h3',
+}: ProjectCardProps) {
+  const TitleTag = titleAs;
   return (
     <article className="project-card">
       <div className="project-banner-wrap">
@@ -27,7 +35,7 @@ function ProjectCard({
       </div>
       <div className="project-info">
         <div className="project-title-row">
-          <h3 className="project-name">{name}</h3>
+          <TitleTag className="project-name">{name}</TitleTag>
           <div className="project-links">
             {live && (
               <a href={live} target="_blank" rel="noreferrer" className="project-link-btn">

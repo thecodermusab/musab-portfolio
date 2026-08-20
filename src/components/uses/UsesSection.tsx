@@ -6,7 +6,7 @@ import './UsesSection.css';
 function UsesSection() {
   return (
     <section className="uses-section container">
-      <SectionTitle>/uses</SectionTitle>
+      <SectionTitle as="h2">/uses</SectionTitle>
       <div className="uses-teaser-card">
         <p>Curious about my setup? Check out the tools, gear, and software I use daily.</p>
         <Link to="/uses" className="uses-teaser-link">

@@ -25,7 +25,7 @@ function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean 
 function SkillSection() {
   return (
     <section className="skill-section container">
-      <SectionTitle>My Skills</SectionTitle>
+      <SectionTitle as="h2">My Skills</SectionTitle>
       <MarqueeRow items={technologies} />
       <MarqueeRow items={tools} reverse />
     </section>

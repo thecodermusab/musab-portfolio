@@ -6,7 +6,7 @@ function AllProjects() {
   return (
     <div className="project-grid">
       {allProjects.map((project) => (
-        <ProjectCard key={project.name} {...project} />
+        <ProjectCard key={project.name} {...project} titleAs="h2" />
       ))}
     </div>
   );
