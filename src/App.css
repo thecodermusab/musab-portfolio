@@ -1,0 +1,195 @@
+:root {
+  /* Backgrounds */
+  --bg-primary: #0b0d0e;
+  --bg-surface: #1a1b1c;
+  --bg-surface-elevated: #232326;
+  --bg-surface-subtle: #151515;
+  --bg-loading: #0a0a0a;
+  --bg-avatar-border: #0a0a0b;
+  --bg-skeleton: #18181b;
+  --bg-gradient-start: #1a1a1a;
+  --bg-gradient-end: #0d0d0d;
+  --bg-tweet: #1f1f23;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #b4b4b4;
+  --text-muted: #999999;
+  --text-faint: #71767b;
+  --text-dim: #666666;
+  --text-faintest: #555555;
+  --text-ghost: #333333;
+
+  /* Borders */
+  --border-default: #444444;
+  --border-hover: #888888;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-inset: #ffffff14;
+  --border-inset-highlight: #ffffff33;
+
+  /* Accents */
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #60a5fa;
+  --accent-amber: #f59e0b;
+  --accent-green: #1ef801;
+  --accent-green-surface: #22c55e;
+  --accent-red: #ef4444;
+  --accent-yellow: #fbbf24;
+  --accent-discord: #5865f2;
+  --accent-discord-hover: #4752c4;
+  --accent-discord-green: #23a559;
+
+  /* Status */
+  --status-active: #02ff67ff;
+  --status-active-bg: #091d11;
+  --status-active-glow: rgba(2, 255, 103, 0.5);
+  --status-past: #ff3333;
+  --status-past-bg: #1d0909;
+  --status-past-glow: rgba(255, 51, 51, 0.5);
+  --status-future: #ffaa00;
+  --status-future-bg: #1d1509;
+  --status-future-glow: rgba(255, 170, 0, 0.5);
+  --status-role: #4ade80;
+
+  /* Blog */
+  --blog-tag-bg: #18181b;
+  --blog-tip-border: #22c55e;
+  --blog-tip-bg: rgba(34, 197, 94, 0.05);
+  --blog-tip-text: #86efac;
+  --blog-warn-border: #fbbf24;
+  --blog-warn-bg: rgba(251, 191, 36, 0.05);
+  --blog-warn-text: #fde047;
+  --blog-dont-border: #ef4444;
+  --blog-dont-bg: rgba(239, 68, 68, 0.05);
+  --blog-dont-text: #fca5a5;
+  --blog-highlight-white: rgba(255, 255, 255, 0.15);
+  --blog-highlight-normal: rgba(255, 255, 255, 0.08);
+  --blog-text-line-bg: rgba(255, 255, 255, 0.03);
+
+  /* Heart / overlay */
+  --heart-hover: rgb(190, 29, 29);
+  --heart-glow: #e63946aa;
+  --overlay-hover: #0008;
+  --selection-bg: rgba(180, 180, 180, 0.3);
+  --scrollbar-track: rgba(255, 255, 255, 0.02);
+
+  /* Calendar */
+  --cal-level-0: #383838;
+  --cal-level-1: #606060;
+  --cal-level-2: #8c8c8c;
+  --cal-level-3: #bababa;
+  --cal-level-4: #ebebeb;
+
+  /* Typography */
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-ui: 'Figtree', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-mono-alt: 'JetBrains Mono', 'JetBrains Mono Fallback', sans-serif;
+
+  --text-xs: 0.6rem;
+  --text-sm: 0.7rem;
+  --text-base-sm: 0.75rem;
+  --text-base: 0.85rem;
+  --text-md: 0.9rem;
+  --text-body: 0.95rem;
+  --text-body-lg: 1rem;
+  --text-lg: 1.1rem;
+  --text-xl: 1.3rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+
+  /* Spacing */
+  --container-max: 700px;
+  --container-padding: 18px;
+  --container-padding-md: 25px;
+  --container-padding-sm: 20px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-8: 16px;
+  --space-10: 20px;
+  --space-12: 24px;
+  --space-16: 32px;
+  --space-20: 40px;
+  --space-24: 48px;
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+  --radius-round: 50px;
+
+  /* Shadows */
+  --shadow-sm: 0px 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 2px 8px -4px #0006;
+  --shadow-btn: 0px 32px 64px -16px #0006, 0px 16px 32px -8px #0006, 0px 8px 16px -4px #0004,
+    0px 4px 8px -2px #0004, 0px -8px 16px -1px #0003, 0px 2px 4px -1px #0004,
+    0px 0px 0px 1px #000, inset 0px 0px 0px 1px #ffffff14, inset 0px 1px 0px #ffffff33;
+  --shadow-btn-hover: 0px 40px 80px -16px #0008, 0px 20px 40px -8px #0008,
+    0px 12px 20px -4px #0006, 0px 6px 12px -2px #0006, 0px -12px 20px -1px #0004,
+    0px 4px 8px -1px #0006, 0px 0px 0px 1px #000, inset 0px 0px 0px 1px #ffffff20,
+    inset 0px 1px 0px #ffffff40;
+
+  /* Motion */
+  --duration-fast: 0.2s;
+  --duration-normal: 0.25s;
+  --duration-slow: 0.3s;
+  --duration-slower: 0.6s;
+  --duration-page: 0.8s;
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-material: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-loading: cubic-bezier(0.5, 0, 0.9, 1);
+}
+
+html,
+body {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-3xl);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  scroll-margin-top: 50px;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 0 var(--container-padding-md);
+  }
+}
+@media (max-width: 400px) {
+  .container {
+    padding: 0 var(--container-padding-sm);
+  }
+}
