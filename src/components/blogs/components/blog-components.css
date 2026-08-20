@@ -199,7 +199,7 @@ ul.blog-list {
   margin-top: var(--space-16);
 }
 .blog-author-avatar {
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 .blog-author-name {
   font-weight: 600;
