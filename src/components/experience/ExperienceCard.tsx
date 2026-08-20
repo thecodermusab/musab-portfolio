@@ -1,0 +1,54 @@
+import type { ReactNode } from 'react';
+import { HiChevronDown } from 'react-icons/hi2';
+import './Experience.css';
+
+interface ExperienceCardProps {
+  logoUrl: string;
+  company: string;
+  links?: { url: string; icon: ReactNode }[];
+  status: 'present' | 'past' | 'future';
+  role: string;
+  dates: string;
+  description: string[];
+  isExpanded: boolean;
+  onToggle: () => void;
+}
+
+const STATUS_LABEL: Record<ExperienceCardProps['status'], string> = {
+  present: 'Active',
+  past: 'Done',
+  future: 'Upcoming',
+};
+
+function ExperienceCard({ logoUrl, company, links = [], status, role, dates, description, isExpanded, onToggle }: ExperienceCardProps) {
+  return (
+    <div className="experience-card">
+      <div className={`experience-dot experience-dot-${status}`} />
+      <img className="experience-logo" src={logoUrl} alt={company} width={40} height={40} />
+      <div className="experience-body">
+        <div className="experience-header">
+          <span className="experience-company">{company}</span>
+          <span className={`experience-status experience-status-${status}`}>{STATUS_LABEL[status]}</span>
+          {links.map((link) => (
+            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="experience-link">
+              {link.icon}
+            </a>
+          ))}
+        </div>
+        <p className="experience-role">{role}</p>
+        <button className="experience-toggle" onClick={onToggle} aria-expanded={isExpanded}>
+          {dates} <HiChevronDown className={isExpanded ? 'experience-chevron-open' : ''} />
+        </button>
+        <div className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}>
+          <ul className="experience-desc">
+            {description.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ExperienceCard;
