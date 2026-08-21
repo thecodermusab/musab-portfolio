@@ -9,9 +9,8 @@ It assumes you have never used Firebase before. Every step says exactly what
 to click.
 
 If you already created a Firebase project for this portfolio and hit a wall
-where the database looked nothing like Firestore — skip ahead to
-[A mistake worth naming: Realtime Database vs. Cloud Firestore](#a-mistake-worth-naming-realtime-database-vs-cloud-firestore)
-first, then come back to Step 2.
+where the database looked nothing like Firestore — that's addressed head-on
+in [Step 2](#2-enable-cloud-firestore-not-realtime-database) below.
 
 ## Contents
 
