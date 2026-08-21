@@ -7,8 +7,12 @@ function AllProjects() {
   const allProjects = [...projects.featured, ...projects.additional];
   return (
     <div className="project-grid">
-      {allProjects.map((project) => (
-        <ProjectCard key={project.name} {...project} titleAs="h2" />
+      {/* Index keys: project names are owner-editable, and this list concatenates
+          both arrays, so a project appearing in featured and additional would
+          collide on name. The list is re-rendered from a wholesale-replaced
+          array and its rows hold no local state, so index is correct here. */}
+      {allProjects.map((project, i) => (
+        <ProjectCard key={i} {...project} titleAs="h2" />
       ))}
     </div>
   );

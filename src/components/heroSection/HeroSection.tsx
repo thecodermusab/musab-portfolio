@@ -31,7 +31,7 @@ function HeroSection() {
         <img
           className="hero-avatar"
           src={showQR ? userImages.profile.qrCode : userImages.profile.avatar}
-          alt={showQR ? 'QR code linking to Musab Moahmed’s GitHub profile' : profile.name}
+          alt={showQR ? `QR code linking to ${profile.name}’s GitHub profile` : profile.name}
           width={140}
           height={140}
         />
@@ -60,8 +60,10 @@ function HeroSection() {
       </div>
 
       <ul className="hero-bio">
-        {profile.bioLines.map((line) => (
-          <li key={line}>{line}</li>
+        {/* Index key: bio lines are owner-editable free text, so duplicates are
+            possible. Re-rendered from a replaced array with no per-row state. */}
+        {profile.bioLines.map((line, i) => (
+          <li key={i}>{line}</li>
         ))}
       </ul>
 
@@ -69,13 +71,17 @@ function HeroSection() {
         <a className="hero-email-btn" href={`mailto:${profile.email}`}>
           <HiOutlineEnvelope /> Email Me
         </a>
+        {/* Excluded by URL scheme, not by name: the dedicated "Email Me" button
+            above already covers the mailto: link, and matching on the name would
+            grow a duplicate email icon the moment the owner renames that link.
+            ContactMe identifies the same link the same way. */}
         {socialLinks.items
-          .filter((s) => s.name !== 'Email')
-          .map((s) => {
+          .filter((s) => !s.url.startsWith('mailto:'))
+          .map((s, i) => {
             const Icon = resolveIcon(s.icon);
             return (
               <a
-                key={s.name}
+                key={i}
                 className="hero-icon-btn"
                 href={s.url}
                 target="_blank"

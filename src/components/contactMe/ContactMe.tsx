@@ -10,12 +10,15 @@ function ContactMe() {
         <h2 className="contact-title">Let's Connect</h2>
         <p className="contact-desc">Feel free to reach out through any of these platforms</p>
         <div className="contact-links">
-          {socialLinks.items.map((link) => {
+          {/* Index key: link names are owner-editable and a new link starts with
+              an empty name, so name is not unique. Re-rendered from a replaced
+              array with no per-row state. */}
+          {socialLinks.items.map((link, i) => {
             const isExternal = !link.url.startsWith('mailto:');
             const Icon = resolveIcon(link.icon);
             return (
               <a
-                key={link.name}
+                key={i}
                 href={link.url}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noreferrer' : undefined}

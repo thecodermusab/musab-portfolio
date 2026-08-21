@@ -11,8 +11,12 @@ function Projects() {
     <section className="projects-section container">
       <SectionTitle as="h2">My Projects</SectionTitle>
       <div className="project-grid">
-        {projects.featured.map((project) => (
-          <ProjectCard key={project.name} {...project} />
+        {/* Index keys: project names are owner-editable and a new project starts
+            with an empty name, so name is not unique. The list is re-rendered
+            from a wholesale-replaced array and its rows hold no local state, so
+            index is a correct key here. */}
+        {projects.featured.map((project, i) => (
+          <ProjectCard key={i} {...project} />
         ))}
       </div>
       <Link to="/projects" className="projects-view-all">

@@ -13,9 +13,13 @@ function Experience() {
     <section className="experience-section container">
       <SectionTitle as="h2">Work Experience</SectionTitle>
       <div className="experience-timeline">
+        {/* Index key: company is owner-editable, starts empty on a new entry, and
+            two roles at one employer is normal — so it is not unique. The
+            expanded row is already tracked by index in this component's state,
+            which is the identity that matters here. */}
         {experience.items.map((entry, i) => (
           <ExperienceCard
-            key={entry.company}
+            key={i}
             {...entry}
             isExpanded={expandedIdx === i}
             onToggle={() => setExpandedIdx(expandedIdx === i ? null : i)}

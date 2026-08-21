@@ -42,11 +42,14 @@ function ExperienceCard({
           <span className={`experience-status experience-status-${status}`}>
             {STATUS_LABEL[status]}
           </span>
-          {links.map((link) => {
+          {/* Index keys throughout this card: every field is owner-editable and
+              starts empty on a new item, so none is unique. These lists are
+              re-rendered from a replaced array and hold no per-row state. */}
+          {links.map((link, i) => {
             const Icon = resolveIcon(link.icon);
             return (
               <a
-                key={link.url}
+                key={i}
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
@@ -67,8 +70,8 @@ function ExperienceCard({
           inert={!isExpanded}
         >
           <ul className="experience-desc">
-            {description.map((line) => (
-              <li key={line}>{line}</li>
+            {description.map((line, i) => (
+              <li key={i}>{line}</li>
             ))}
           </ul>
         </div>

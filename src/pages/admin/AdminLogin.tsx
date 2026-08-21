@@ -7,7 +7,9 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import './admin.css';
 
 function AdminLogin() {
-  usePageMeta('Sign in — Musab Moahmed');
+  // noindex: a sign-in form on a personal portfolio has no business in search
+  // results. robots.txt disallows /admin as well.
+  usePageMeta('Sign in — Musab Moahmed', undefined, true);
   const { user, loading } = useAuth();
   const location = useLocation();
   const [email, setEmail] = useState('');

@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/navbar/Navbar';
 import Loading from './components/loading/Loading';
 import ClickSpark from './components/ClickSpark';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { lazyWithDelay } from './utils/lazyWithDelay';
 import { ContentProvider } from './contexts/ContentContext';
 import { AuthProvider } from './contexts/AuthContext';
@@ -38,25 +39,30 @@ function App() {
           <Navbar />
           <ClickSpark sparkColor="#ffffff" sparkSize={10} sparkRadius={15} sparkCount={8}>
             <Suspense fallback={<Loading />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/home" element={<Home />} />
-                <Route path="/projects" element={<ProjectsLayout />} />
-                <Route path="/blogs" element={<BlogLayout />} />
-                <Route path="/blogs/how-i-plan-before-i-build" element={<HowIPlanBeforeIBuild />} />
-                <Route path="/uses" element={<UsesLayout />} />
-                <Route path="/resume" element={<ResumeLayout />} />
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route
-                  path="/admin"
-                  element={
-                    <RequireAuth>
-                      <AdminLayout />
-                    </RequireAuth>
-                  }
-                />
-                <Route path="*" element={<PageNotFound />} />
-              </Routes>
+              <ErrorBoundary>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/home" element={<Home />} />
+                  <Route path="/projects" element={<ProjectsLayout />} />
+                  <Route path="/blogs" element={<BlogLayout />} />
+                  <Route
+                    path="/blogs/how-i-plan-before-i-build"
+                    element={<HowIPlanBeforeIBuild />}
+                  />
+                  <Route path="/uses" element={<UsesLayout />} />
+                  <Route path="/resume" element={<ResumeLayout />} />
+                  <Route path="/admin/login" element={<AdminLogin />} />
+                  <Route
+                    path="/admin"
+                    element={
+                      <RequireAuth>
+                        <AdminLayout />
+                      </RequireAuth>
+                    }
+                  />
+                  <Route path="*" element={<PageNotFound />} />
+                </Routes>
+              </ErrorBoundary>
             </Suspense>
             <Analytics />
           </ClickSpark>

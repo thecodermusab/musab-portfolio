@@ -41,7 +41,7 @@ function renderEditor(key: SectionKey) {
 }
 
 function AdminLayout() {
-  usePageMeta('Admin — Musab Moahmed');
+  usePageMeta('Admin — Musab Moahmed', undefined, true);
   const { user } = useAuth();
   const { loading } = useContent();
   const [active, setActive] = useState<SectionKey>('profile');

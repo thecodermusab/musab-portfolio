@@ -1,0 +1,27 @@
+.error-boundary {
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.error-boundary-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.error-boundary-text {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.error-boundary-link {
+  color: var(--accent-blue);
+  transition: color var(--duration-fast) ease;
+}
+
+.error-boundary-link:hover {
+  color: var(--accent-blue-hover);
+}

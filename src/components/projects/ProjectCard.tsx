@@ -60,8 +60,10 @@ function ProjectCard({
         <p className="project-desc">{desc}</p>
         <p className="project-tech-label">Technologies Used:</p>
         <div className="project-tech-list">
-          {tech.map((t) => (
-            <span key={t} className="project-tech-pill">
+          {/* Index key: entries are owner-editable free text, so duplicates are
+              possible. Re-rendered from a replaced array with no per-row state. */}
+          {tech.map((t, i) => (
+            <span key={i} className="project-tech-pill">
               {t}
             </span>
           ))}
