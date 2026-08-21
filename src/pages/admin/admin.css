@@ -208,6 +208,12 @@
     box-shadow var(--duration-fast) ease;
 }
 
+.admin-field-hint {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
 .admin-field input::placeholder,
 .admin-field textarea::placeholder {
   color: var(--text-faint);

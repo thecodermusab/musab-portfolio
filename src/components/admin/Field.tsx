@@ -24,14 +24,19 @@ export function TextAreaField({
   label,
   value,
   onChange,
+  hint,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
+  /** Shown under the label. Sits inside the <label> so assistive tech reads it
+   *  as part of the field's name rather than as orphaned text. */
+  hint?: string;
 }) {
   return (
     <label className="admin-field">
       <span>{label}</span>
+      {hint && <span className="admin-field-hint">{hint}</span>}
       <textarea value={value} onChange={(e) => onChange(e.target.value)} />
     </label>
   );

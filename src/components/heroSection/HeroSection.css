@@ -94,6 +94,13 @@
   color: var(--text-secondary);
 }
 
+/* `**bold**` runs in a bio line. The line itself is secondary grey, so the
+   emphasis reads by stepping up to primary rather than by weight alone. */
+.hero-bio li strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .hero-bio li::before {
   content: '';
   position: absolute;

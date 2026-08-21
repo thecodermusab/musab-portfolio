@@ -70,6 +70,7 @@ export function ProfileEditor() {
           />
           <TextAreaField
             label="Bio lines (one per line)"
+            hint="Wrap text in **double asterisks** to make it bold."
             value={draft.bioLines.join('\n')}
             onChange={(v) => setDraft({ ...draft, bioLines: v.split('\n') })}
           />

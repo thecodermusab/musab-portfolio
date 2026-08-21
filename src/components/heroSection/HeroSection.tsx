@@ -5,6 +5,7 @@ import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
 import { resolveIcon } from '../../data/iconRegistry';
 import { getTodaysDecoration } from '../../utils/ImageDecoration';
+import { renderInlineText } from '../../utils/inlineText';
 import Tooltip from '../tooltip/Tooltip';
 import './HeroSection.css';
 
@@ -63,7 +64,7 @@ function HeroSection() {
         {/* Index key: bio lines are owner-editable free text, so duplicates are
             possible. Re-rendered from a replaced array with no per-row state. */}
         {profile.bioLines.map((line, i) => (
-          <li key={i}>{line}</li>
+          <li key={i}>{renderInlineText(line)}</li>
         ))}
       </ul>
 

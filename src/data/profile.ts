@@ -14,10 +14,12 @@ export const profile: Profile = {
   name: 'Musab Moahmed',
   handle: '@Maahir.03',
   role: 'Full Stack Developer',
+  // `**text**` renders bold — see src/utils/inlineText.tsx. Editable as plain
+  // text in /admin, so the emphasis has to live in the string itself.
   bioLines: [
-    'Hi, I am a Full Stack Developer',
+    'Hi, I am a **Full Stack Developer**',
     'Coding is cool i guess 🤔',
-    'Currently building MemoryOS',
+    'Currently building **MemoryOS**',
   ],
   location: 'Turkey',
   status: { text: 'Building MemoryOS' },
