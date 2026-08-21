@@ -16,11 +16,11 @@
 .project-card {
   display: flex;
   flex-direction: row;
-  /* The spec's 12/24 came to 36px between cards; the owner asked for 26, so
-     the pair is scaled to 8/18 rather than re-adding a competing container
-     gap. */
-  margin-top: 8px;
-  margin-bottom: 18px;
+  /* These two margins satisfy two requested gaps at once: 25px between cards
+     (12 + 13) and 25px from the section title to the first card (the title's
+     own 12px bottom margin + 13). Changing either alone breaks the other. */
+  margin-top: 13px;
+  margin-bottom: 12px;
   color: #fff;
   background: transparent;
   border: 1.5px dashed #444;
@@ -259,7 +259,9 @@
 .view-all-projects {
   display: flex;
   justify-content: space-between;
-  margin-top: -15px;
+  /* -1 rather than the spec's -15: the card's bottom margin is now 12px, and
+     12 + -1 is the 11px gap the owner asked for. */
+  margin-top: -1px;
   margin-bottom: 16px;
 }
 

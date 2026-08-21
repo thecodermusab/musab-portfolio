@@ -8,7 +8,8 @@
 .experience-timeline {
   position: relative;
   margin-top: 12px;
-  margin-bottom: 12px;
+  /* 20px to the contribution calendar below, as requested. */
+  margin-bottom: 20px;
   padding: 12px 0;
   border: 1.5px dashed #444;
   display: flex;
