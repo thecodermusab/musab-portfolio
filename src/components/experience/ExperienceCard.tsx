@@ -35,7 +35,11 @@ function ExperienceCard({
   return (
     <div className="experience-card">
       <div className={`experience-dot experience-dot-${status}`} />
-      <img className="experience-logo" src={logoUrl} alt={company} width={56} height={56} />
+      {/* Wrapper plus image, matching the supplied spec: the wrapper carries the
+          plate colour and outer radius, the image sits inside it with its own. */}
+      <span className="experience-logo">
+        <img className="experience-logo-img" src={logoUrl} alt={company} width={40} height={40} />
+      </span>
       <div className="experience-body">
         <div className="experience-header">
           <span className="experience-company">{company}</span>
