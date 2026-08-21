@@ -2,8 +2,12 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  /* 60% of the page background, derived from the token rather than hand-decomposed
-     into raw RGB — so a change to --bg-primary carries through here too. */
+  width: 100%;
+  padding: 14px 0;
+  font-family: var(--font-ui);
+  box-sizing: border-box;
+  /* #0b0d0e99 from the spec, expressed as a mix of the background token so a
+     change to --bg-primary carries through rather than leaving a stale hex. */
   background: color-mix(in srgb, var(--bg-primary) 60%, transparent);
   backdrop-filter: blur(12px);
 }
@@ -12,7 +16,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0;
 }
 
 .navbar-links {
@@ -33,19 +36,20 @@
   color: var(--text-primary);
 }
 
+/* Star-button spec supplied by the owner. */
 .navbar-star {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  background: var(--bg-surface);
-  /* An explicit border is required for the hover rule below to have anything to
-     change — border-color alone does nothing while border-style defaults to none. */
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base);
-  color: var(--text-primary);
-  transition: all var(--duration-fast) ease;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  color: #b3b3b3;
+  background: #1a1b1c;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .navbar-star:hover {

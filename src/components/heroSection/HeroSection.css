@@ -23,7 +23,14 @@
   gap: var(--space-10);
 }
 
+/* Identity spec supplied by the owner: a 6px flex column. The children's own
+   margins are removed so the gap is the only spacing. */
 .hero-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -91,11 +98,27 @@
   color: var(--text-tertiary);
 }
 
+/* Status-row spec supplied by the owner. */
 .hero-status {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  gap: 8px;
+  font-size: 0.85em;
   font-family: var(--font-ui);
   font-weight: 600;
   color: var(--text-primary);
-  margin-top: var(--space-2);
+}
+
+/* The optional link inside the status row. */
+.hero-status a {
+  cursor: pointer;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  font-size: 1em;
+  margin-left: 4px;
 }
 
 .hero-meta {
@@ -106,7 +129,6 @@
   font-family: var(--font-mono-alt);
   font-size: var(--text-sm);
   color: var(--text-muted);
-  margin-top: var(--space-3);
 }
 
 .hero-meta svg {
