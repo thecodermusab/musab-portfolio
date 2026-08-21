@@ -55,7 +55,7 @@
 .contact-link svg {
   /* A fixed px size, not an em: at 0.9em the icon still tracked the button's
      font size, so it never got much smaller than the label beside it. */
-  font-size: 11px;
+  font-size: 9px;
   flex: none;
 }
 

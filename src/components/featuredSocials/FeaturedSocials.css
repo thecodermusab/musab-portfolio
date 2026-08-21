@@ -5,7 +5,8 @@
      container offers, so the gap is whatever is left. A token here would break
      the row the moment the scale changed. */
   gap: 8px;
-  margin-bottom: var(--space-8);
+  /* No bottom margin: .hero-section already puts a row gap between every
+     child, and the margin stacked on top of it for a 36px gap. */
 }
 
 .featured-social {
