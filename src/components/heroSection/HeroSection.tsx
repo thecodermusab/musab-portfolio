@@ -3,7 +3,6 @@ import { HiOutlineQrCode, HiOutlineEnvelope } from 'react-icons/hi2';
 import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
 import { resolveIcon } from '../../data/iconRegistry';
-import { getTodaysDecoration } from '../../utils/ImageDecoration';
 import { renderInlineText } from '../../utils/inlineText';
 import Tooltip from '../tooltip/Tooltip';
 import FeaturedSocials from '../featuredSocials/FeaturedSocials';
@@ -13,7 +12,6 @@ function HeroSection() {
   const { profile, socialLinks } = useContent().content;
   const [time, setTime] = useState(new Date());
   const [showQR, setShowQR] = useState(false);
-  const Decoration = getTodaysDecoration();
 
   useEffect(() => {
     const id = setInterval(() => setTime(new Date()), 1000);
@@ -36,9 +34,6 @@ function HeroSection() {
           width={140}
           height={140}
         />
-        <span className="hero-decoration">
-          <Decoration />
-        </span>
         <Tooltip text={showQR ? 'Show photo' : 'Show QR code'}>
           <button
             className="hero-qr-toggle"

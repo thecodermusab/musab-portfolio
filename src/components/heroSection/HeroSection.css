@@ -44,14 +44,6 @@
   border-color: var(--border-hover);
 }
 
-.hero-decoration {
-  position: absolute;
-  top: -22px;
-  right: -22px;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
 .hero-name {
   font-family: var(--font-ui);
   font-size: var(--text-2xl);
