@@ -78,6 +78,9 @@ function HeroSection() {
         ))}
       </ul>
 
+      {/* Separates the identity/bio block above from the social cards below. */}
+      <div className="hero-divider" aria-hidden="true" />
+
       <FeaturedSocials />
 
       <div className="hero-actions">

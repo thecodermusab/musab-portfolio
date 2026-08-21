@@ -6,6 +6,17 @@
 }
 
 /* Avatar beside the identity block, bio full-width beneath both. */
+/* Divider spec supplied by the owner. The gradient and 1px height are verbatim;
+   the margin is the spec's 24px minus the hero column's own 16px row gap, which
+   flex adds on both sides. Written as a calc so the intent stays visible: the
+   spacing either side of this rule is 24px, not 40. */
+.hero-divider {
+  width: 100%;
+  height: 1px;
+  margin: calc(24px - var(--space-8)) 0;
+  background: linear-gradient(90deg, transparent 0%, #444 50%, transparent 100%);
+}
+
 .hero-top {
   display: flex;
   align-items: center;
@@ -22,11 +33,21 @@
   flex: none;
 }
 
+/* Avatar spec supplied by the owner. The wrapper carries the plate colour and
+   radius; the image fills it. The old 4px border is dropped -- the spec has
+   none, and it would have sat outside the 10px radius. */
+.hero-avatar-wrap {
+  transition: opacity 0.3s;
+  background-color: rgb(31, 31, 35);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
 .hero-avatar {
-  border-radius: var(--radius-2xl);
-  border: 4px solid var(--bg-avatar-border);
-  box-shadow: var(--shadow-card);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 /* Tooltip's wrapper is position:relative, so it — not .hero-avatar-wrap — would
@@ -221,6 +242,16 @@
 /* The avatar and identity stop fitting side by side once the name has to wrap
    inside what is left of a 700px container. Stack them instead. */
 @media (max-width: 520px) {
+  /* Divider spec supplied by the owner, applied verbatim. Its own 24px margins
+   sit inside the hero's flex column, which also has a row gap -- the gap is
+   zeroed around it below so the spacing is the spec's, not the sum of both. */
+  .hero-divider {
+    width: 100%;
+    height: 1px;
+    margin: 24px 0;
+    background: linear-gradient(90deg, transparent 0%, #444 50%, transparent 100%);
+  }
+
   .hero-top {
     flex-direction: column;
     align-items: flex-start;
