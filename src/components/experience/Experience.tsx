@@ -7,7 +7,8 @@ import './Experience.css';
 
 function Experience() {
   const { experience } = useContent().content;
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
+  // Starts collapsed: the resting state of the section is every row closed.
+  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
 
   return (
     <section className="experience-section container">
