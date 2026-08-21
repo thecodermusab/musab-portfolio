@@ -9,6 +9,9 @@ import { TextField, TextAreaField, CheckboxField } from '../../../components/adm
 import { SaveBar } from './SaveBar';
 import { BlockFields } from './BlockFields';
 import { BLOCK_PALETTE, type BlogBlock, type BlogPost } from '../../../data/blogBlocks';
+import { AddBlockBar } from '../../../blog/AddBlockBar';
+import { createBlock, getBlock } from '../../../blog/registry';
+import '../../../blog/blocks';
 import { deletePost, fetchAllPosts, savePost, toSlug } from '../../../firebase/postsService';
 import type { SectionStatus } from './useSectionEditor';
 
@@ -160,18 +163,21 @@ export function BlogEditor() {
 
           <h3 className="admin-subheading">Blocks</h3>
 
-          <div className="blog-palette">
-            {BLOCK_PALETTE.map((b) => (
-              <button
-                type="button"
-                key={b.type}
-                className="admin-button"
-                onClick={() => setDraft({ ...draft, blocks: [...draft.blocks, b.create()] })}
-              >
-                <HiOutlinePlus aria-hidden="true" /> {b.label}
-              </button>
-            ))}
-          </div>
+          <AddBlockBar
+            onInsert={(type) => {
+              const def = getBlock(type);
+              if (!def) return;
+              const block = createBlock(type);
+              // The registry's blocks and the original sixteen coexist while
+              // the rest of the spec's types are ported, so both shapes are
+              // appended to the same list and told apart by the presence of an
+              // id.
+              setDraft({
+                ...draft,
+                blocks: [...draft.blocks, block as unknown as BlogBlock],
+              });
+            }}
+          />
 
           <div className="admin-list">
             {/* Index keys: blocks are reorderable and carry no id, but the list

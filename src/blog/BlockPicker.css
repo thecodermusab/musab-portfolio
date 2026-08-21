@@ -1,0 +1,145 @@
+.block-picker {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.block-picker-search {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-6);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+}
+
+.block-picker-search:focus-visible {
+  outline: none;
+  border-bottom-color: var(--border-hover);
+}
+
+.block-picker-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+.block-picker-empty {
+  padding: var(--space-8);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-secondary);
+}
+
+.block-picker-category {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.block-picker-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  width: 100%;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+/* Highlight follows the keyboard as well as the pointer, so arrow keys and the
+   mouse share one visible selection rather than fighting each other. */
+.block-picker-item[data-active='true'] {
+  background: var(--bg-surface-elevated);
+}
+
+.block-picker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.block-picker-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.block-picker-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-primary);
+}
+
+.block-picker-desc {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Anchored under the field that opened it with "/". */
+.block-picker-popover {
+  position: absolute;
+  z-index: 40;
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-picker-item {
+    transition-duration: 0.01ms;
+  }
+}
+
+.add-block-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: var(--space-8) 0;
+}
+
+.add-block-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--bg-primary);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+}
+
+.add-block-input:focus-visible {
+  outline: none;
+  border-color: var(--border-hover);
+}
+
+.add-block-bar .block-picker-popover {
+  top: 100%;
+  left: 0;
+}

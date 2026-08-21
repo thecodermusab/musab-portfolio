@@ -64,7 +64,33 @@ import {
   SiKuaishou,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
-import { HiOutlineQuestionMarkCircle } from 'react-icons/hi2';
+import {
+  HiOutlineQuestionMarkCircle,
+  HiOutlineBars3BottomLeft,
+  HiOutlineHashtag,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineMinus,
+  HiOutlineListBullet,
+  HiOutlineNumberedList,
+  HiOutlineCheckCircle,
+  HiOutlineLightBulb,
+  HiOutlineSparkles,
+  HiOutlineInformationCircle,
+  HiOutlineExclamationTriangle,
+  HiOutlineBeaker,
+  HiOutlineKey,
+  HiOutlineXCircle,
+  HiOutlineCommandLine,
+  HiOutlineCodeBracket,
+  HiOutlinePhoto,
+  HiOutlineTableCells,
+  HiOutlineSquares2X2,
+  HiOutlineFolderOpen,
+  HiOutlineArrowDownTray,
+  HiOutlineLink,
+  HiOutlineQueueList,
+  HiOutlineRectangleStack,
+} from 'react-icons/hi2';
 
 /**
  * Icons are stored in Firestore by NAME, because a React element is not
@@ -72,6 +98,31 @@ import { HiOutlineQuestionMarkCircle } from 'react-icons/hi2';
  * Adding an icon is one import plus one line here.
  */
 export const iconRegistry = {
+  // Blog block icons
+  HiOutlineBars3BottomLeft,
+  HiOutlineHashtag,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineMinus,
+  HiOutlineListBullet,
+  HiOutlineNumberedList,
+  HiOutlineCheckCircle,
+  HiOutlineLightBulb,
+  HiOutlineSparkles,
+  HiOutlineInformationCircle,
+  HiOutlineExclamationTriangle,
+  HiOutlineBeaker,
+  HiOutlineKey,
+  HiOutlineXCircle,
+  HiOutlineCommandLine,
+  HiOutlineCodeBracket,
+  HiOutlinePhoto,
+  HiOutlineTableCells,
+  HiOutlineSquares2X2,
+  HiOutlineFolderOpen,
+  HiOutlineArrowDownTray,
+  HiOutlineLink,
+  HiOutlineQueueList,
+  HiOutlineRectangleStack,
   // Social
   FaFacebook,
   FaYoutube,

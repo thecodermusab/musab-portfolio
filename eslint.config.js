@@ -23,4 +23,16 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },
+  {
+    /* Block modules define their view and editor next to the registerBlock call
+       that wires them up, which react-refresh flags because the module has a
+       side effect alongside its components. Splitting each block across two
+       files to satisfy the rule would scatter one block over six files and make
+       adding a type harder, which is the opposite of the registry's purpose.
+       Fast refresh degrades to a full reload for these files; nothing else. */
+    files: ['src/blog/blocks/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 );
