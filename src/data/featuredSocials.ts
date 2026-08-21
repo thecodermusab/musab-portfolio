@@ -27,6 +27,9 @@ export interface FeaturedSocial {
   buttonUrl: string;
   /** Button fill. Empty string uses the default bordered treatment. */
   buttonColor: string;
+  /** Text colour for a filled button. A white X button needs black text; the
+   *  Instagram gradient needs white. Empty string inherits the default. */
+  buttonTextColor: string;
 }
 
 /** Two is the deliberate cap — see FeaturedSocials.tsx. */
@@ -41,11 +44,14 @@ export const featuredSocials: FeaturedSocial[] = [
     statusDot: '',
     buttonLabel: 'Follow',
     buttonUrl: 'https://x.com/maahir_03',
-    buttonColor: '',
+    // X's brand colour is black, which is invisible against this page. Their own
+    // dark-theme Follow button is white on black, so that is what is used here.
+    buttonColor: '#ffffff',
+    buttonTextColor: '#000000',
   },
   {
     icon: 'FaInstagram',
-    iconBackground: '#000000',
+    iconBackground: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
     iconColor: '#ffffff',
     title: 'Musab Moahmed',
     subtitle: '@maahir.03',
@@ -53,6 +59,7 @@ export const featuredSocials: FeaturedSocial[] = [
     statusDot: '',
     buttonLabel: 'Follow',
     buttonUrl: 'https://www.instagram.com/maahir.03/',
-    buttonColor: '',
+    buttonColor: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
+    buttonTextColor: '#ffffff',
   },
 ];

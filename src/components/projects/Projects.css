@@ -12,10 +12,16 @@
   /* Dashed, matching the section frames used elsewhere on the site. */
   border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  padding: var(--space-12);
+  /* 667x208 exactly, as specified. The 302x172 banner plus 18px of padding
+     above and below comes to 208, so the numbers agree. */
+  width: 667px;
+  height: 208px;
+  max-width: 100%;
+  padding: 18px;
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-12);
+  align-items: center;
+  gap: var(--space-8);
+  overflow: hidden;
   transition: border-color var(--duration-slow) ease;
 }
 

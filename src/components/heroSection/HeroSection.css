@@ -144,12 +144,17 @@
   gap: var(--space-3);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: var(--space-5) var(--space-8);
+  border-radius: var(--radius-lg);
+  /* 92x28 exactly, as specified — padding gives way to the fixed box. */
+  width: 92px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
+  gap: var(--space-2);
   color: var(--text-primary);
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: var(--text-body);
+  font-size: var(--text-xs);
   box-shadow: var(--shadow-card);
   transition: all var(--duration-slow) ease;
 }
@@ -162,9 +167,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  font-size: 1.15rem;
+  /* 33x24 exactly, as specified. */
+  width: 33px;
+  height: 24px;
+  font-size: 0.85rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);

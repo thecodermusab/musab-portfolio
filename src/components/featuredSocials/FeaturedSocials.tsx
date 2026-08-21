@@ -60,7 +60,11 @@ function FeaturedSocials() {
               aria-label={`${item.buttonLabel} — ${item.title}`}
               style={
                 item.buttonColor
-                  ? { background: item.buttonColor, borderColor: item.buttonColor }
+                  ? {
+                      background: item.buttonColor,
+                      borderColor: 'transparent',
+                      color: item.buttonTextColor || undefined,
+                    }
                   : undefined
               }
             >

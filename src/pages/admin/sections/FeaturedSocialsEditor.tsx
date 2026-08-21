@@ -42,6 +42,7 @@ export function FeaturedSocialsEditor() {
             buttonLabel: 'Follow',
             buttonUrl: '',
             buttonColor: '',
+            buttonTextColor: '',
           })}
           renderItem={(item, update) => (
             <div className="admin-form">
