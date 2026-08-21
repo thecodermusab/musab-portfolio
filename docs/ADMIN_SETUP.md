@@ -250,7 +250,7 @@ published version.
      apiKey: "AIza...",
      authDomain: "portofilo-35882.firebaseapp.com",
      projectId: "portofilo-35882",
-     storageBucket: "portofilo-35882.appspot.com",
+     storageBucket: "portofilo-35882.firebasestorage.app",
      messagingSenderId: "...",
      appId: "1:...:web:...",
      measurementId: "G-...",
