@@ -696,3 +696,24 @@
   font-size: 0.9em;
   color: var(--text-primary);
 }
+
+/* Post settings, collapsed by default: slug, summary and publish state are
+   configuration, and putting them above the writing area made that area look
+   like a form rather than a document. */
+.blog-settings {
+  margin-top: var(--space-16);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-10);
+}
+
+.blog-settings > summary {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.blog-settings > summary:hover {
+  color: var(--text-primary);
+}

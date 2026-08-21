@@ -48,7 +48,15 @@ export function BlogEditor() {
     }
     setStatus('saving');
     try {
-      const next = { ...draft, slug };
+      const firstParagraph = draft.blocks.find(
+        (b) => b.type === 'paragraph' && typeof b.data.text === 'string' && b.data.text.trim(),
+      );
+      const desc =
+        draft.desc.trim() ||
+        (typeof firstParagraph?.data.text === 'string'
+          ? firstParagraph.data.text.slice(0, 160)
+          : '');
+      const next = { ...draft, slug, desc };
       await savePost(next);
       setDraft(next);
       await load();
@@ -111,41 +119,49 @@ export function BlogEditor() {
         <>
           <h3 className="admin-subheading">{draft.slug ? `Editing: ${draft.slug}` : 'New post'}</h3>
 
+          {/* Title and the article sit together at the top: everything else is
+              settings, and putting a Summary box above the writing area made it
+              look like the place to write. */}
           <div className="admin-form">
             <TextField
               label="Title"
               value={draft.title}
               onChange={(title) => setDraft({ ...draft, title })}
             />
-            <TextField
-              label="Slug (leave blank to build it from the title)"
-              placeholder="how-i-plan-before-i-build"
-              value={draft.slug}
-              onChange={(slug) => setDraft({ ...draft, slug })}
-            />
-            <TextAreaField
-              label="Summary"
-              hint="One or two lines, shown on the /blogs list. This is not part of the article."
-              value={draft.desc}
-              onChange={(desc) => setDraft({ ...draft, desc })}
-            />
-            <CheckboxField
-              label="Published (unticked keeps it off /blogs)"
-              checked={draft.published}
-              onChange={(published) => setDraft({ ...draft, published })}
-            />
           </div>
 
-          <h3 className="admin-subheading">The article</h3>
           <p className="admin-field-hint blog-blocks-hint">
-            This is where you write. Add a Paragraph block and type into it, or press <kbd>/</kbd>{' '}
-            below to pick any other block.
+            Just start typing. <kbd>Enter</kbd> starts a new paragraph, <kbd>/</kbd> on an empty
+            line opens the block menu, and <kbd>Backspace</kbd> on an empty block removes it.
           </p>
 
           <ArticleEditor
             blocks={draft.blocks}
             onChange={(blocks) => setDraft({ ...draft, blocks })}
           />
+
+          <details className="blog-settings">
+            <summary>Post settings</summary>
+            <div className="admin-form">
+              <TextField
+                label="Slug (leave blank to build it from the title)"
+                placeholder="how-i-plan-before-i-build"
+                value={draft.slug}
+                onChange={(slug) => setDraft({ ...draft, slug })}
+              />
+              <TextAreaField
+                label="Summary for the /blogs list"
+                hint="Leave blank and the first paragraph is used."
+                value={draft.desc}
+                onChange={(desc) => setDraft({ ...draft, desc })}
+              />
+              <CheckboxField
+                label="Published (unticked keeps it off /blogs)"
+                checked={draft.published}
+                onChange={(published) => setDraft({ ...draft, published })}
+              />
+            </div>
+          </details>
 
           <SaveBar status={status} onSave={() => void save()} />
         </>
