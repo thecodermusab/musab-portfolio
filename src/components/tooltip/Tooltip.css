@@ -88,3 +88,39 @@
     transform: translateY(-50%);
   }
 }
+
+/* Light two-line panel, per the owner's reference. Overrides the dark bubble's
+   background and padding; positioning stays with the .tooltip-<position>
+   rules. */
+.tooltip-card {
+  background: #fff;
+  color: #555;
+  border-radius: 12px;
+  padding: 12px 20px;
+  text-align: center;
+  white-space: normal;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tooltip-card::after {
+  display: none;
+}
+
+.tooltip-card-title {
+  display: block;
+  color: #e5484d;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.tooltip-card-body {
+  display: block;
+  color: #555;
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  line-height: 1.4;
+}

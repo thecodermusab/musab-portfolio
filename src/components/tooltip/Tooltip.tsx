@@ -10,14 +10,18 @@ import {
 import './Tooltip.css';
 
 interface TooltipProps {
-  text: string;
+  /** ReactNode rather than string so a tooltip can carry a title and a
+   *  supporting line, not just one run of text. */
+  text: ReactNode;
   position?: 'top' | 'bottom' | 'left' | 'right';
+  /** 'card' is the light two-line panel; 'dark' the plain bubble. */
+  variant?: 'dark' | 'card';
   children: ReactNode;
   className?: string;
 }
 
 const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
-  ({ text, position = 'top', children, className = '' }, ref) => {
+  ({ text, position = 'top', variant = 'dark', children, className = '' }, ref) => {
     const [visible, setVisible] = useState(false);
     const bubbleId = useId();
 
@@ -45,7 +49,9 @@ const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
         <span
           id={bubbleId}
           role="tooltip"
-          className={`tooltip-bubble tooltip-${position}${visible ? ' tooltip-visible' : ''}`}
+          className={`tooltip-bubble tooltip-${position} tooltip-${variant}${
+            visible ? ' tooltip-visible' : ''
+          }`}
         >
           {text}
         </span>

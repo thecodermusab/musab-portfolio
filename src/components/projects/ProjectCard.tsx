@@ -1,4 +1,5 @@
 import { FaGithub, FaExternalLinkAlt, FaLock, FaInfoCircle } from 'react-icons/fa';
+import Tooltip from '../tooltip/Tooltip';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
@@ -46,18 +47,42 @@ function ProjectCard({
           <TitleTag className="project-name">
             {name}
             {isPrivate && (
-              <FaLock
-                className="project-status-icon project-status-icon-green"
-                role="img"
-                aria-label="Private repository"
-              />
+              <Tooltip
+                variant="card"
+                text={
+                  <>
+                    <span className="tooltip-card-title">This is a private Project</span>
+                    <span className="tooltip-card-body">
+                      Github Repo/ Code is not available for this project
+                    </span>
+                  </>
+                }
+              >
+                <FaLock
+                  className="project-status-icon project-status-icon-green"
+                  role="img"
+                  aria-label="Private repository"
+                />
+              </Tooltip>
             )}
             {isUnderDevelopment && (
-              <FaInfoCircle
-                className="project-status-icon project-status-icon-yellow"
-                role="img"
-                aria-label="Still under development"
-              />
+              <Tooltip
+                variant="card"
+                text={
+                  <>
+                    <span className="tooltip-card-title">Live demo might not work properly</span>
+                    <span className="tooltip-card-body">
+                      Check GitHub for code and setup instructions
+                    </span>
+                  </>
+                }
+              >
+                <FaInfoCircle
+                  className="project-status-icon project-status-icon-yellow"
+                  role="img"
+                  aria-label="Still under development"
+                />
+              </Tooltip>
             )}
           </TitleTag>
           <div className="project-links">

@@ -8,6 +8,8 @@ export interface Profile {
   email: string;
   githubUsername: string;
   githubUrl: string;
+  /** Tooltip on the navbar's open-source button. */
+  starTooltip: string;
 }
 
 export const profile: Profile = {
@@ -27,4 +29,5 @@ export const profile: Profile = {
   githubUsername: 'thecodermusab',
   // Points at the profile until this portfolio's own repo is published.
   githubUrl: 'https://github.com/thecodermusab',
+  starTooltip: 'please give a start',
 };

@@ -97,8 +97,30 @@ function ClickSpark({
     };
   }, [sparkColor, sparkSize, sparkRadius, duration, easing, extraScale]);
 
+  /* One Audio element reused for every click. Constructing a new one per click
+     leaks elements on a page that may be clicked hundreds of times, and the
+     browser would re-fetch until the file is cached. */
+  const clickSoundRef = useRef<HTMLAudioElement | null>(null);
+
+  const playClick = useCallback(() => {
+    let audio = clickSoundRef.current;
+    if (!audio) {
+      audio = new Audio('/Audio/click.mp3');
+      audio.volume = 0.35;
+      clickSoundRef.current = audio;
+    }
+    // Rewind so rapid clicks retrigger rather than being swallowed by a sound
+    // that is already partway through.
+    audio.currentTime = 0;
+    // Autoplay policy rejects until the user has interacted; a click qualifies,
+    // but the promise still rejects if the file is missing or the tab is muted.
+    // Silence is the right failure here -- a decorative sound must never throw.
+    void audio.play().catch(() => {});
+  }, []);
+
   const handleClick = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
+      playClick();
       // Canvas is fixed to the viewport, so viewport coordinates are canvas coordinates.
       const x = e.clientX;
       const y = e.clientY;
@@ -111,7 +133,7 @@ function ClickSpark({
       }));
       sparksRef.current.push(...newSparks);
     },
-    [sparkCount],
+    [sparkCount, playClick],
   );
 
   return (

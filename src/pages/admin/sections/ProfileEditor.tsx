@@ -68,6 +68,12 @@ export function ProfileEditor() {
             value={draft.githubUrl}
             onChange={(githubUrl) => setDraft({ ...draft, githubUrl })}
           />
+          <TextField
+            label="Open-source button tooltip"
+            placeholder="please give a start"
+            value={draft.starTooltip}
+            onChange={(starTooltip) => setDraft({ ...draft, starTooltip })}
+          />
           <TextAreaField
             label="Bio lines (one per line)"
             hint="Wrap text in **double asterisks** to make it bold."

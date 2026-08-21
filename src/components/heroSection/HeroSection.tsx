@@ -97,16 +97,17 @@ function HeroSection() {
           .map((s, i) => {
             const Icon = resolveIcon(s.icon);
             return (
-              <a
-                key={i}
-                className="hero-icon-btn"
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.name}
-              >
-                <Icon />
-              </a>
+              <Tooltip key={i} text={s.name}>
+                <a
+                  className="hero-icon-btn"
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.name}
+                >
+                  <Icon />
+                </a>
+              </Tooltip>
             );
           })}
       </div>

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { FaGithub, FaStar } from 'react-icons/fa';
+import Tooltip from '../tooltip/Tooltip';
 import { useContent } from '../../contexts/ContentContext';
 import './Navbar.css';
 
@@ -28,10 +29,12 @@ function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <a className="navbar-star" href={profile.githubUrl} target="_blank" rel="noreferrer">
-          <FaGithub aria-hidden="true" /> <FaStar className="navbar-star-icon" aria-hidden="true" />{' '}
-          Open-source
-        </a>
+        <Tooltip text={profile.starTooltip} position="bottom">
+          <a className="navbar-star" href={profile.githubUrl} target="_blank" rel="noreferrer">
+            <FaGithub aria-hidden="true" />{' '}
+            <FaStar className="navbar-star-icon" aria-hidden="true" /> Open-source
+          </a>
+        </Tooltip>
       </div>
     </header>
   );
