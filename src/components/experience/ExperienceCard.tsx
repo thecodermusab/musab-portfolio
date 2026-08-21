@@ -35,11 +35,12 @@ function ExperienceCard({
   return (
     <div className="experience-card">
       <div className={`experience-dot experience-dot-${status}`} />
-      <img className="experience-logo" src={logoUrl} alt={company} width={40} height={40} />
+      <img className="experience-logo" src={logoUrl} alt={company} width={56} height={56} />
       <div className="experience-body">
         <div className="experience-header">
           <span className="experience-company">{company}</span>
           <span className={`experience-status experience-status-${status}`}>
+            <span className="experience-status-dot" aria-hidden="true" />
             {STATUS_LABEL[status]}
           </span>
           {/* Index keys throughout this card: every field is owner-editable and
@@ -62,9 +63,6 @@ function ExperienceCard({
           })}
         </div>
         <p className="experience-role">{role}</p>
-        <button className="experience-toggle" onClick={onToggle} aria-expanded={isExpanded}>
-          {dates} <HiChevronDown className={isExpanded ? 'experience-chevron-open' : ''} />
-        </button>
         <div
           className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}
           inert={!isExpanded}
@@ -76,6 +74,20 @@ function ExperienceCard({
           </ul>
         </div>
       </div>
+
+      {/* Dates and the disclosure share one control on the right of the row.
+          The accessible name says which entry it belongs to — "Dec 2025 - Now"
+          alone does not identify a row out of visual context. */}
+      <button
+        type="button"
+        className="experience-toggle"
+        onClick={onToggle}
+        aria-expanded={isExpanded}
+        aria-label={`${company}, ${dates} — ${isExpanded ? 'hide' : 'show'} details`}
+      >
+        <span className="experience-dates">{dates}</span>
+        <HiChevronDown aria-hidden="true" className={isExpanded ? 'experience-chevron-open' : ''} />
+      </button>
     </div>
   );
 }

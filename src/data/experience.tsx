@@ -35,4 +35,24 @@ export const experienceEntries: ExperienceEntry[] = [
       },
     ],
   },
+  // Placeholder entry, as the owner asked — replace it from /admin. `dates` is
+  // free text rather than a parsed range, so any format reads fine.
+  {
+    company: 'Freelance',
+    role: 'Full Stack Developer',
+    dates: 'Jan 2025 - Sep 2025',
+    status: 'past',
+    logoUrl: '/images/profile/avatar.png',
+    description: [
+      'Built and shipped web applications for small teams, front to back.',
+      'Worked mainly in React, Next.js and Python.',
+    ],
+    links: [
+      {
+        url: 'https://github.com/thecodermusab',
+        icon: 'FaExternalLinkAlt',
+        label: 'Freelance work on GitHub',
+      },
+    ],
+  },
 ];
