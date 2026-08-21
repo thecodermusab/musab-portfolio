@@ -53,9 +53,10 @@
 }
 
 .contact-link svg {
-  /* Matched to the label rather than shrunk: in the reference the mark and the
-     word read at the same size. */
-  font-size: 1em;
+  /* A fixed px, deliberately smaller than the 15px label so the mark reads as
+     an accent beside the word rather than competing with it. Not an em: that
+     would tie it back to the label and it would never look smaller. */
+  font-size: 11px;
   flex: none;
 }
 
