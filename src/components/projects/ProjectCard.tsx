@@ -1,5 +1,6 @@
 import { FaGithub, FaExternalLinkAlt, FaLock, FaInfoCircle } from 'react-icons/fa';
 import Tooltip from '../tooltip/Tooltip';
+import { tooltips } from '../../data/tooltips';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
@@ -51,10 +52,8 @@ function ProjectCard({
                 variant="card"
                 text={
                   <>
-                    <span className="tooltip-card-title">This is a private Project</span>
-                    <span className="tooltip-card-body">
-                      Github Repo/ Code is not available for this project
-                    </span>
+                    <span className="tooltip-card-title">{tooltips.privateProject.title}</span>
+                    <span className="tooltip-card-body">{tooltips.privateProject.body}</span>
                   </>
                 }
               >
@@ -70,10 +69,8 @@ function ProjectCard({
                 variant="card"
                 text={
                   <>
-                    <span className="tooltip-card-title">Live demo might not work properly</span>
-                    <span className="tooltip-card-body">
-                      Check GitHub for code and setup instructions
-                    </span>
+                    <span className="tooltip-card-title">{tooltips.underDevelopment.title}</span>
+                    <span className="tooltip-card-body">{tooltips.underDevelopment.body}</span>
                   </>
                 }
               >

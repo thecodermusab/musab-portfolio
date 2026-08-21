@@ -7,6 +7,22 @@ import {
   FaEnvelope,
   FaLinkedin,
   FaMedium,
+  FaFacebook,
+  FaYoutube,
+  FaTiktok,
+  FaWhatsapp,
+  FaThreads,
+  FaReddit,
+  FaPinterest,
+  FaSnapchat,
+  FaDiscord,
+  FaTelegram,
+  FaWeixin,
+  FaFacebookMessenger,
+  FaTwitch,
+  FaTumblr,
+  FaLine,
+  FaViber,
 } from 'react-icons/fa6';
 import {
   SiNextdotjs,
@@ -45,6 +61,7 @@ import {
   SiPrisma,
   SiJest,
   SiVite,
+  SiKuaishou,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { HiOutlineQuestionMarkCircle } from 'react-icons/hi2';
@@ -56,6 +73,23 @@ import { HiOutlineQuestionMarkCircle } from 'react-icons/hi2';
  */
 export const iconRegistry = {
   // Social
+  FaFacebook,
+  FaYoutube,
+  FaTiktok,
+  FaWhatsapp,
+  FaThreads,
+  FaReddit,
+  FaPinterest,
+  FaSnapchat,
+  FaDiscord,
+  FaTelegram,
+  FaWeixin,
+  FaFacebookMessenger,
+  FaTwitch,
+  FaTumblr,
+  FaLine,
+  FaViber,
+  SiKuaishou,
   FaXTwitter,
   FaGithub,
   FaInstagram,

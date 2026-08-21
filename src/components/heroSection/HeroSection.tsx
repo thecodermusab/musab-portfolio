@@ -9,6 +9,7 @@ import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
 import { resolveIcon } from '../../data/iconRegistry';
 import { renderInlineText } from '../../utils/inlineText';
+import { tooltips } from '../../data/tooltips';
 import Tooltip from '../tooltip/Tooltip';
 import FeaturedSocials from '../featuredSocials/FeaturedSocials';
 import './HeroSection.css';
@@ -42,7 +43,7 @@ function HeroSection() {
             width={140}
             height={140}
           />
-          <Tooltip text={showQR ? 'Show photo' : 'Show QR code'}>
+          <Tooltip text={showQR ? tooltips.showPhoto : tooltips.showQrCode}>
             <button
               className="hero-qr-toggle"
               onClick={() => setShowQR((v) => !v)}

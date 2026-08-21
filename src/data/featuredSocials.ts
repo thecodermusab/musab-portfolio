@@ -1,20 +1,20 @@
+import { getPlatform, type PlatformKey } from './socialPlatforms';
 import type { IconName } from './iconRegistry';
 
 /**
  * A highlighted account or community shown above the icon-button row.
  *
- * Deliberately one shape for every platform rather than a per-platform variant.
- * An X profile card and a Discord server card differ only in which optional
- * fields they fill: a profile uses `handle` and `verified`, a community uses
- * `tagline` and `statusDot`. The owner asked to be able to swap these later, so
- * changing X for Discord has to be data they edit, not code someone rewrites.
+ * Set `platform` and the icon and every colour come from the brand registry —
+ * no hex values here. Switching platform switches the whole look, and the
+ * colours stay correct in one place rather than being copied per entry.
+ *
+ * The optional fields cover the two shapes these cards take: a personal profile
+ * uses `handle` and `verified`; a community uses `statusDot` and a tagline in
+ * `subtitle`. One shape rather than two variants, so swapping between them is
+ * an edit, not a rewrite.
  */
 export interface FeaturedSocial {
-  /** Icon shown in the square tile, resolved through the icon registry. */
-  icon: IconName;
-  /** Tile background. Brand marks need their own plate to stay legible. */
-  iconBackground: string;
-  iconColor: string;
+  platform: PlatformKey;
   /** Bold first line — a person's name or a community's name. */
   title: string;
   /** Second line. Either an @handle or a short description. */
@@ -25,41 +25,48 @@ export interface FeaturedSocial {
   statusDot: string;
   buttonLabel: string;
   buttonUrl: string;
-  /** Button fill. Empty string uses the default bordered treatment. */
+}
+
+/** Resolved shape the component consumes, with the brand preset applied. */
+export interface ResolvedFeaturedSocial extends FeaturedSocial {
+  icon: IconName;
+  iconBackground: string;
+  iconColor: string;
   buttonColor: string;
-  /** Text colour for a filled button. A white X button needs black text; the
-   *  Instagram gradient needs white. Empty string inherits the default. */
   buttonTextColor: string;
 }
 
-/** Two is the deliberate cap — see FeaturedSocials.tsx. */
+export function resolveFeaturedSocial(item: FeaturedSocial): ResolvedFeaturedSocial {
+  const brand = getPlatform(item.platform);
+  return {
+    ...item,
+    icon: brand.icon,
+    iconBackground: brand.fill,
+    iconColor: brand.onFill,
+    buttonColor: brand.fill,
+    buttonTextColor: brand.onFill,
+  };
+}
+
+/* Two is the cap — see FeaturedSocials.tsx. To swap one out, change `platform`
+   to any key in socialPlatforms and update the title, subtitle and URL. */
 export const featuredSocials: FeaturedSocial[] = [
   {
-    icon: 'FaXTwitter',
-    iconBackground: '#000000',
-    iconColor: '#ffffff',
+    platform: 'x',
     title: 'Musab Moahmed',
     subtitle: '@maahir_03',
     verified: false,
     statusDot: '',
     buttonLabel: 'Follow',
     buttonUrl: 'https://x.com/maahir_03',
-    // X's brand colour is black, which is invisible against this page. Their own
-    // dark-theme Follow button is white on black, so that is what is used here.
-    buttonColor: '#ffffff',
-    buttonTextColor: '#000000',
   },
   {
-    icon: 'FaInstagram',
-    iconBackground: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
-    iconColor: '#ffffff',
+    platform: 'instagram',
     title: 'Musab Moahmed',
     subtitle: '@maahir.03',
     verified: false,
     statusDot: '',
     buttonLabel: 'Follow',
     buttonUrl: 'https://www.instagram.com/maahir.03/',
-    buttonColor: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
-    buttonTextColor: '#ffffff',
   },
 ];

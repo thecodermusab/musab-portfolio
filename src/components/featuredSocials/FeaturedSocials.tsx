@@ -1,6 +1,7 @@
 import { GoVerified } from 'react-icons/go';
 import { useContent } from '../../contexts/ContentContext';
 import { resolveIcon } from '../../data/iconRegistry';
+import { resolveFeaturedSocial } from '../../data/featuredSocials';
 import './FeaturedSocials.css';
 
 /** Two cards fit side by side at the container's 700px and stack cleanly below
@@ -19,7 +20,9 @@ function FeaturedSocials() {
 
   return (
     <div className="featured-socials">
-      {items.map((item, i) => {
+      {items.map((raw, i) => {
+        // Brand colours are applied here, not stored per entry.
+        const item = resolveFeaturedSocial(raw);
         const Icon = resolveIcon(item.icon);
         return (
           <div className="featured-social" key={i}>
