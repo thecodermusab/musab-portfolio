@@ -681,3 +681,18 @@
   font-size: var(--text-sm);
   color: var(--text-secondary);
 }
+
+.blog-blocks-hint {
+  margin-bottom: var(--space-6);
+}
+
+.blog-blocks-hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text-primary);
+}

@@ -150,7 +150,8 @@ export function BlogEditor() {
               onChange={(slug) => setDraft({ ...draft, slug })}
             />
             <TextAreaField
-              label="Description"
+              label="Summary"
+              hint="One or two lines, shown on the /blogs list. This is not part of the article."
               value={draft.desc}
               onChange={(desc) => setDraft({ ...draft, desc })}
             />
@@ -161,7 +162,11 @@ export function BlogEditor() {
             />
           </div>
 
-          <h3 className="admin-subheading">Blocks</h3>
+          <h3 className="admin-subheading">The article</h3>
+          <p className="admin-field-hint blog-blocks-hint">
+            This is where you write. Add a Paragraph block and type into it, or press <kbd>/</kbd>{' '}
+            below to pick any other block.
+          </p>
 
           <AddBlockBar
             onInsert={(type) => {
