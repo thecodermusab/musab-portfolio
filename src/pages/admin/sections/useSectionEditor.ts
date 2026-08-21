@@ -19,14 +19,14 @@ export function useSectionEditor<K extends SectionKey>(key: K) {
     setDraft(content[key]);
   }, [content, key]);
 
-  // Accepts an optional override so a caller can save a value derived from
-  // `draft` (e.g. sanitized) without a setDraft-then-save race: setDraft is
-  // async, so `save` reading `draft` from its closure would still see the
-  // pre-sanitized value if both were called in the same handler.
-  const save = async (overrideDraft?: SiteContent[K]) => {
+  // Saves an explicitly supplied value. Editors that sanitize their draft before
+  // writing (e.g. splitting a textarea into lines) call this — passing the value
+  // directly avoids a setDraft-then-save race, since setDraft is async and a
+  // `save` reading `draft` from its closure would still see the pre-sanitized value.
+  const saveWith = async (value: SiteContent[K]) => {
     setStatus('saving');
     try {
-      await saveSection(key, overrideDraft ?? draft);
+      await saveSection(key, value);
       await refresh();
       setStatus('saved');
     } catch (error) {
@@ -35,5 +35,9 @@ export function useSectionEditor<K extends SectionKey>(key: K) {
     }
   };
 
-  return { draft, setDraft, status, save, saving: status === 'saving' };
+  // Saves the current draft as-is. Takes no arguments, so it is safe to pass
+  // straight to an onClick without React's event becoming the payload.
+  const save = () => saveWith(draft);
+
+  return { draft, setDraft, status, save, saveWith, saving: status === 'saving' };
 }

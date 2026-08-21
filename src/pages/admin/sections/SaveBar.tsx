@@ -3,10 +3,13 @@ import type { SectionStatus } from './useSectionEditor';
 export function SaveBar({ status, onSave }: { status: SectionStatus; onSave: () => void }) {
   return (
     <div className="admin-actions">
+      {/* onSave is wrapped rather than passed straight to onClick: React hands
+          click handlers a SyntheticMouseEvent, so `onClick={onSave}` would feed
+          that event to any parameter the supplied function happens to accept. */}
       <button
         type="button"
         className="admin-button"
-        onClick={onSave}
+        onClick={() => onSave()}
         disabled={status === 'saving'}
       >
         {status === 'saving' ? 'Saving…' : 'Save'}
