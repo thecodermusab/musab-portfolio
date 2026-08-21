@@ -3788,3 +3788,128 @@ a.blog-card:hover {
     transition: none;
   }
 }
+
+/* ---- Nested lists ---- */
+
+/* A nested run is wrapped in its own li, which would otherwise draw a second
+   marker beside the sublist. */
+.blog-list-nested {
+  list-style: none;
+  margin-left: -6px;
+}
+
+.blog-list-nested > .blog-list {
+  margin: 2px 0 0;
+}
+
+/* ---- Keyboard shortcuts ---- */
+
+.blog-kbd-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.blog-kbd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.blog-kbd-row dt {
+  flex: 0 0 auto;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.blog-kbd-row dd {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.blog-kbd-list kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--border-hover);
+  /* The second shadow is the key's edge — it is what makes it read as a cap
+     rather than a bordered box. */
+  box-shadow: 0 1px 0 var(--border-hover);
+  border-radius: 5px;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.blog-kbd-plus {
+  margin: 0 3px;
+  color: var(--text-faintest);
+  font-size: 11px;
+}
+
+/* ---- Badges ---- */
+
+.blog-badges {
+  margin: 14px 0;
+}
+
+.blog-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blog-badge {
+  --badge-hue: var(--accent-green);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--badge-hue) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--badge-hue) 10%, transparent);
+  color: var(--badge-hue);
+  font-size: 12px;
+}
+
+.blog-badges.is-solid .blog-badge {
+  background: var(--badge-hue);
+  color: #000;
+}
+
+.blog-badge input[type='text'],
+.blog-badge input:not([type]) {
+  width: 74px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.blog-badge input:focus {
+  outline: none;
+}
+
+.blog-badge-colour {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.blog-badge-remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 13px;
+  line-height: 1;
+}

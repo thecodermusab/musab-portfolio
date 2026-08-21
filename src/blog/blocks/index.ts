@@ -24,3 +24,4 @@ import './compare';
 import './research';
 import './engagement';
 import './publishing';
+import './inlineBits';

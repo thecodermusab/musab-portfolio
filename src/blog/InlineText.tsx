@@ -28,6 +28,8 @@ export function InlineText({
   ariaLabel,
   /** Off for fields where inline markup is meaningless — a code body, a URL. */
   formatting = true,
+  /** Tab / Shift+Tab, for blocks with nesting. */
+  onTab,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -41,6 +43,7 @@ export function InlineText({
   onSlash?: () => void;
   ariaLabel?: string;
   formatting?: boolean;
+  onTab?: (shift: boolean) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   /** Where the toolbar sits, or null when there is nothing selected. */
@@ -134,6 +137,12 @@ export function InlineText({
           } else if (e.key === 'Backspace' && value === '' && onBackspaceEmpty) {
             e.preventDefault();
             onBackspaceEmpty();
+          } else if (e.key === 'Tab' && onTab) {
+            // Tab indents inside a list rather than leaving the field. Only
+            // blocks that pass onTab claim it, so everywhere else Tab still
+            // moves focus the way it should.
+            e.preventDefault();
+            onTab(e.shiftKey);
           } else if (e.key === 'Escape') {
             setToolbarTop(null);
           }
