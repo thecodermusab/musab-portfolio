@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { HiOutlineDocumentText } from 'react-icons/hi2';
 import { useContent } from '../../contexts/ContentContext';
 import { resolveIcon } from '../../data/iconRegistry';
 import './ContactMe.css';
@@ -28,6 +30,12 @@ function ContactMe() {
               </a>
             );
           })}
+          {/* An internal route, so a <Link> rather than an <a> — it must not
+              reload the app. Kept out of socialLinks because that list also
+              feeds the hero's icon row, where a resume link does not belong. */}
+          <Link className="contact-link" to="/resume">
+            <HiOutlineDocumentText /> Resume
+          </Link>
         </div>
       </div>
     </section>

@@ -8,11 +8,11 @@
 .featured-social {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-6);
   /* Dashed, to match the section frames used elsewhere on the site. */
   border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-6);
+  padding: var(--space-8);
   min-width: 0;
 }
 
@@ -20,10 +20,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-xl);
-  font-size: 1.35rem;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-2xl);
+  font-size: 1.7rem;
   flex: none;
 }
 
@@ -44,9 +44,18 @@
   min-width: 0;
 }
 
-/* The name truncates, the check does not — a shrunk tick reads as an artefact. */
+/* Two cards share a 700px container, so a long name has to truncate rather than
+   wrap — wrapping pushed the card to two lines and broke its alignment with the
+   one beside it. The check stays full size; a shrunk tick reads as an artefact. */
 .featured-social-title {
   overflow: hidden;
+}
+
+.featured-social-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .featured-social-check {
@@ -78,10 +87,10 @@
 .featured-social-btn {
   border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-10);
   font-family: var(--font-ui);
-  font-size: var(--text-base-sm);
-  font-weight: 600;
+  font-size: var(--text-body);
+  font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
   flex: none;

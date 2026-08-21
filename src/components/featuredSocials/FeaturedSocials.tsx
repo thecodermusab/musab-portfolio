@@ -33,7 +33,7 @@ function FeaturedSocials() {
 
             <div className="featured-social-text">
               <p className="featured-social-title">
-                {item.title}
+                <span className="featured-social-name">{item.title}</span>
                 {item.verified && (
                   <GoVerified className="featured-social-check" aria-label="Verified account" />
                 )}

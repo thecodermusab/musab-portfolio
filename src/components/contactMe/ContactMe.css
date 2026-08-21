@@ -3,43 +3,86 @@
 }
 
 .contact-card {
-  border: 1px solid var(--border-default);
+  /* Dashed, matching the section frames used elsewhere on the site. */
+  border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  padding: var(--space-16);
+  padding: var(--space-20) var(--space-16);
   text-align: center;
 }
 
 .contact-title {
-  font-size: var(--text-xl);
+  font-family: var(--font-ui);
+  font-size: var(--text-2xl);
+  /* 600 rather than 700: heavy enough to read as the section's title, short of
+     the bold the owner asked to remove elsewhere. */
   font-weight: 600;
   color: var(--text-primary);
+  margin: 0;
 }
 
 .contact-desc {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
   color: var(--text-secondary);
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-10);
+  margin: var(--space-5) 0 var(--space-16);
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-6);
 }
 
 .contact-link {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-6);
+  gap: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-8);
   color: var(--text-primary);
-  font-size: var(--text-base);
-  transition: border-color var(--duration-fast) ease;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.contact-link svg {
+  font-size: 1.15em;
+  flex: none;
 }
 
 .contact-link:hover {
   border-color: var(--border-hover);
+  background: var(--bg-surface-elevated);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .contact-card {
+    padding: var(--space-16) var(--space-8);
+  }
+
+  .contact-title {
+    font-size: var(--text-xl);
+  }
+
+  .contact-link {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-link {
+    transition-duration: 0.01ms;
+  }
 }
