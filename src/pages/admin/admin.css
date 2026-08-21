@@ -34,22 +34,11 @@
 }
 
 .admin-brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
   font-family: var(--font-ui);
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
-}
-
-.admin-brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-round);
-  background: var(--accent-green);
-  flex: none;
 }
 
 .admin-user {
@@ -231,13 +220,14 @@
 }
 
 /* A visible focus ring was missing entirely — only hover was styled, which left
-   keyboard users with no indication of where they were. */
+   keyboard users with no indication of where they were. Kept greyscale: the
+   panel introduces no colour the admin did not already use. */
 .admin-field input:focus-visible,
 .admin-field textarea:focus-visible,
 .admin-field select:focus-visible {
   outline: none;
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 25%, transparent);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
 
 .admin-field textarea {
@@ -301,7 +291,7 @@
 }
 
 .admin-button:focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--border-hover);
   outline-offset: 2px;
 }
 
@@ -310,20 +300,13 @@
   cursor: not-allowed;
 }
 
-/* The primary action was visually identical to every secondary button, so the
-   one control that writes to the database read as ordinary chrome. */
+/* Save gets a little more presence than a secondary button, but through weight
+   and size only — no fill colour. The admin's palette stays exactly the greys
+   it already used. */
 .admin-button-primary {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-primary);
+  border-color: var(--border-hover);
   font-weight: 600;
   padding-inline: var(--space-10);
-}
-
-.admin-button-primary:hover:not(:disabled) {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  opacity: 0.85;
 }
 
 .admin-icon-button {
@@ -347,7 +330,7 @@
 }
 
 .admin-icon-button:focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--border-hover);
   outline-offset: 2px;
 }
 

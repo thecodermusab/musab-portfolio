@@ -91,10 +91,7 @@ function AdminLayout() {
   return (
     <div className="admin-shell">
       <header className="admin-topbar">
-        <h1 className="admin-brand">
-          <span className="admin-brand-dot" aria-hidden="true" />
-          Admin
-        </h1>
+        <h1 className="admin-brand">Admin</h1>
         <div className="admin-user">
           <span className="admin-user-email">{user?.email}</span>
           <Link className="admin-button" to="/">
