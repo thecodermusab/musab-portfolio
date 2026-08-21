@@ -5,16 +5,15 @@ import { useSectionEditor } from './useSectionEditor';
 import { SaveBar } from './SaveBar';
 import type { SkillItem } from '../../../data/skills';
 
+/* No colour field: the owner does not want icon colours to be editable. `color`
+   stays on the data and keeps rendering — every update spreads `...item`, so an
+   existing skill keeps whatever colour it already had. New items take the
+   default set in `newItem` below. */
 function skillFields(item: SkillItem, update: (next: SkillItem) => void) {
   return (
     <div className="admin-form">
       <TextField label="Name" value={item.name} onChange={(name) => update({ ...item, name })} />
       <IconPicker label="Icon" value={item.icon} onChange={(icon) => update({ ...item, icon })} />
-      <TextField
-        label="Colour"
-        value={item.color}
-        onChange={(color) => update({ ...item, color })}
-      />
     </div>
   );
 }

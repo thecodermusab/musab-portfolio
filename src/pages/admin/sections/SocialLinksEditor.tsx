@@ -16,6 +16,9 @@ export function SocialLinksEditor() {
           onChange={(items) => setDraft({ ...draft, items })}
           addLabel="Add social link"
           itemLabel={(item) => item.name || 'Untitled'}
+          /* No colour field is rendered — the owner does not want icon colours
+             editable. `color` stays on the data and keeps rendering; each update
+             spreads `...item`, so an existing link keeps its colour. */
           newItem={() => ({ name: '', url: '', icon: 'FaGithub', color: '#ffffff' })}
           renderItem={(item, update) => (
             <div className="admin-form">
@@ -34,11 +37,6 @@ export function SocialLinksEditor() {
                 label="Icon"
                 value={item.icon}
                 onChange={(icon) => update({ ...item, icon })}
-              />
-              <TextField
-                label="Colour"
-                value={item.color}
-                onChange={(color) => update({ ...item, color })}
               />
             </div>
           )}
