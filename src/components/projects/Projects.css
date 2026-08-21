@@ -194,16 +194,28 @@
     color 0.2s;
 }
 
+/* View-all spec supplied by the owner. No border-radius in the spec, so the
+   corners are square. */
 .projects-view-all {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-6);
-  margin-top: var(--space-10);
-  color: var(--text-primary);
-  font-size: var(--text-base);
+  gap: 8px;
+  padding: 3px 8px;
+  background: #1a1b1c;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  transition: all 0.3s ease;
+  border: 1.5px dashed #444;
+  box-shadow: 0 4px 16px #0000001a;
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-view-all:hover {
+  border-color: #888;
 }
 
 /* Side by side stops working well before the container's own breakpoint: at
