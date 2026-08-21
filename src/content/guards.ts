@@ -16,6 +16,7 @@ const validators: { [K in SectionKey]: (v: Record<string, unknown>) => boolean }
   projects: (v) => isArrayOfRecords(v.featured) && isArrayOfRecords(v.additional),
   experience: (v) => isArrayOfRecords(v.items),
   uses: (v) => isArrayOfRecords(v.categories),
+  featuredSocials: (v) => isArrayOfRecords(v.items),
 };
 
 /**

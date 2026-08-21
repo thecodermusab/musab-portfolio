@@ -4,6 +4,7 @@ import type { SkillItem } from '../data/skills';
 import type { ProjectData } from '../data/projects';
 import type { ExperienceEntry } from '../data/experience';
 import type { UsesCategory } from '../data/uses';
+import type { FeaturedSocial } from '../data/featuredSocials';
 
 /** One Firestore document per section, under the `content` collection. */
 export interface SiteContent {
@@ -13,6 +14,7 @@ export interface SiteContent {
   projects: { featured: ProjectData[]; additional: ProjectData[] };
   experience: { items: ExperienceEntry[] };
   uses: { categories: UsesCategory[] };
+  featuredSocials: { items: FeaturedSocial[] };
 }
 
 export type SectionKey = keyof SiteContent;
@@ -24,4 +26,5 @@ export const SECTION_KEYS = [
   'projects',
   'experience',
   'uses',
+  'featuredSocials',
 ] as const satisfies readonly SectionKey[];

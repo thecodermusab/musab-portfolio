@@ -18,6 +18,9 @@ interface ListEditorProps<T> {
    *  skills ran to roughly 7,600px of scrolling to edit two fields apiece.
    *  Lists with many fields per item (projects, experience) stay as cards. */
   compact?: boolean;
+  /** Hard cap on list length. The add button disables at the limit rather than
+   *  disappearing, so the control does not silently vanish from the layout. */
+  maxItems?: number;
   /** Column headings for `compact`, shown once above the rows. Each row's own
    *  field labels are then kept for screen readers but hidden visually, so the
    *  heading is not repeated on every line. Must match the field order in
@@ -34,6 +37,7 @@ export function ListEditor<T>({
   itemLabel,
   compact = false,
   columns,
+  maxItems,
 }: ListEditorProps<T>) {
   const replace = (index: number, next: T) => {
     const copy = [...items];
@@ -50,6 +54,8 @@ export function ListEditor<T>({
     [copy[index], copy[target]] = [copy[target], copy[index]];
     onChange(copy);
   };
+
+  const atCap = maxItems !== undefined && items.length >= maxItems;
 
   const actions = (item: T, i: number) => {
     const name = itemLabel?.(item, i) ?? `item ${i + 1}`;
@@ -112,6 +118,7 @@ export function ListEditor<T>({
           type="button"
           className="admin-button"
           onClick={() => onChange([...items, newItem()])}
+          disabled={atCap}
         >
           <HiOutlinePlus aria-hidden="true" /> {addLabel}
         </button>
@@ -135,6 +142,7 @@ export function ListEditor<T>({
         type="button"
         className="admin-button"
         onClick={() => onChange([...items, newItem()])}
+        disabled={atCap}
       >
         <HiOutlinePlus aria-hidden="true" /> {addLabel}
       </button>

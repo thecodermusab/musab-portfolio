@@ -155,10 +155,16 @@
   border-color: var(--border-hover);
 }
 
-.hero-icon-inactive {
-  color: var(--text-ghost);
-  width: 20px;
-  height: 20px;
+/* Separates the labelled Email button from the icon-only ones. A 1px rule
+   rather than a literal "|" character, so it does not inherit font metrics or
+   land in the accessibility tree as stray punctuation. */
+.hero-actions-divider {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  margin-inline: var(--space-3);
+  background: var(--border-default);
+  flex: none;
 }
 
 @media (max-width: 400px) {

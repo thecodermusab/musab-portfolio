@@ -5,6 +5,7 @@ import {
   HiOutlineArrowTopRightOnSquare,
   HiOutlineUser,
   HiOutlineLink,
+  HiOutlineStar,
   HiOutlineSparkles,
   HiOutlineSquares2X2,
   HiOutlineBriefcase,
@@ -20,6 +21,7 @@ import { SkillsEditor } from './sections/SkillsEditor';
 import { UsesEditor } from './sections/UsesEditor';
 import { ProjectsEditor } from './sections/ProjectsEditor';
 import { ExperienceEditor } from './sections/ExperienceEditor';
+import { FeaturedSocialsEditor } from './sections/FeaturedSocialsEditor';
 import './admin.css';
 
 const SECTIONS = [
@@ -34,6 +36,12 @@ const SECTIONS = [
     label: 'Social links',
     icon: HiOutlineLink,
     hint: 'The icon buttons under your bio on the home page.',
+  },
+  {
+    key: 'featuredSocials',
+    label: 'Featured cards',
+    icon: HiOutlineStar,
+    hint: 'The two highlighted cards above the icon buttons. Maximum of two.',
   },
   {
     key: 'skills',
@@ -69,6 +77,8 @@ function renderEditor(key: SectionKey) {
       return <ProfileEditor />;
     case 'socialLinks':
       return <SocialLinksEditor />;
+    case 'featuredSocials':
+      return <FeaturedSocialsEditor />;
     case 'skills':
       return <SkillsEditor />;
     case 'projects':

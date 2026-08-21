@@ -4,6 +4,7 @@ import { technologies, tools } from '../data/skills';
 import { featuredProjects, additionalProjects } from '../data/projects';
 import { experienceEntries } from '../data/experience';
 import { usesData } from '../data/uses';
+import { featuredSocials } from '../data/featuredSocials';
 import type { SiteContent } from './types';
 
 /**
@@ -18,4 +19,5 @@ export const defaultContent: SiteContent = {
   projects: { featured: featuredProjects, additional: additionalProjects },
   experience: { items: experienceEntries },
   uses: { categories: usesData },
+  featuredSocials: { items: featuredSocials },
 };

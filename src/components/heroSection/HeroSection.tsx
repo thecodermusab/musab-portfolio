@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { FaLinkedin, FaMedium } from 'react-icons/fa6';
 import { HiOutlineQrCode, HiOutlineEnvelope } from 'react-icons/hi2';
 import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
@@ -7,6 +6,7 @@ import { resolveIcon } from '../../data/iconRegistry';
 import { getTodaysDecoration } from '../../utils/ImageDecoration';
 import { renderInlineText } from '../../utils/inlineText';
 import Tooltip from '../tooltip/Tooltip';
+import FeaturedSocials from '../featuredSocials/FeaturedSocials';
 import './HeroSection.css';
 
 function HeroSection() {
@@ -68,10 +68,13 @@ function HeroSection() {
         ))}
       </ul>
 
+      <FeaturedSocials />
+
       <div className="hero-actions">
         <a className="hero-email-btn" href={`mailto:${profile.email}`}>
           <HiOutlineEnvelope /> Email Me
         </a>
+        <span className="hero-actions-divider" aria-hidden="true" />
         {/* Excluded by URL scheme, not by name: the dedicated "Email Me" button
             above already covers the mailto: link, and matching on the name would
             grow a duplicate email icon the moment the owner renames that link.
@@ -93,12 +96,6 @@ function HeroSection() {
               </a>
             );
           })}
-        <FaLinkedin
-          className="hero-icon-inactive"
-          title="LinkedIn — coming soon"
-          aria-hidden="true"
-        />
-        <FaMedium className="hero-icon-inactive" title="Medium — coming soon" aria-hidden="true" />
       </div>
     </section>
   );
