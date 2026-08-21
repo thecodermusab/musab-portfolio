@@ -120,6 +120,11 @@
   --space-20: 40px;
   --space-24: 48px;
 
+  /* Vertical gap between top-level page sections. Deliberately its own token
+     rather than a --space-* value: it is a single knob for page rhythm, and
+     reusing a spacing step coupled it to every other use of that step. */
+  --section-gap: 32px;
+
   /* Radius */
   --radius-sm: 2px;
   --radius-md: 3px;
