@@ -245,7 +245,7 @@
 }
 
 .admin-status-ok {
-  color: var(--status-role);
+  color: var(--accent-green);
 }
 
 /* Fieldset is used purely to disable a whole editor while it saves, so strip

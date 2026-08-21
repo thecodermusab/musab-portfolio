@@ -21,9 +21,15 @@ const validators: { [K in SectionKey]: (v: Record<string, unknown>) => boolean }
 /**
  * Merges a Firestore document over its compiled default.
  *
- * Merging per top-level field (rather than replacing wholesale) means a field
- * added to the schema later reads as its default on documents written before it
- * existed, instead of `undefined`.
+ * The merge is shallow, so the "a newly added field reads as its default on
+ * older documents" guarantee holds at depth 1 only. That makes it useful for
+ * `profile`, whose fields sit at the top level. For the other five sections it
+ * is effectively vacuous: everything lives inside an array (`items`,
+ * `technologies`/`tools`, `featured`/`additional`, `categories`) that a stored
+ * document replaces wholesale, so a field added inside those array elements
+ * reads as `undefined` on documents written before it existed, not as its
+ * default. Note also that the validators check container shape only — they
+ * never inspect an element's fields.
  *
  * Returns the default untouched if the document is missing or fails its guard.
  */

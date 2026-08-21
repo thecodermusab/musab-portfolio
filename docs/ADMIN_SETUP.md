@@ -292,16 +292,37 @@ Deploying rules and hoping is not verification. Do these checks in order.
    it's an interface-level guard, not the security boundary, but it should
    still behave correctly.
 
-### 9.2 Signed in, `/admin` loads and Save persists
+### 9.2 Signed in, `/admin` loads and Save persists in every section
 
 1. On `/admin/login`, sign in with the email and password from Step 4.
 2. **Expected:** you land on `/admin` and see the section editors.
-3. Change something small in one section (e.g. edit a line in Profile) and
-   click **Save**.
+3. Now do the same small edit-and-save in **all six** sections, one tab at a
+   time — don't spot-check a single one. The six write six separate documents
+   through six separate editors, so a section can be broken on its own:
+
+   | Tab              | A small, easily-reverted edit                              |
+   | ---------------- | ---------------------------------------------------------- |
+   | Profile          | Change a word in **Status line**                           |
+   | Social links     | Change a **Name** on any link                              |
+   | Skills & tools   | Change a **Name** under Technologies                       |
+   | Projects         | Add a line to a project's **Technologies (one per line)**  |
+   | Experience       | Add a bullet to an entry's **Description**                 |
+   | Uses             | Change a **Label** on any item                             |
+
+   In each tab, click **Save** and wait for **Saved.** to appear next to the
+   button. If you instead see _"Save failed. Check your rules and connection."_,
+   open the browser console — the failure is logged there with the section key.
+
 4. Reload the page fully (not just client-side navigation).
-5. **Expected:** your edit is still there. This proves the write reached
-   Firestore and the read came back from Firestore — not just from local
+5. **Expected:** all six edits are still there. This proves each write reached
+   Firestore and each read came back from Firestore — not just from local
    component state.
+6. Revert the six edits (and Save each again) once you're satisfied.
+
+> The two multi-line fields in the table — Projects' **Technologies** and
+> Experience's **Description** — are worth typing a real second line into rather
+> than just editing the first: press Enter and type. Both should end up as two
+> separate entries after the reload.
 
 ### 9.3 Rules Playground: unauthenticated write to `content/profile` is denied
 

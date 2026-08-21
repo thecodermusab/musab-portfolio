@@ -11,10 +11,20 @@ export type SectionStatus = 'idle' | 'saving' | 'saved' | 'error';
  */
 export function useSectionEditor<K extends SectionKey>(key: K) {
   const { content, loading, degraded, refresh } = useContent();
-  const [draft, setDraft] = useState<SiteContent[K]>(content[key]);
+  const [draft, setDraftState] = useState<SiteContent[K]>(content[key]);
   const [status, setStatus] = useState<SectionStatus>('idle');
 
   const sectionDegraded = degraded.includes(key);
+
+  // `status` describes the last write, so it goes stale the moment the draft
+  // moves on: without this, "Saved." sits under a form full of unsaved edits.
+  // The re-seed effect below deliberately uses the raw setter instead, since the
+  // refresh that follows a successful save would otherwise clear "Saved."
+  // immediately.
+  const setDraft = (next: SiteContent[K]) => {
+    setDraftState(next);
+    setStatus((s) => (s === 'saved' || s === 'error' ? 'idle' : s));
+  };
 
   // Re-seed when the shared content changes underneath us (e.g. after a refresh).
   useEffect(() => {
@@ -24,7 +34,7 @@ export function useSectionEditor<K extends SectionKey>(key: K) {
     // with defaults — which the next Save would then write over their real data.
     // Keeping the existing draft leaves their own edits under the Save button.
     if (sectionDegraded) return;
-    setDraft(content[key]);
+    setDraftState(content[key]);
   }, [content, key, sectionDegraded]);
 
   // Saves an explicitly supplied value. Editors that sanitize their draft before
