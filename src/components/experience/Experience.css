@@ -188,6 +188,14 @@
   background: var(--status-future);
 }
 
+/* The icon is sized in px, not em. react-icons renders at 1em, so it tracked
+   the link's 0.85rem and came out as tall as the text beside it. */
+.experience-link svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
 /* Company link spec supplied by the owner. */
 .experience-link {
   color: #fff;
