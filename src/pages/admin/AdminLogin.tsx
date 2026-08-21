@@ -42,49 +42,56 @@ function AdminLogin() {
   };
 
   return (
-    <main className="admin-auth container">
-      <h1 className="admin-title">Sign in</h1>
+    <main className="admin-auth">
+      <div className="admin-auth-card">
+        <h1 className="admin-title">Sign in</h1>
+        <p className="admin-auth-sub">Portfolio admin</p>
 
-      {!isFirebaseConfigured && (
-        <p className="admin-notice">
-          Firebase is not configured. Add your <code>VITE_FIREBASE_*</code> values to{' '}
-          <code>.env</code> and restart the dev server.
-        </p>
-      )}
-
-      <form className="admin-form" onSubmit={handleSubmit}>
-        <label className="admin-field">
-          <span>Email</span>
-          <input
-            type="email"
-            value={email}
-            autoComplete="username"
-            required
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </label>
-
-        <label className="admin-field">
-          <span>Password</span>
-          <input
-            type="password"
-            value={password}
-            autoComplete="current-password"
-            required
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </label>
-
-        {error && (
-          <p className="admin-error" role="alert">
-            {error}
+        {!isFirebaseConfigured && (
+          <p className="admin-notice">
+            Firebase is not configured. Add your <code>VITE_FIREBASE_*</code> values to{' '}
+            <code>.env</code> and restart the dev server.
           </p>
         )}
 
-        <button className="admin-button" type="submit" disabled={busy || !isFirebaseConfigured}>
-          {busy ? 'Signing in…' : 'Sign in'}
-        </button>
-      </form>
+        <form className="admin-form" onSubmit={handleSubmit}>
+          <label className="admin-field">
+            <span>Email</span>
+            <input
+              type="email"
+              value={email}
+              autoComplete="username"
+              required
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+
+          <label className="admin-field">
+            <span>Password</span>
+            <input
+              type="password"
+              value={password}
+              autoComplete="current-password"
+              required
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+
+          {error && (
+            <p className="admin-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button
+            className="admin-button admin-button-primary"
+            type="submit"
+            disabled={busy || !isFirebaseConfigured}
+          >
+            {busy ? 'Signing in…' : 'Sign in'}
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

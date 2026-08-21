@@ -30,13 +30,23 @@ function ScrollToTop() {
   return null;
 }
 
+/** The public navbar is site chrome, not admin chrome: the admin panel has its
+ *  own header and sidebar, and Home/Projects/Blog links are noise once you are
+ *  signed in and editing. Matched exactly rather than by `startsWith('/admin')`,
+ *  which would also swallow an unrelated future route like `/administration`. */
+function SiteNavbar() {
+  const { pathname } = useLocation();
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return null;
+  return <Navbar />;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <ContentProvider>
           <ScrollToTop />
-          <Navbar />
+          <SiteNavbar />
           <ClickSpark sparkColor="#ffffff" sparkSize={10} sparkRadius={15} sparkCount={8}>
             <Suspense fallback={<Loading />}>
               <ErrorBoundary>

@@ -8,7 +8,7 @@ export function SaveBar({ status, onSave }: { status: SectionStatus; onSave: () 
           that event to any parameter the supplied function happens to accept. */}
       <button
         type="button"
-        className="admin-button"
+        className="admin-button admin-button-primary"
         onClick={() => onSave()}
         disabled={status === 'saving'}
       >

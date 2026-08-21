@@ -1,105 +1,55 @@
-.admin-auth,
+/* Admin panel styles.
+ *
+ * The admin is a dashboard, not a portfolio page: it deliberately does NOT use
+ * the site's 700px `.container`, because editing lists and forms inside a
+ * reading-width column is cramped. It uses the full viewport with its own
+ * sidebar, and reads the same design tokens as the public site so the two
+ * still look like one product.
+ *
+ * Sidebar width and the content ceiling are literal px on purpose — they are
+ * component dimensions, not spacing rhythm, and borrowing a --space-* token
+ * for them would couple the layout to unrelated changes. */
+
 .admin-shell {
-  margin-top: var(--space-24);
-  padding-bottom: var(--space-24);
-}
-
-.admin-title {
-  font-family: var(--font-ui);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: var(--space-10);
-}
-
-.admin-notice {
-  border: 1px solid var(--accent-yellow);
-  background: color-mix(in srgb, var(--accent-yellow) 10%, transparent);
-  color: var(--accent-yellow);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  margin-bottom: var(--space-10);
-  font-size: var(--text-base-sm);
-  line-height: 1.6;
-}
-
-.admin-form {
+  min-height: 100vh;
+  background: var(--bg-primary);
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  max-width: 380px;
 }
 
-.admin-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  font-family: var(--font-ui);
-  font-size: var(--text-base-sm);
-  color: var(--text-secondary);
-}
+/* ---------- Top bar ---------- */
 
-.admin-field input,
-.admin-field textarea,
-.admin-field select {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-6);
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  transition: border-color var(--duration-fast) ease;
-}
-
-.admin-field input:hover,
-.admin-field textarea:hover,
-.admin-field select:hover {
-  border-color: var(--border-hover);
-}
-
-.admin-field textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.admin-button {
-  align-self: flex-start;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-10);
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  transition: border-color var(--duration-fast) ease;
-}
-
-.admin-button:hover:not(:disabled) {
-  border-color: var(--border-hover);
-}
-
-.admin-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.admin-error {
-  color: var(--accent-red);
-  font-size: var(--text-base-sm);
-}
-
-.admin-header {
+.admin-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-8);
-  margin-bottom: var(--space-10);
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.admin-header .admin-title {
-  margin-bottom: 0;
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  font-family: var(--font-ui);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.admin-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--accent-green);
+  flex: none;
 }
 
 .admin-user {
@@ -109,42 +59,93 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-secondary);
+  min-width: 0;
 }
 
-.admin-tabs {
+.admin-user-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Body: sidebar + content ---------- */
+
+/* Centred as a unit rather than pinned left. The content column is capped for
+   readability (a 1400px-wide text input is worse, not better), which on a large
+   monitor left the sidebar and panel hugging the left edge with a third of the
+   screen empty beside them. */
+.admin-body {
+  flex: 1 1 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-16);
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-width: 0;
 }
 
-.admin-tab {
+.admin-sidebar {
+  flex: none;
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: sticky;
+  top: 76px;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
   background: none;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-8);
   color: var(--text-secondary);
   font-family: var(--font-ui);
   font-size: var(--text-base-sm);
+  text-align: left;
   transition:
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
 }
 
-.admin-tab:hover {
-  border-color: var(--border-hover);
+.admin-nav-item svg {
+  flex: none;
+  font-size: 1.05em;
+}
+
+.admin-nav-item:hover {
+  background: var(--bg-surface);
   color: var(--text-primary);
 }
 
-.admin-tab-active {
+.admin-nav-item-active {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-default);
   color: var(--text-primary);
-  border-color: var(--border-hover);
+  font-weight: 600;
 }
+
+.admin-content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 820px;
+}
+
+/* ---------- Panels ---------- */
 
 .admin-section {
-  border: 1px solid var(--border-default);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: var(--space-16);
+  padding: var(--space-12);
+  box-shadow: var(--shadow-card);
 }
 
 .admin-section-title {
@@ -152,41 +153,177 @@
   font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: var(--space-10);
+  margin: 0 0 var(--space-4);
 }
 
-.admin-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
+.admin-section-hint {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.admin-list-item {
-  border: 1px solid var(--border-default);
+.admin-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-8);
+}
+
+.admin-notice {
+  border: 1px solid var(--accent-yellow);
+  background: color-mix(in srgb, var(--accent-yellow) 10%, transparent);
+  color: var(--accent-yellow);
   border-radius: var(--radius-lg);
-  padding: var(--space-10);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.admin-list-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-}
-
-.admin-list-item-label {
+  padding: var(--space-6) var(--space-8);
+  margin-bottom: var(--space-10);
   font-family: var(--font-ui);
   font-size: var(--text-base-sm);
-  font-weight: 600;
-  color: var(--text-primary);
+  line-height: 1.6;
 }
 
-.admin-list-item-actions {
+/* ---------- Fields ---------- */
+
+.admin-form {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.admin-field input::placeholder,
+.admin-field textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.admin-field input:hover,
+.admin-field textarea:hover,
+.admin-field select:hover {
+  border-color: var(--border-hover);
+}
+
+/* A visible focus ring was missing entirely — only hover was styled, which left
+   keyboard users with no indication of where they were. */
+.admin-field input:focus-visible,
+.admin-field textarea:focus-visible,
+.admin-field select:focus-visible {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 25%, transparent);
+}
+
+.admin-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-secondary);
+}
+
+.admin-subheading {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: var(--space-16) 0 var(--space-8);
+}
+
+.admin-subheading:first-child {
+  margin-top: 0;
+}
+
+/* Fieldset is used purely to disable a whole editor while it saves, so strip
+   its default chrome. */
+.admin-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.admin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-8);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.admin-button:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: var(--bg-surface-elevated);
+}
+
+.admin-button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.admin-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The primary action was visually identical to every secondary button, so the
+   one control that writes to the database read as ordinary chrome. */
+.admin-button-primary {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  padding-inline: var(--space-10);
+}
+
+.admin-button-primary:hover:not(:disabled) {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  opacity: 0.85;
 }
 
 .admin-icon-button {
@@ -207,6 +344,11 @@
 .admin-icon-button:hover:not(:disabled) {
   border-color: var(--border-hover);
   color: var(--text-primary);
+}
+
+.admin-icon-button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
 }
 
 .admin-icon-button:disabled {
@@ -230,16 +372,65 @@
   min-width: 0;
 }
 
+/* ---------- Lists ---------- */
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.admin-list-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.admin-list-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.admin-list-item-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-list-item-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex: none;
+}
+
+/* ---------- Save bar ---------- */
+
 .admin-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-8);
   margin-top: var(--space-16);
   padding-top: var(--space-10);
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .admin-status {
+  font-family: var(--font-ui);
   font-size: var(--text-base-sm);
   color: var(--text-secondary);
 }
@@ -248,32 +439,133 @@
   color: var(--accent-green);
 }
 
-/* Fieldset is used purely to disable a whole editor while it saves, so strip
-   its default chrome. */
-.admin-fieldset {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-
-.admin-subheading {
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: var(--space-16) 0 var(--space-8);
-}
-
-.admin-subheading:first-child {
-  margin-top: 0;
-}
-
-.admin-checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+.admin-error {
+  color: var(--accent-red);
   font-family: var(--font-ui);
   font-size: var(--text-base-sm);
+}
+
+/* ---------- Login ---------- */
+
+.admin-auth {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-auth-card .admin-title {
+  margin-bottom: var(--space-3);
+}
+
+.admin-auth-sub {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
   color: var(--text-secondary);
+  margin: 0 0 var(--space-12);
+}
+
+.admin-auth-card .admin-button {
+  align-self: stretch;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Below this the sidebar and an editor can no longer sit side by side without
+   squeezing the form fields, so the nav becomes a horizontal strip above the
+   content. It scrolls within itself rather than widening the page. */
+@media (max-width: 860px) {
+  .admin-body {
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .admin-sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    gap: var(--space-3);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scrollbar-width: thin;
+  }
+
+  .admin-nav-item {
+    width: auto;
+    flex: none;
+    border-color: var(--border-default);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .admin-content {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-topbar {
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .admin-section {
+    padding: var(--space-8);
+  }
+
+  /* The labels deliberately stay visible here. Collapsing to icons only would
+     save a little width, but `display: none` also removes the text from the
+     accessibility tree, leaving six unnamed buttons — and six abstract icons
+     are not self-explanatory to anyone. The strip scrolls instead. */
+  .admin-nav-item {
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-body {
+    padding: var(--space-6);
+  }
+
+  .admin-auth {
+    padding: var(--space-6);
+  }
+
+  .admin-auth-card {
+    padding: var(--space-10);
+  }
+
+  .admin-user {
+    font-size: var(--text-xs);
+  }
+
+  .admin-actions {
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-nav-item,
+  .admin-button,
+  .admin-icon-button,
+  .admin-field input,
+  .admin-field textarea,
+  .admin-field select {
+    transition-duration: 0.01ms;
+  }
 }
