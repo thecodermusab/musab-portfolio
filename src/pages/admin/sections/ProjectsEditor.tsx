@@ -38,7 +38,10 @@ function projectFields(item: ProjectData, update: (next: ProjectData) => void) {
       <TextAreaField
         label="Technologies (one per line)"
         value={item.tech.join('\n')}
-        onChange={(v) => update({ ...item, tech: v.split('\n').filter(Boolean) })}
+        // Raw split, no filter: a controlled textarea that drops the empty
+        // string a trailing Enter produces destroys the newline as it is typed,
+        // making a second line impossible. Sanitizing happens at save time.
+        onChange={(v) => update({ ...item, tech: v.split('\n') })}
       />
       <TextField
         label="GitHub URL"
@@ -73,7 +76,16 @@ function projectFields(item: ProjectData, update: (next: ProjectData) => void) {
 }
 
 export function ProjectsEditor() {
-  const { draft, setDraft, status, save, saving } = useSectionEditor('projects');
+  const { draft, setDraft, status, saveWith, saving } = useSectionEditor('projects');
+
+  // Blank/whitespace tech entries are dropped here rather than in the textarea's
+  // onChange, so typing a newline stays possible. ProjectCard renders each entry
+  // as a chip, so an empty one would be a stray blank badge on the public site.
+  const handleSave = () => {
+    const clean = (list: ProjectData[]) =>
+      list.map((p) => ({ ...p, tech: p.tech.map((t) => t.trim()).filter((t) => t.length > 0) }));
+    saveWith({ featured: clean(draft.featured), additional: clean(draft.additional) });
+  };
 
   return (
     <>
@@ -99,7 +111,7 @@ export function ProjectsEditor() {
         />
       </fieldset>
 
-      <SaveBar status={status} onSave={save} />
+      <SaveBar status={status} onSave={handleSave} />
     </>
   );
 }

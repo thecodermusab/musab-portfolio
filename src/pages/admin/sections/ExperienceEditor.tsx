@@ -8,7 +8,19 @@ import type { ExperienceEntry, ExperienceLink } from '../../../data/experience';
 const STATUSES = ['present', 'past', 'future'] as const;
 
 export function ExperienceEditor() {
-  const { draft, setDraft, status, save, saving } = useSectionEditor('experience');
+  const { draft, setDraft, status, saveWith, saving } = useSectionEditor('experience');
+
+  // Blank/whitespace bullets are dropped here rather than in the textarea's
+  // onChange, so typing a newline stays possible. ExperienceCard renders each
+  // bullet as a list item, so an empty one would be a stray bullet.
+  const handleSave = () => {
+    saveWith({
+      items: draft.items.map((e) => ({
+        ...e,
+        description: e.description.map((d) => d.trim()).filter((d) => d.length > 0),
+      })),
+    });
+  };
 
   return (
     <>
@@ -60,7 +72,11 @@ export function ExperienceEditor() {
               <TextAreaField
                 label="Description (one bullet per line)"
                 value={item.description.join('\n')}
-                onChange={(v) => update({ ...item, description: v.split('\n').filter(Boolean) })}
+                // Raw split, no filter: a controlled textarea that drops the
+                // empty string a trailing Enter produces destroys the newline
+                // as it is typed, making a second bullet impossible.
+                // Sanitizing happens at save time.
+                onChange={(v) => update({ ...item, description: v.split('\n') })}
               />
               <ListEditor<ExperienceLink>
                 items={item.links ?? []}
@@ -94,7 +110,7 @@ export function ExperienceEditor() {
           )}
         />
       </fieldset>
-      <SaveBar status={status} onSave={save} />
+      <SaveBar status={status} onSave={handleSave} />
     </>
   );
 }
