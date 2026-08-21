@@ -27,6 +27,51 @@ export function renderRich(text: string): ReactNode {
             {t.text}
           </span>
         );
+      case 'underline':
+        return (
+          <u key={i} className="blog-u">
+            {t.text}
+          </u>
+        );
+      case 'strike':
+        return <s key={i}>{t.text}</s>;
+      case 'sup':
+        return <sup key={i}>{t.text}</sup>;
+      case 'sub':
+        return <sub key={i}>{t.text}</sub>;
+      case 'tooltip':
+        // `title` carries the text for screen readers and for touch, where
+        // there is no hover to reveal the styled tooltip.
+        return (
+          <span key={i} className="blog-tooltip" title={t.tip} tabIndex={0}>
+            {t.text}
+            <span className="blog-tooltip-body" role="tooltip">
+              {t.tip}
+            </span>
+          </span>
+        );
+      case 'mention':
+        return (
+          <span key={i} className="blog-mention">
+            @{t.name}
+          </span>
+        );
+      case 'hashtag':
+        return (
+          <span key={i} className="blog-hashtag">
+            #{t.tag}
+          </span>
+        );
+      case 'footnote':
+        // Anchors both ways: the marker jumps down to the note, and the note
+        // links back up to this marker.
+        return (
+          <sup key={i} className="blog-fnref" id={`fnref-${t.id}`}>
+            <a href={`#fn-${t.id}`} aria-label={`Footnote ${t.id}`}>
+              [{t.id}]
+            </a>
+          </sup>
+        );
       case 'link':
         return (
           <a key={i} href={t.href} target="_blank" rel="noreferrer" className="blog-inline-link">

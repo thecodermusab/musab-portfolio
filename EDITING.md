@@ -115,12 +115,55 @@ literal text rather than breaking the page.
 
 ## Adding a blog post
 
-Blog posts are React files, not markdown. Three steps:
+Posts are written in the admin, not in code. Go to **/admin → Blog → New post**,
+give it a title, and write.
 
-1. Create `src/pages/blogs/YourPost.tsx`, modelled on
-   `HowIPlanBeforeIBuild.tsx`
-2. Add it to the list in `src/data/posts.ts`
-3. Add a route in `src/App.tsx`
+The article is one continuous document. Press <kbd>Enter</kbd> for a new
+paragraph. Press <kbd>/</kbd> on an empty line to open the block menu — type to
+search it (`/chart`, `/quiz`, `/mermaid`), move with the arrow keys, choose with
+<kbd>Enter</kbd>, dismiss with <kbd>Esc</kbd>. <kbd>Backspace</kbd> on an empty
+block removes it.
+
+You type straight into the block you picked; there is no separate form. Blocks
+that keep <kbd>Enter</kbd> for themselves — code, terminal, diff — are left with
+<kbd>Cmd</kbd>+<kbd>Enter</kbd>. A few blocks carry settings with nowhere to type
+them (a chart's type, an image's width); those sit behind the ⚙ on the block.
+
+Slug and summary live under **Post settings**. Leave the slug blank and it is
+built from the title; leave the summary blank and the first paragraph is used.
+A post stays off `/blogs` until **Published** is ticked.
+
+### Inline formatting
+
+Select text and use the toolbar that appears, or type the syntax directly:
+
+| Syntax | Result |
+| --- | --- |
+| `**text**` | bold |
+| `++text++` | underline |
+| `--text--` | strikethrough |
+| `~~text~~` | highlight |
+| `^{text}` / `~{text}` | superscript / subscript |
+| `[text](url)` | link |
+| `??text\|explanation??` | tooltip on hover |
+| `@name` / `#tag` | mention / hashtag |
+| `[^1]` | footnote marker, pointing at a Footnotes block |
+| `{{#ff0000:text}}` | coloured text |
+
+Half-finished syntax is safe: `**Full Stack` with no closing pair renders as
+literal text rather than breaking the page.
+
+### Adding a new block type
+
+Blocks are a registry, not a switch statement. Write the component in
+`src/blog/blocks/`, call `registerBlock({ meta, create, Block })` once, and add
+the file to `src/blog/blocks/index.ts`. It then appears in the block menu, in
+search, and in published articles with nothing else to change. If it needs an
+icon, add that icon to `src/data/iconRegistry.tsx` — an unregistered name falls
+back to a question mark.
+
+Anything with a heavy dependency (charts, diagrams, maths, highlighting) must be
+loaded with `React.lazy` so an article that does not use it never downloads it.
 
 ---
 
@@ -137,7 +180,13 @@ and every section moves together.
 
 ---
 
-## What still uses Firebase
+## What uses Firebase
 
-Only the visitor counter in the footer. `.env` is required for it — do not
-delete that file. Nothing else in the site talks to a backend.
+The visitor counter in the footer, and everything the admin edits — your
+profile, social links, projects, experience, uses, and blog posts all live in
+Firestore. `.env` is required and must never be committed.
+
+Read access is public for published content; writing anything requires signing
+in at `/admin` as the owner. That rule lives in `firestore.rules`, where the
+owner's id is the `OWNER_UID` placeholder — the real value is only ever pasted
+into the Firebase console, never into this repository.

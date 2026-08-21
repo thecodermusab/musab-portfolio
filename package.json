@@ -18,6 +18,8 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@vercel/analytics": "^1.5.0",
     "firebase": "^12.2.1",
+    "katex": "^0.18.4",
+    "mermaid": "^11.17.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-github-calendar": "^4.5.10",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@types/katex": "^0.16.8",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",

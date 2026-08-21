@@ -21,18 +21,29 @@ export interface Block<TData = unknown, TSettings = unknown> {
 
 export type AnyBlock = Block<Record<string, unknown>, Record<string, unknown>>;
 
-/** Groups shown in the block picker. */
+/**
+ * Groups shown in the block picker.
+ *
+ * With well over a hundred types registered, one flat list is unreadable — the
+ * category is what makes the menu browsable for someone who does not yet know
+ * the block's name. Search cuts across all of them for someone who does.
+ */
 export type BlockCategory =
   | 'Basic'
   | 'Text'
+  | 'Callouts'
   | 'Code'
   | 'Media'
-  | 'Callouts'
+  | 'Embeds'
   | 'Data'
+  | 'Diagrams'
+  | 'Learning'
   | 'Developer'
-  | 'Interactive'
-  | 'Article'
-  | 'Embeds';
+  | 'Cards'
+  | 'Layout'
+  | 'Research'
+  | 'Engagement'
+  | 'Publishing';
 
 export interface BlockMeta {
   type: string;

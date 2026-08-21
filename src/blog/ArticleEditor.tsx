@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { HiOutlineEllipsisHorizontal, HiOutlineBars2 } from 'react-icons/hi2';
+import { HiOutlineEllipsisHorizontal, HiOutlineBars2, HiOutlinePlus } from 'react-icons/hi2';
 import { BlockPicker } from './BlockPicker';
 import { getBlock, createBlock, newId } from './registry';
 import type { AnyBlock } from './types';
@@ -139,6 +139,17 @@ export function ArticleEditor({
               >
                 <HiOutlineEllipsisHorizontal />
               </button>
+              {/* Many blocks — Stats, a chart, a card — are made of plain
+                  fields with no Enter to press, so there was no way to get a
+                  paragraph after one except deleting it. */}
+              <button
+                type="button"
+                className="article-handle"
+                aria-label={`Add a block after block ${i + 1}`}
+                onClick={() => insertAfter(block.id)}
+              >
+                <HiOutlinePlus />
+              </button>
             </div>
 
             <div className="article-block-body">
@@ -231,6 +242,21 @@ export function ArticleEditor({
           </div>
         );
       })}
+
+      {/* The end of the document is clickable. Without it, an article whose
+          last block has no text field — a chart, a card, a set of stats —
+          cannot be continued at all. */}
+      <button
+        type="button"
+        className="article-append"
+        onClick={() => {
+          const block = createBlock('paragraph');
+          onChange([...blocks, block]);
+          setFocusId(block.id);
+        }}
+      >
+        Click here to keep writing, or press / for a block
+      </button>
     </div>
   );
 }

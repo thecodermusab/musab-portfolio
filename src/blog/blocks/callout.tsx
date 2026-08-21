@@ -22,6 +22,13 @@ export const CALLOUT_VARIANTS = {
   takeaway: { label: 'Key takeaway', icon: 'HiOutlineKey', hue: '#f472b6' },
   error: { label: 'Error', icon: 'HiOutlineXCircle', hue: '#f87171' },
   solution: { label: 'Solution', icon: 'HiOutlineWrenchScrewdriver', hue: '#4ade80' },
+  danger: { label: 'Danger', icon: 'HiOutlineNoSymbol', hue: '#ef4444' },
+  important: { label: 'Important', icon: 'HiOutlineExclamationCircle', hue: '#fb923c' },
+  info: { label: 'Info', icon: 'HiOutlineInformationCircle', hue: '#38bdf8' },
+  bestPractice: { label: 'Best practice', icon: 'HiOutlineHandThumbUp', hue: '#22c55e' },
+  security: { label: 'Security', icon: 'HiOutlineLockClosed', hue: '#f59e0b' },
+  accessibility: { label: 'Accessibility', icon: 'FaWheelchair', hue: '#818cf8' },
+  seo: { label: 'SEO', icon: 'HiOutlineMagnifyingGlass', hue: '#2dd4bf' },
 } as const;
 
 export type CalloutVariant = keyof typeof CALLOUT_VARIANTS;

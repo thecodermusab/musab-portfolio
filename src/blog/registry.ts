@@ -32,14 +32,19 @@ export function allBlockMeta(): BlockMeta[] {
 const CATEGORY_ORDER: BlockCategory[] = [
   'Basic',
   'Text',
+  'Callouts',
   'Code',
   'Media',
-  'Callouts',
-  'Data',
-  'Developer',
-  'Interactive',
-  'Article',
   'Embeds',
+  'Data',
+  'Diagrams',
+  'Learning',
+  'Developer',
+  'Cards',
+  'Layout',
+  'Research',
+  'Engagement',
+  'Publishing',
 ];
 
 export function blocksByCategory(): { category: BlockCategory; blocks: BlockMeta[] }[] {
@@ -51,17 +56,64 @@ export function blocksByCategory(): { category: BlockCategory; blocks: BlockMeta
 }
 
 /**
- * Search across label, description and keywords.
+ * Does every character of `q` appear in `text`, in order?
  *
- * Keywords exist so "callout" finds Tip and Warning, and "js" finds the code
- * block — the label alone is a poor index for a picker someone types into.
+ * This is what makes "mmd" find "Mermaid Diagram" and "bfaft" find
+ * "Before / After Image". It is the loosest match we accept, and it scores
+ * lowest, so it fills the tail of the list rather than displacing real ones.
  */
+function isSubsequence(q: string, text: string): boolean {
+  let i = 0;
+  for (const ch of text) {
+    if (ch === q[i]) i++;
+    if (i === q.length) return true;
+  }
+  return q.length === 0;
+}
+
+/**
+ * Ranked search across label, description, type and keywords.
+ *
+ * A picker with this many entries lives or dies on ranking, not filtering:
+ * typing "code" matches a dozen blocks, and the Code Block has to come first.
+ * Higher scores sort earlier; anything scoring zero is not a match at all.
+ *
+ * Keywords carry the synonyms a label cannot — "formula" finds LaTeX, "js"
+ * finds the code block, "callout" finds every variant.
+ */
+function score(b: BlockMeta, q: string): number {
+  const label = b.label.toLowerCase();
+  const type = b.type.toLowerCase();
+  const keywords = (b.keywords ?? []).map((k) => k.toLowerCase());
+
+  // The block's own name always outranks a keyword. Typing "json" must reach
+  // the JSON viewer, not the API block that merely mentions JSON among its
+  // keywords — and a keyword tie would otherwise be broken alphabetically,
+  // which is arbitrary.
+  if (label === q || type === q) return 100;
+  if (label.startsWith(q)) return 90;
+  // A word inside the label: "gallery" should rank "Image gallery" highly.
+  if (label.split(/[^a-z0-9]+/).some((w) => w.startsWith(q))) return 80;
+  if (keywords.includes(q)) return 70;
+  if (type.startsWith(q) || type.split(':').some((w) => w.startsWith(q))) return 65;
+  if (keywords.some((k) => k.startsWith(q))) return 60;
+  if (label.includes(q)) return 50;
+  if (keywords.some((k) => k.includes(q))) return 40;
+  if (b.description.toLowerCase().includes(q)) return 30;
+  // Fuzzy, last: only once nothing above matched, so a typo still finds it.
+  if (isSubsequence(q, label)) return 20;
+  if (keywords.some((k) => isSubsequence(q, k))) return 10;
+  return 0;
+}
+
 export function searchBlocks(term: string): BlockMeta[] {
   const q = term.trim().toLowerCase();
   if (!q) return allBlockMeta();
-  return allBlockMeta().filter((b) =>
-    [b.label, b.description, b.type, ...(b.keywords ?? [])].join(' ').toLowerCase().includes(q),
-  );
+  return allBlockMeta()
+    .map((b) => ({ b, s: score(b, q) }))
+    .filter((r) => r.s > 0)
+    .sort((a, x) => x.s - a.s || a.b.label.localeCompare(x.b.label))
+    .map((r) => r.b);
 }
 
 /**

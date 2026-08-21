@@ -1,6 +1,10 @@
 /* Rendered block styles. Shared by the published article and the editor's live
    preview, so the preview cannot drift from what a reader sees. */
 
+/* The extended block set. Imported here rather than from each component so
+   every entry point that already pulls in this file gets it too. */
+@import './blog-extended.css';
+
 .blog-body {
   font-family: var(--font-ui);
   color: #b3b3b3;

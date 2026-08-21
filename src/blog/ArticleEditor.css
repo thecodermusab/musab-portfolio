@@ -220,3 +220,23 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* The clickable end of the document. Sized like a paragraph so the article
+   does not visibly jump when a real one is added in its place. */
+.article-append {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-faintest);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: text;
+}
+
+.article-append:hover {
+  color: var(--text-faint);
+}
