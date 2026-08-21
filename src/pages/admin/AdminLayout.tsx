@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { HiOutlineArrowRightOnRectangle } from 'react-icons/hi2';
+import { signOutUser } from '../../firebase/auth';
+import { useAuth } from '../../contexts/AuthContext';
+import { useContent } from '../../contexts/ContentContext';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import './admin.css';
+
+const SECTIONS = [
+  { key: 'profile', label: 'Profile' },
+  { key: 'socialLinks', label: 'Social links' },
+  { key: 'skills', label: 'Skills & tools' },
+  { key: 'projects', label: 'Projects' },
+  { key: 'experience', label: 'Experience' },
+  { key: 'uses', label: 'Uses' },
+] as const;
+
+type SectionKey = (typeof SECTIONS)[number]['key'];
+
+function AdminLayout() {
+  usePageMeta('Admin — Musab Moahmed');
+  const { user } = useAuth();
+  const { loading } = useContent();
+  const [active, setActive] = useState<SectionKey>('profile');
+
+  return (
+    <main className="admin-shell container">
+      <div className="admin-header">
+        <h1 className="admin-title">Admin</h1>
+        <div className="admin-user">
+          <span>{user?.email}</span>
+          <button className="admin-button" onClick={() => void signOutUser()}>
+            <HiOutlineArrowRightOnRectangle aria-hidden="true" /> Sign out
+          </button>
+        </div>
+      </div>
+
+      {loading && <p className="admin-notice">Loading current content…</p>}
+
+      <nav className="admin-tabs" aria-label="Content sections">
+        {SECTIONS.map((s) => (
+          <button
+            key={s.key}
+            className={`admin-tab${active === s.key ? ' admin-tab-active' : ''}`}
+            aria-current={active === s.key ? 'true' : undefined}
+            onClick={() => setActive(s.key)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </nav>
+
+      <section className="admin-section" aria-live="polite">
+        <h2 className="admin-section-title">{SECTIONS.find((s) => s.key === active)?.label}</h2>
+        <p className="admin-placeholder">Editor coming in a later task.</p>
+      </section>
+    </main>
+  );
+}
+
+export default AdminLayout;
