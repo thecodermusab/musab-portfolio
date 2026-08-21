@@ -9,12 +9,13 @@
 }
 
 .project-card {
-  border: 1px solid var(--border-default);
+  /* Dashed, matching the section frames used elsewhere on the site. */
+  border: 1px dashed var(--border-default);
   border-radius: var(--radius-lg);
-  padding: var(--space-10);
+  padding: var(--space-12);
   display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+  align-items: flex-start;
+  gap: var(--space-12);
   transition: border-color var(--duration-slow) ease;
 }
 
@@ -22,14 +23,18 @@
   border-color: var(--border-hover);
 }
 
+/* The banner takes a share of the row rather than a fixed 300px, so the card
+   keeps the same proportions from 700px up to the container's full width. */
 .project-banner-wrap {
   position: relative;
+  flex: 0 0 44%;
+  min-width: 0;
 }
 
 .project-banner {
-  max-width: 300px;
+  display: block;
   width: 100%;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
 }
 
@@ -50,20 +55,27 @@
 
 .project-stats-badge {
   position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
-  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  top: var(--space-4);
+  left: var(--space-4);
+  background: var(--bg-primary);
   border-radius: var(--radius-lg);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider, 0.3px);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  font-weight: 500;
   color: var(--text-primary);
+  white-space: nowrap;
+  max-width: calc(100% - var(--space-8));
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .project-info {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .project-title-row {
@@ -75,10 +87,22 @@
 }
 
 .project-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   font-family: var(--font-ui);
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font-size: var(--text-xl);
+  font-weight: 700;
   color: var(--text-primary);
+  min-width: 0;
+}
+
+/* Private repos get a lock beside the title rather than a "Private project"
+   text badge on its own line, which cost a whole row for one bit of state. */
+.project-lock {
+  color: var(--accent-green);
+  flex: none;
+  font-size: 0.7em;
 }
 
 .project-links {
@@ -142,4 +166,36 @@
   margin-top: var(--space-10);
   color: var(--text-primary);
   font-size: var(--text-base);
+}
+
+/* Side by side stops working well before the container's own breakpoint: at
+   700px a 44% banner leaves the description in a ~350px column, and the tech
+   pills start wrapping one per line. Stack instead, banner on top. */
+@media (max-width: 700px) {
+  .project-card {
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .project-banner-wrap {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-card {
+    padding: var(--space-6);
+  }
+
+  .project-name {
+    font-size: var(--text-lg);
+  }
+
+  /* The title and its two buttons cannot share a line at this width. */
+  .project-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

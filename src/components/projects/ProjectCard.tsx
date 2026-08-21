@@ -1,4 +1,4 @@
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
@@ -43,7 +43,12 @@ function ProjectCard({
       </div>
       <div className="project-info">
         <div className="project-title-row">
-          <TitleTag className="project-name">{name}</TitleTag>
+          <TitleTag className="project-name">
+            {name}
+            {isPrivate && (
+              <FaLock className="project-lock" role="img" aria-label="Private repository" />
+            )}
+          </TitleTag>
           <div className="project-links">
             {live && (
               <a href={live} target="_blank" rel="noreferrer" className="project-link-btn">
@@ -56,7 +61,6 @@ function ProjectCard({
           </div>
         </div>
         {isUnderDevelopment && <span className="project-badge">Under development</span>}
-        {isPrivate && <span className="project-badge">Private project</span>}
         <p className="project-desc">{desc}</p>
         <p className="project-tech-label">Technologies Used:</p>
         <div className="project-tech-list">
