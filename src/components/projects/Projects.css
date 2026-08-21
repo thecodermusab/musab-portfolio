@@ -8,43 +8,47 @@
   gap: var(--space-16);
 }
 
+/* Card spec supplied by the owner, applied verbatim. No radius and no fixed
+   size -- the earlier 667x208 is superseded, the card now sizes to its
+   content. */
 .project-card {
-  /* Dashed, matching the section frames used elsewhere on the site. */
-  border: 1px dashed var(--border-default);
-  border-radius: var(--radius-lg);
-  /* 667x208 exactly, as specified. The 302x172 banner plus 18px of padding
-     above and below comes to 208, so the numbers agree. */
-  width: 667px;
-  height: 208px;
-  max-width: 100%;
-  padding: 18px;
   display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  overflow: hidden;
-  transition: border-color var(--duration-slow) ease;
+  flex-direction: row;
+  margin-top: 12px;
+  margin-bottom: 24px;
+  color: #fff;
+  background: transparent;
+  border: 1.5px dashed #444;
+  padding: 18px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
 }
 
 .project-card:hover {
-  border-color: var(--border-hover);
+  border-color: #888;
 }
 
-/* 302x172 exactly, as specified by the owner. Fixed rather than proportional so
-   a real screenshot at those dimensions renders 1:1 with no resampling. */
+/* Banner spec supplied by the owner. flex-basis is 340px but width and
+   max-width are 300, so the box resolves to 300x170. */
 .project-banner-wrap {
+  flex: 0 0 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  min-height: 170px;
+  max-width: 300px;
+  width: 300px;
+  height: 170px;
+  margin-right: 28px;
   position: relative;
-  flex: 0 0 302px;
-  max-width: 100%;
 }
 
 .project-banner {
   display: block;
-  width: 302px;
-  max-width: 100%;
-  height: 172px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
 }
 
 /* Shown when a project has no banner yet. Deliberately reads as an intentional
@@ -54,7 +58,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 302 / 172;
+  width: 100%;
+  height: 100%;
   background: var(--bg-skeleton);
   border: 1px dashed var(--border-default);
   color: var(--text-dim);
@@ -119,15 +124,28 @@
   gap: var(--space-3);
 }
 
+/* Two supplied rules apply to this element. Where they conflict,
+   `.project-link-icons a` (0,1,1) beats `.project-pill` (0,1,0): background,
+   padding and box-shadow come from the former, radius and type from the
+   latter. */
 .project-link-btn {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-xl);
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base-sm);
-  color: var(--text-primary);
+  justify-content: center;
+  gap: 5px;
+  background: #1a1b1c;
+  color: #fff;
+  border: none;
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: var(--shadow-raised);
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .project-badge {
@@ -157,12 +175,19 @@
   gap: var(--space-3);
 }
 
+/* Tech pill spec supplied by the owner. */
 .project-tech-pill {
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-base-sm);
-  color: var(--text-secondary);
+  background: #1a1b1c;
+  color: #e5e5e5;
+  font-size: 0.75rem;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  box-shadow: var(--shadow-raised);
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .projects-view-all {
