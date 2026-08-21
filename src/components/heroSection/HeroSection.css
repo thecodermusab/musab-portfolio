@@ -138,29 +138,47 @@
   flex-wrap: wrap;
 }
 
+/* Button spec supplied by the owner, applied verbatim. The fixed 92x28 box is
+   replaced by the spec's min-height plus padding, so the width follows the
+   label instead of being pinned. --font-ui already resolves to 'Figtree'. */
 .hero-email-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  /* 92x28 exactly, as specified — padding gives way to the fixed box. */
-  width: 92px;
-  height: 28px;
-  padding: 0;
   justify-content: center;
-  gap: var(--space-2);
-  color: var(--text-primary);
+  min-height: 28px;
+  padding: 4px 8px;
+  gap: 2px;
+  border: none;
+  border-radius: 6px;
   font-family: var(--font-ui);
+  font-size: 12px;
   font-weight: 500;
-  font-size: var(--text-xs);
-  box-shadow: var(--shadow-card);
-  transition: all var(--duration-slow) ease;
+  line-height: 16px;
+  color: #fff;
+  background: #1a1b1c;
+  box-shadow:
+    0 32px 64px -16px #0006,
+    0 16px 32px -8px #0006,
+    0 8px 16px -4px #0004,
+    0 4px 8px -2px #0004,
+    0 -8px 16px -1px #0003,
+    0 2px 4px -1px #0004,
+    0 0 0 1px #000,
+    inset 0 0 0 1px #ffffff14,
+    inset 0 1px #fff3;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.hero-email-btn svg {
+  font-size: 12px;
+  flex: none;
 }
 
 .hero-email-btn:hover {
-  border-color: var(--border-hover);
+  background: #232326;
 }
 
 .hero-icon-btn {
