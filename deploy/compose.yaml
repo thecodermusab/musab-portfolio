@@ -1,0 +1,58 @@
+# Portfolio site: a static server and a Cloudflare Tunnel.
+#
+# Lives in ~/server-stack/websites/portfolio/ and joins the same server-net as
+# the rest of the stack, so uptime-kuma can watch it and Portainer can manage
+# it like everything else.
+#
+# Note there are no published ports. cloudflared reaches Caddy over the Docker
+# network by container name, and dials OUT to Cloudflare — so the site is
+# public without a single inbound port on the laptop or the router, the home IP
+# never appears in DNS, and WSL2 sitting behind Windows' NAT is irrelevant.
+
+services:
+  portfolio-web:
+    image: caddy:2-alpine
+    container_name: portfolio-web
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Read-only: the server has no reason to write into the site, and a
+      # deploy replaces this directory from outside the container.
+      - ./site:/srv/site:ro
+      - portfolio_caddy_data:/data
+      - portfolio_caddy_config:/config
+    networks:
+      - server-net
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  portfolio-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: portfolio-tunnel
+    restart: unless-stopped
+    # A token-based tunnel: the hostname and routing live in the Cloudflare
+    # dashboard, so nothing here needs `cloudflared tunnel login`, a browser,
+    # or a credentials file on disk.
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      portfolio-web:
+        condition: service_healthy
+    networks:
+      - server-net
+
+networks:
+  server-net:
+    name: server-net
+    # Created by ~/server-stack/core — this stack joins it rather than owning
+    # it, so bringing the portfolio down never touches the rest.
+    external: true
+
+volumes:
+  portfolio_caddy_data:
+  portfolio_caddy_config:

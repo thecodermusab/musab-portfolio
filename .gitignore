@@ -8,3 +8,6 @@ dist-ssr
 *.log
 *.tsbuildinfo
 .superpowers
+
+# Server-side tunnel credential — never committed.
+deploy/.env

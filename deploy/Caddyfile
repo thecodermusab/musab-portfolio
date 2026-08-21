@@ -1,0 +1,35 @@
+# Static server for the built site, inside the portfolio-web container.
+#
+# Plain HTTP on :80 with no host port published. Only cloudflared can reach it,
+# over the Docker network, and Cloudflare terminates TLS at the edge — so there
+# is no certificate to manage here and nothing listening on the LAN.
+
+:80 {
+	root * /srv/site
+
+	encode zstd gzip
+
+	# Vite fingerprints these filenames, so a changed file is a changed URL and
+	# the old one can be cached forever.
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# index.html must never be cached. It is the file that names which hashed
+	# bundles to fetch, so a stale copy sends browsers after assets the latest
+	# deploy has already deleted.
+	@entry path / /index.html
+	header @entry Cache-Control "no-cache, must-revalidate"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	# The app uses BrowserRouter, so /blogs/some-post exists only in the client.
+	# Without this, opening or refreshing any URL other than / returns 404 —
+	# the most common way an SPA breaks the moment it leaves a dev server.
+	try_files {path} /index.html
+	file_server
+}
