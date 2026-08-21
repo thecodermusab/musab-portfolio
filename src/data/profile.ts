@@ -17,9 +17,9 @@ export const profile: Profile = {
   // `**text**` renders bold — see src/utils/inlineText.tsx. Editable as plain
   // text in /admin, so the emphasis has to live in the string itself.
   bioLines: [
-    'Hi, I am a **Full Stack Developer**',
-    'Coding is cool i guess 🤔',
-    'Currently building **MemoryOS**',
+    'Hi, I am a **Full Stack Developer** based in **Turkey**',
+    'Building **MemoryOS**, a personal memory system for the things you learn',
+    'Always **shipping**, **learning**, and turning ideas into things people use',
   ],
   location: 'Turkey',
   status: { text: 'Building MemoryOS' },
