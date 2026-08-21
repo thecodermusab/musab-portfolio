@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Replace OWNER_UID with the owner's Firebase Auth UID before deploying.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'OWNER_UID';
+    }
+
+    // Site content: world-readable (the public site reads it unauthenticated),
+    // owner-only writable.
+    match /content/{document} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Visitor counter: anonymous visitors must be able to increment it, but must
+    // not be able to set it to an arbitrary value or add other fields.
+    match /stats/visitorCount {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count == 1;
+      allow update: if request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+
+    // Anything not matched above is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
