@@ -156,16 +156,7 @@
   line-height: 16px;
   color: #fff;
   background: #1a1b1c;
-  box-shadow:
-    0 32px 64px -16px #0006,
-    0 16px 32px -8px #0006,
-    0 8px 16px -4px #0004,
-    0 4px 8px -2px #0004,
-    0 -8px 16px -1px #0003,
-    0 2px 4px -1px #0004,
-    0 0 0 1px #000,
-    inset 0 0 0 1px #ffffff14,
-    inset 0 1px #fff3;
+  box-shadow: var(--shadow-raised);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -181,24 +172,32 @@
   background: #232326;
 }
 
+/* Same button spec as Email Me and the Let's Connect links. Icon-only, so the
+   width comes from the padding rather than a label; the fixed 33x24 box it
+   replaces would have fought the spec's own min-height. */
 .hero-icon-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 33x24 exactly, as specified. */
-  width: 33px;
-  height: 24px;
-  font-size: 0.85rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-card);
-  transition: border-color var(--duration-fast) ease;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  background: #1a1b1c;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .hero-icon-btn:hover {
-  border-color: var(--border-hover);
+  background: #232326;
 }
 
 /* Separates the labelled Email button from the icon-only ones. A 1px rule

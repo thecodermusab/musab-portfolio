@@ -125,6 +125,14 @@
      reusing a spacing step coupled it to every other use of that step. */
   --section-gap: 32px;
 
+  /* The raised-button shadow from the owner's spec. A token because it appears
+     on three separate buttons; nine layers copied three times is three places
+     to miss when one of them changes. */
+  --shadow-raised:
+    0 32px 64px -16px #0006, 0 16px 32px -8px #0006, 0 8px 16px -4px #0004, 0 4px 8px -2px #0004,
+    0 -8px 16px -1px #0003, 0 2px 4px -1px #0004, 0 0 0 1px #000, inset 0 0 0 1px #ffffff14,
+    inset 0 1px #fff3;
+
   /* Radius */
   --radius-sm: 2px;
   --radius-md: 3px;

@@ -52,16 +52,7 @@
   color: #fff;
   border: none;
   text-decoration: none;
-  box-shadow:
-    0 32px 64px -16px #0006,
-    0 16px 32px -8px #0006,
-    0 8px 16px -4px #0004,
-    0 4px 8px -2px #0004,
-    0 -8px 16px -1px #0003,
-    0 2px 4px -1px #0004,
-    0 0 0 1px #000,
-    inset 0 0 0 1px #ffffff14,
-    inset 0 1px #fff3;
+  box-shadow: var(--shadow-raised);
   transition: all 0.3s ease;
   cursor: pointer;
   min-height: 28px;
