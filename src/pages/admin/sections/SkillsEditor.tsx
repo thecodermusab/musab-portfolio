@@ -30,6 +30,8 @@ export function SkillsEditor() {
           onChange={(technologies) => setDraft({ ...draft, technologies })}
           addLabel="Add technology"
           itemLabel={(item) => item.name || 'Untitled'}
+          compact
+          columns={['Name', 'Icon']}
           newItem={() => ({ name: '', icon: 'SiJavascript', color: '#ffffff' })}
           renderItem={skillFields}
         />
@@ -40,6 +42,8 @@ export function SkillsEditor() {
           onChange={(tools) => setDraft({ ...draft, tools })}
           addLabel="Add tool"
           itemLabel={(item) => item.name || 'Untitled'}
+          compact
+          columns={['Name', 'Icon']}
           newItem={() => ({ name: '', icon: 'VscVscode', color: '#ffffff' })}
           renderItem={skillFields}
         />

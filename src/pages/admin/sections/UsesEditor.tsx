@@ -28,6 +28,8 @@ export function UsesEditor() {
                 onChange={(items) => updateCategory({ ...category, items })}
                 addLabel="Add item"
                 itemLabel={(i) => i.name || 'Untitled item'}
+                compact
+                columns={['Label', 'Name', 'Link (optional)']}
                 // Empty string, never undefined — Firestore rejects undefined.
                 newItem={() => ({ label: '', name: '', link: '' })}
                 renderItem={(item, updateItem) => (

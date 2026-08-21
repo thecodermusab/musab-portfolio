@@ -16,6 +16,8 @@ export function SocialLinksEditor() {
           onChange={(items) => setDraft({ ...draft, items })}
           addLabel="Add social link"
           itemLabel={(item) => item.name || 'Untitled'}
+          compact
+          columns={['Name', 'URL', 'Icon']}
           /* No colour field is rendered — the owner does not want icon colours
              editable. `color` stays on the data and keeps rendering; each update
              spreads `...item`, so an existing link keeps its colour. */
