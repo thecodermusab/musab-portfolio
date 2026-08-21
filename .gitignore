@@ -11,3 +11,6 @@ dist-ssr
 
 # Server-side tunnel credential — never committed.
 deploy/.env
+
+# Local deploy target — names a private machine, never published.
+deploy/.env.deploy

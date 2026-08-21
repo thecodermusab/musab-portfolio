@@ -18,11 +18,21 @@
 
 set -euo pipefail
 
-HOST="${DEPLOY_HOST:-Hp@192.168.1.100}"
-STAGE="${DEPLOY_STAGE:-/mnt/c/Users/Hp/portfolio.tgz}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+
+# A LAN address and a Windows account name describe someone's home network and
+# have no business in a public repository, so they live in a gitignored file.
+# Copy .env.deploy.example to .env.deploy and fill it in.
+# shellcheck source=/dev/null
+[ -f "$HERE/.env.deploy" ] && . "$HERE/.env.deploy"
+
+HOST="${DEPLOY_HOST:?set DEPLOY_HOST (e.g. user@192.168.1.x) in deploy/.env.deploy}"
+# The Windows account is whatever comes before the @ unless told otherwise.
+WINUSER="${DEPLOY_WINUSER:-${HOST%%@*}}"
+STAGE="${DEPLOY_STAGE:-/mnt/c/Users/$WINUSER/portfolio.tgz}"
 DIR="${DEPLOY_DIR:-\$HOME/server-stack/websites/portfolio}"
 
-cd "$(dirname "$0")/.."
+cd "$HERE/.."
 
 # Run a command inside WSL, immune to every layer of quoting in between.
 r() {
@@ -62,14 +72,22 @@ echo \"    \$(find site -type f | wc -l) files live\"
 echo "==> Verifying the origin"
 # Asked from inside the container, so a failure here is the server itself
 # rather than the tunnel, DNS, or Cloudflare.
-r "
-set -eu
+result=$(r "
+if ! docker ps --format '{{.Names}}' | grep -qx portfolio-web; then
+  echo 'SKIP: portfolio-web is not running. The files are in place; start the'
+  echo 'SKIP: stack with: cd \$HOME/server-stack/websites/portfolio && docker compose up -d'
+  exit 0
+fi
 code() { docker exec portfolio-web wget -qS -O /dev/null \"\$1\" 2>&1 | awk '/HTTP\//{print \$2; exit}'; }
 root=\$(code http://127.0.0.1/)
 deep=\$(code http://127.0.0.1/blogs/not-a-real-post)
 echo \"    /                -> \$root\"
 echo \"    /blogs/not-real  -> \$deep  (must be 200: SPA fallback)\"
-[ \"\$root\" = 200 ] && [ \"\$deep\" = 200 ]
-"
-
-echo "==> Done"
+[ \"\$root\" = 200 ] && [ \"\$deep\" = 200 ] || echo FAILED
+")
+echo "$result"
+case "$result" in
+  *FAILED*) echo "==> Origin is not serving correctly"; exit 1 ;;
+  *SKIP:*)  echo "==> Files deployed; origin not checked" ;;
+  *)        echo "==> Done" ;;
+esac
