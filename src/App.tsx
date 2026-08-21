@@ -7,6 +7,7 @@ import ClickSpark from './components/ClickSpark';
 import { lazyWithDelay } from './utils/lazyWithDelay';
 import { ContentProvider } from './contexts/ContentContext';
 import { AuthProvider } from './contexts/AuthContext';
+import { RequireAuth } from './components/admin/RequireAuth';
 
 const Home = lazyWithDelay(() => import('./pages/home/Home'));
 const ProjectsLayout = lazyWithDelay(() => import('./pages/ProjectsLayout'));
@@ -15,6 +16,7 @@ const HowIPlanBeforeIBuild = lazyWithDelay(() => import('./pages/blogs/HowIPlanB
 const UsesLayout = lazyWithDelay(() => import('./pages/uses/UsesLayout'));
 const ResumeLayout = lazyWithDelay(() => import('./pages/resume/ResumeLayout'));
 const AdminLogin = lazyWithDelay(() => import('./pages/admin/AdminLogin'));
+const AdminLayout = lazyWithDelay(() => import('./pages/admin/AdminLayout'));
 const PageNotFound = lazyWithDelay(() => import('./pages/notFound/PageNotFound'));
 
 /** Resets scroll on route change. Needs router context, so it lives inside
@@ -45,6 +47,14 @@ function App() {
                 <Route path="/uses" element={<UsesLayout />} />
                 <Route path="/resume" element={<ResumeLayout />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <RequireAuth>
+                      <AdminLayout />
+                    </RequireAuth>
+                  }
+                />
                 <Route path="*" element={<PageNotFound />} />
               </Routes>
             </Suspense>
