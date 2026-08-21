@@ -25,7 +25,7 @@
   font-family: var(--font-ui);
   font-size: var(--text-body);
   color: var(--text-secondary);
-  margin: var(--space-4) 0 21px;
+  margin: var(--space-4) 0 33px;
 }
 
 .contact-links {
@@ -35,34 +35,47 @@
   gap: var(--space-6);
 }
 
+/* Button spec supplied by the owner, applied verbatim. --font-ui already
+   resolves to 'Figtree', sans-serif, so the token matches the given stack. */
 .contact-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-4);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: var(--space-5) var(--space-8);
-  color: var(--text-primary);
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
   font-family: var(--font-ui);
-  font-size: var(--text-body);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease;
+  font-weight: 500;
+  border-radius: 4px;
+  background: #1a1b1c;
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  box-shadow:
+    0 32px 64px -16px #0006,
+    0 16px 32px -8px #0006,
+    0 8px 16px -4px #0004,
+    0 4px 8px -2px #0004,
+    0 -8px 16px -1px #0003,
+    0 2px 4px -1px #0004,
+    0 0 0 1px #000,
+    inset 0 0 0 1px #ffffff14,
+    inset 0 1px #fff3;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 28px;
 }
 
+/* Smaller than the 12px label, per the owner's earlier choice. Fixed px, not
+   an em, so it does not track the label's size. */
 .contact-link svg {
-  /* A fixed px, deliberately smaller than the 15px label so the mark reads as
-     an accent beside the word rather than competing with it. Not an em: that
-     would tie it back to the label and it would never look smaller. */
-  font-size: 11px;
+  font-size: 10px;
   flex: none;
 }
 
 .contact-link:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-surface-elevated);
+  background: #232326;
 }
 
 .contact-link:focus-visible {
