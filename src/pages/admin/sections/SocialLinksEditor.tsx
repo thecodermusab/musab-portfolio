@@ -6,11 +6,11 @@ import { SaveBar } from './SaveBar';
 import type { SocialLink } from '../../../data/socialLinks';
 
 export function SocialLinksEditor() {
-  const { draft, setDraft, status, save, saving } = useSectionEditor('socialLinks');
+  const { draft, setDraft, status, save, disabled } = useSectionEditor('socialLinks');
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <ListEditor<SocialLink>
           items={draft.items}
           onChange={(items) => setDraft({ ...draft, items })}

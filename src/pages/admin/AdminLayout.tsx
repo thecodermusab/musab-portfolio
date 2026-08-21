@@ -23,6 +23,23 @@ const SECTIONS = [
 
 type SectionKey = (typeof SECTIONS)[number]['key'];
 
+function renderEditor(key: SectionKey) {
+  switch (key) {
+    case 'profile':
+      return <ProfileEditor />;
+    case 'socialLinks':
+      return <SocialLinksEditor />;
+    case 'skills':
+      return <SkillsEditor />;
+    case 'projects':
+      return <ProjectsEditor />;
+    case 'experience':
+      return <ExperienceEditor />;
+    case 'uses':
+      return <UsesEditor />;
+  }
+}
+
 function AdminLayout() {
   usePageMeta('Admin — Musab Moahmed');
   const { user } = useAuth();
@@ -68,12 +85,16 @@ function AdminLayout() {
 
       <section className="admin-section">
         <h2 className="admin-section-title">{SECTIONS.find((s) => s.key === active)?.label}</h2>
-        {active === 'profile' && <ProfileEditor />}
-        {active === 'socialLinks' && <SocialLinksEditor />}
-        {active === 'skills' && <SkillsEditor />}
-        {active === 'projects' && <ProjectsEditor />}
-        {active === 'experience' && <ExperienceEditor />}
-        {active === 'uses' && <UsesEditor />}
+        {/* Every editor stays mounted and the inactive ones are hidden. Rendering
+            only the active one unmounts its sibling on a tab click, which threw
+            away any unsaved draft it held with no warning. `hidden` removes the
+            subtree from view and from the accessibility tree, so only the active
+            editor is reachable. */}
+        {SECTIONS.map((s) => (
+          <div key={s.key} hidden={active !== s.key}>
+            {renderEditor(s.key)}
+          </div>
+        ))}
       </section>
     </main>
   );

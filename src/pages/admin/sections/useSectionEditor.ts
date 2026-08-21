@@ -10,14 +10,22 @@ export type SectionStatus = 'idle' | 'saving' | 'saved' | 'error';
  * so the public site reflects the edit without a reload.
  */
 export function useSectionEditor<K extends SectionKey>(key: K) {
-  const { content, refresh } = useContent();
+  const { content, loading, degraded, refresh } = useContent();
   const [draft, setDraft] = useState<SiteContent[K]>(content[key]);
   const [status, setStatus] = useState<SectionStatus>('idle');
 
+  const sectionDegraded = degraded.includes(key);
+
   // Re-seed when the shared content changes underneath us (e.g. after a refresh).
   useEffect(() => {
+    // ...unless this section's last read failed. `content[key]` is then a
+    // compiled default standing in for content we could not read, and seeding
+    // the draft from it would silently replace what the owner is looking at
+    // with defaults — which the next Save would then write over their real data.
+    // Keeping the existing draft leaves their own edits under the Save button.
+    if (sectionDegraded) return;
     setDraft(content[key]);
-  }, [content, key]);
+  }, [content, key, sectionDegraded]);
 
   // Saves an explicitly supplied value. Editors that sanitize their draft before
   // writing (e.g. splitting a textarea into lines) call this — passing the value
@@ -39,5 +47,16 @@ export function useSectionEditor<K extends SectionKey>(key: K) {
   // straight to an onClick without React's event becoming the payload.
   const save = () => saveWith(draft);
 
-  return { draft, setDraft, status, save, saveWith, saving: status === 'saving' };
+  // Disabled while saving, and while the initial fetch is still in flight:
+  // RequireAuth releases as soon as auth resolves (often a fast local read), so
+  // without this the form is typable during the fetch and everything typed is
+  // destroyed by the re-seed above when the documents land.
+  return {
+    draft,
+    setDraft,
+    status,
+    save,
+    saveWith,
+    disabled: status === 'saving' || loading,
+  };
 }

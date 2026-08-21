@@ -76,7 +76,7 @@ function projectFields(item: ProjectData, update: (next: ProjectData) => void) {
 }
 
 export function ProjectsEditor() {
-  const { draft, setDraft, status, saveWith, saving } = useSectionEditor('projects');
+  const { draft, setDraft, status, saveWith, disabled } = useSectionEditor('projects');
 
   // Blank/whitespace tech entries are dropped here rather than in the textarea's
   // onChange, so typing a newline stays possible. ProjectCard renders each entry
@@ -89,7 +89,7 @@ export function ProjectsEditor() {
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <h3 className="admin-subheading">Featured (shown on the home page)</h3>
         <ListEditor<ProjectData>
           items={draft.featured}

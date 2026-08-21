@@ -3,7 +3,7 @@ import { useSectionEditor } from './useSectionEditor';
 import { SaveBar } from './SaveBar';
 
 export function ProfileEditor() {
-  const { draft, setDraft, status, saveWith, saving } = useSectionEditor('profile');
+  const { draft, setDraft, status, saveWith, disabled } = useSectionEditor('profile');
 
   const handleSave = () => {
     // Trim and drop blank lines only at save time, not on every keystroke.
@@ -24,7 +24,7 @@ export function ProfileEditor() {
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <div className="admin-form">
           <TextField
             label="Name"

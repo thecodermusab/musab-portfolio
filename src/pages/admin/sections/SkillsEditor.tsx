@@ -20,11 +20,11 @@ function skillFields(item: SkillItem, update: (next: SkillItem) => void) {
 }
 
 export function SkillsEditor() {
-  const { draft, setDraft, status, save, saving } = useSectionEditor('skills');
+  const { draft, setDraft, status, save, disabled } = useSectionEditor('skills');
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <h3 className="admin-subheading">Technologies</h3>
         <ListEditor<SkillItem>
           items={draft.technologies}

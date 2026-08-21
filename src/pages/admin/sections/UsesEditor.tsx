@@ -5,11 +5,11 @@ import { SaveBar } from './SaveBar';
 import type { UsesCategory, UsesItem } from '../../../data/uses';
 
 export function UsesEditor() {
-  const { draft, setDraft, status, save, saving } = useSectionEditor('uses');
+  const { draft, setDraft, status, save, disabled } = useSectionEditor('uses');
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <ListEditor<UsesCategory>
           items={draft.categories}
           onChange={(categories) => setDraft({ ...draft, categories })}

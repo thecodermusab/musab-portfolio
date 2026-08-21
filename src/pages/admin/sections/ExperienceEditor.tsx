@@ -8,7 +8,7 @@ import type { ExperienceEntry, ExperienceLink } from '../../../data/experience';
 const STATUSES = ['present', 'past', 'future'] as const;
 
 export function ExperienceEditor() {
-  const { draft, setDraft, status, saveWith, saving } = useSectionEditor('experience');
+  const { draft, setDraft, status, saveWith, disabled } = useSectionEditor('experience');
 
   // Blank/whitespace bullets are dropped here rather than in the textarea's
   // onChange, so typing a newline stays possible. ExperienceCard renders each
@@ -24,7 +24,7 @@ export function ExperienceEditor() {
 
   return (
     <>
-      <fieldset className="admin-fieldset" disabled={saving}>
+      <fieldset className="admin-fieldset" disabled={disabled}>
         <ListEditor<ExperienceEntry>
           items={draft.items}
           onChange={(items) => setDraft({ ...draft, items })}
