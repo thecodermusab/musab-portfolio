@@ -24,6 +24,7 @@ in [Step 2](#2-enable-cloud-firestore-not-realtime-database) below.
 8. [Fill in `.env` from the Firebase config object](#8-fill-in-env-from-the-firebase-config-object)
 9. [Verify it actually works](#9-verify-it-actually-works)
 10. [Where your password lives (and doesn't)](#10-where-your-password-lives-and-doesnt)
+11. [Known limitation: the counter has no rate limit](#11-known-limitation-the-counter-has-no-rate-limit)
 
 ---
 
@@ -72,13 +73,23 @@ To enable Firestore:
 1. In the left sidebar, click **Build → Firestore Database**. (Not
    **Realtime Database** — that's a different item a few rows above it.)
 2. Click **Create database**.
-3. Choose a location (any region is fine; pick one close to you — it can't
+3. You'll be asked for a **Database ID**, pre-filled with `(default)`.
+   **Leave it as `(default)`.** This is a second, modern version of the same
+   RTDB-vs-Firestore mistake: Firebase now lets one project hold several
+   Firestore databases side by side, but this app's code
+   (`getFirestore(firebaseApp)` in `src/firebase/config.ts`) only ever
+   connects to the one literally named `(default)`. Typing any other name
+   here creates a separate database the app can never see — you'd deploy
+   your rules to it, everything would look correctly configured, and the
+   admin panel would still silently fail, for exactly the same underlying
+   reason as pointing it at a Realtime Database.
+4. Choose a location (any region is fine; pick one close to you — it can't
    be changed later, but it has no effect on how this app behaves).
-4. Start in **production mode** when prompted for a starting rule set. This
+5. Start in **production mode** when prompted for a starting rule set. This
    locks everything down by default; Step 7 below replaces that default
    with the rules from this repo. (If it defaults to test mode instead,
    that's fine too — Step 7 overwrites whatever is there.)
-5. Click **Enable**. You should land on the Firestore **Data** tab, showing
+6. Click **Create**. You should land on the Firestore **Data** tab, showing
    an empty database. If instead you see a screen with `.read` / `.write`
    keys or a "Go to Realtime Database" link, you're in the wrong product —
    go back to the sidebar and click **Firestore Database**.
@@ -98,6 +109,30 @@ You do **not** need to create any documents by hand here. The app creates
 This is the only sign-in method the app supports — `src/firebase/auth.ts`
 calls `signInWithEmailAndPassword`, nothing else.
 
+**This also opens self-registration — close it back up.** The moment
+Email/Password is enabled, anyone holding your project's public
+`VITE_FIREBASE_API_KEY` (which, per Step 8, ships in your bundle and is
+*meant* to be public) can create their own account directly against
+Google's `identitytoolkit.googleapis.com` REST API. That has nothing to do
+with this app's UI — the login form having no sign-up option doesn't stop
+it, because the registration endpoint is a property of the Firebase project,
+not of this codebase.
+
+This is fine for Firestore specifically, and it's worth understanding why:
+`firestore.rules`'s `isOwner()` never trusts "is this request authenticated"
+by itself — it checks the caller's UID against your *one* exact UID (Steps
+5–6). A stranger who self-registers gets a real account with a real
+`request.auth`, but a different UID, so they're denied exactly like an
+anonymous visitor. (This is also why no rule in this file should ever be
+written as bare `request.auth != null` — that alone would let any
+self-registered stranger through.)
+
+Firestore is safe either way, but an open sign-up endpoint is still worth
+shutting for its own sake — otherwise your user list is spammable. In the
+left sidebar, go to **Authentication → Settings → User actions**, disable
+account creation ("Enable create (Sign-up)", wording may vary slightly by
+console version), and turn on **email enumeration protection**.
+
 ## 4. Create your admin account
 
 1. Still under **Authentication**, open the **Users** tab.
@@ -109,9 +144,11 @@ calls `signInWithEmailAndPassword`, nothing else.
 4. Click **Add user**. You'll see one row appear in the users table — that
    row is the only account that will ever be able to write to `content/*`.
 
-This project intentionally supports exactly one admin account. There's no
-sign-up flow in the app itself — accounts are created here, in the console,
-by you.
+This project intentionally supports exactly one admin account. The app's
+login screen has no sign-up form, and — if you followed the "close it back
+up" note in Section 3 above — self-registration is disabled at the Firebase
+Authentication level too, not just absent from the UI. The only way a new
+account gets created is here, in the console, by you.
 
 ## 5. Find your UID
 
@@ -169,11 +206,29 @@ for you.
 ### Option B: Firebase CLI
 
 If you have the [Firebase CLI](https://firebase.google.com/docs/cli)
-installed and are comfortable with it:
+installed and are comfortable with it, run this **inside this repo's working
+copy** — not a scratch checkout elsewhere. The deploy command publishes
+whatever file `firebase.json` points its `firestore.rules` key at, and that
+needs to be *your edited file* (real UID, Step 6), not a fresh template.
 
 ```bash
 firebase login
-firebase init firestore   # first time only, in a scratch/local checkout — links the project and creates firebase.json
+firebase init firestore
+```
+
+`firebase init firestore` will offer to overwrite the existing
+`firestore.rules` with its own starter template — answer **No**. Answering
+"Yes" here replaces your edited rules with the CLI's default deny-everything
+template, and the deploy step below would then publish *that* instead. That
+fails closed with no error message anywhere: the rules "successfully"
+deploy, but they deny the owner's own writes too, so the admin panel goes
+dark and looks identical to "no edits saved yet."
+
+Before deploying, open the `firebase.json` this command created and confirm
+its `firestore.rules` key points at the `firestore.rules` file at the repo
+root — the one you edited in Step 6 — then deploy:
+
+```bash
 firebase deploy --only firestore:rules
 ```
 
@@ -229,8 +284,9 @@ Deploying rules and hoping is not verification. Do these checks in order.
 ### 9.1 Signed out, `/admin` redirects to login
 
 1. Make sure you're signed out (or use a private/incognito window).
-2. Visit `/admin` on the running site (locally: `http://localhost:5173/admin`
-   after `pnpm dev`).
+2. Visit `/admin` on the running site (locally: `http://localhost:3000/admin`
+   after `pnpm dev` — this project's `vite.config.ts` pins the dev server to
+   port 3000, not Vite's usual default).
 3. **Expected:** you land on `/admin/login`, not the editor. This is
    `RequireAuth` (`src/components/admin/RequireAuth.tsx`) doing its job —
    it's an interface-level guard, not the security boundary, but it should
@@ -265,24 +321,78 @@ Deploying rules and hoping is not verification. Do these checks in order.
    with no `request.auth` at all — exactly the case an attacker with your
    public site URL and nothing else would be in.
 
-### 9.4 Rules Playground: `stats/visitorCount` can't be set to an arbitrary value
+### 9.4 Live check: the visitor counter actually increments
 
-1. Same Rules Playground.
-2. Configure:
+Every check so far in this section proves something is correctly *denied*.
+None of them proves the one write that's supposed to *succeed* — an
+anonymous visitor incrementing the counter — actually goes through. That
+matters because the Rules Playground can't simulate `increment()` transforms
+directly, and `useVisitorCounter` (`src/hooks/useVisitorCounter.ts`)
+deliberately swallows any Firestore error (including `permission-denied`)
+and just leaves the count unset — so a rules bug that wrongly denied *every*
+increment would make the counter silently never appear on the public site,
+with nothing in the UI to say why. This step is the only one that actually
+exercises that path, and it also creates the `stats/visitorCount` document
+that 9.5 below depends on.
+
+1. Open the public site (not `/admin`) in a fresh incognito/private window —
+   incognito avoids any cached state and guarantees this counts as a "new"
+   visitor.
+2. In the Firebase console, go to **Firestore Database → Data**.
+3. **Expected:** a `stats` collection with a `visitorCount` document inside
+   it, holding a `count` field that's a positive whole number.
+4. Note that number, then open another fresh incognito window (or fully
+   close and reopen the incognito window) and load the public site again.
+5. Reload the Data tab.
+6. **Expected:** `count` is exactly one higher than what you noted in step 3.
+
+If `stats/visitorCount` never appears, or `count` doesn't move, stop and
+treat that as a real failure — recheck that the rules published in Step 7
+actually match the committed `firestore.rules`, with your real UID in place
+of `OWNER_UID`.
+
+### 9.5 Rules Playground: `stats/visitorCount` can't be set to an arbitrary value
+
+Run this **after** 9.4 above, once `stats/visitorCount` already exists —
+the check below specifically exercises the *update* rule's arithmetic guard
+(`request.resource.data.count == resource.data.count + 1`), which only
+applies once there's an existing `resource.data.count` to compare against.
+Before the document exists, `resource` is null and every write is treated
+as a `create`, so a "Denied" result at that point would actually come from
+the stricter `create` rule (`count == 1`) — it wouldn't have tested the
+guard this check is meant to verify at all.
+
+1. Note the current `count` value from 9.4 above — call it **C**.
+2. In the Firebase console, go to **Firestore Database → Rules**, then open
+   the **Rules playground** (usually a button near the top of the Rules
+   tab, sometimes labeled "Simulator").
+3. Configure the simulation:
    - **Simulation type:** `update`
    - **Location:** `/stats/visitorCount`
    - **Authenticated:** off
-   - Payload: `{ "count": 9999 }`
-3. Click **Run**.
-4. **Expected:** **Denied**. The rule only allows an update where
-   `request.resource.data.count == resource.data.count + 1` — a jump to a
-   fixed number like `9999` fails that check regardless of what the current
-   count is, and regardless of whether the request is authenticated at all.
+   - **Payload:** `{ "count": 9999 }` — but first make sure `9999` is not
+     literally `C + 1`. It won't be unless this project has already had
+     thousands of visits; if you're at all unsure, use `C + 500` instead,
+     which comfortably can't equal `C + 1`.
+4. Click **Run**.
+5. **Expected:** **Denied**.
 
-If any of 9.3 or 9.4 comes back **Allowed**, stop — do not consider the
-admin panel safe to use. Re-check that the rules actually published (Step
-7) include your edits and that you didn't accidentally leave a `true` fallthrough
-somewhere, then re-run the simulation.
+Two things are worth being precise about here, because a sloppy version of
+this check can cry wolf or pass for the wrong reason:
+
+- If your payload's `count` genuinely does equal `C + 1`, the Playground
+  will correctly show **Allowed** — that's not a bug, that's the rule
+  correctly permitting the one legitimate next increment. It only means you
+  picked a bad test value; pick one that's clearly not `C + 1` and re-run.
+- If you pick a value that clearly isn't `C + 1` (as above) and still see
+  **Allowed**, that's the real signal something is wrong — stop and do not
+  consider the admin panel safe to use. Re-check that the rules actually
+  published (Step 7) match the committed `firestore.rules`, including the
+  arithmetic guard and `keys().hasOnly(['count'])`, and that you didn't
+  accidentally leave a `true` fallthrough anywhere, then re-run.
+
+The same standard applies to 9.3: an **Allowed** result there also means
+stop and re-check, for the same reason.
 
 ## 10. Where your password lives (and doesn't)
 
@@ -300,11 +410,41 @@ rather than taking on faith:
   it's never logged, stored in `localStorage`, or persisted by this
   codebase in any form.
 
-What *is* committed to the repo is your UID inside `firestore.rules` (once
-you paste your edited copy over the `OWNER_UID` placeholder and push it) —
-and that's fine to have out in the open, for the reasons explained in Step 5.
-Your `.env` itself is never committed (it's git-ignored; only the blank
+Your UID would be harmless to commit into `firestore.rules` — it's not a
+credential, for the reasons explained in Step 5 — but this repo deliberately
+keeps the `OWNER_UID` placeholder in place rather than tracking a real one
+(Step 6), so the same file works unmodified for anyone who clones the
+project and sets up their own account. Keep your edited, real-UID copy local
+to your own deploy; there's no need to commit or push it back. Your `.env`
+itself is never committed either (it's git-ignored; only the blank
 `.env.example` template is tracked), but even if its `VITE_FIREBASE_*`
 values did leak, that would be fine too, per Step 8 — they're public by
 design. The password is the one thing in this whole setup that must stay
 only in your head and in Firebase's own systems.
+
+## 11. Known limitation: the counter has no rate limit
+
+The `stats/visitorCount` rules in this repo bound every write by *value*
+(exactly one more than what's currently stored) and by *shape* (only a
+`count` field, and it must be a whole number) — but not by *rate*. Nothing
+in `firestore.rules` can stop a script from calling the increment endpoint
+thousands of times a second; each individual call still passes every check,
+since each one only ever asks "is this exactly one more than what's there
+right now."
+
+On the free Spark plan, Firestore allows roughly 20,000 document writes per
+project per day. A script that floods this endpoint doesn't expose or
+corrupt any data — the rules still hold — but it can burn through that daily
+quota. Once it's gone, *every* write to the project fails until the quota
+resets, including the owner's own saves from `/admin`.
+
+This isn't fixable from inside `firestore.rules` while keeping the
+requirement that any anonymous visitor can increment the counter — rate
+limiting isn't something the rules language can express. It's accepted here
+as a known limitation of this design, not an oversight. If this site ever
+draws hostile attention and this becomes a real concern, the mitigation is
+[Firebase App Check](https://firebase.google.com/docs/app-check), which lets
+you require that writes come from a verified instance of your own app
+before they ever reach rules evaluation — solving the problem a layer
+earlier, rather than trying to express "rate" inside `firestore.rules`
+itself.
