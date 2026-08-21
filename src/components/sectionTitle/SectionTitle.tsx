@@ -12,6 +12,12 @@ interface SectionTitleProps {
 function SectionTitle({ children, as: Tag = 'span' }: SectionTitleProps) {
   return (
     <div className="section-title">
+      {/* Four separate elements rather than ::before/::after — a single element
+          offers only two pseudo-elements, and all four marks are decorative. */}
+      <span className="corner top left" aria-hidden="true" />
+      <span className="corner top right" aria-hidden="true" />
+      <span className="corner bottom left" aria-hidden="true" />
+      <span className="corner bottom right" aria-hidden="true" />
       <Tag className="section-title-text">{children}</Tag>
     </div>
   );

@@ -125,6 +125,10 @@
      reusing a spacing step coupled it to every other use of that step. */
   --section-gap: 32px;
 
+  /* Corner-mark tokens from the owner's :root. */
+  --corner-color: oklch(71.547% 0.00008 271.152);
+  --corner-border-width: 2px;
+
   /* The raised-button shadow from the owner's spec. A token because it appears
      on three separate buttons; nine layers copied three times is three places
      to miss when one of them changes. */

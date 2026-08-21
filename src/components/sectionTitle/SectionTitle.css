@@ -21,3 +21,44 @@
   font: inherit;
   color: inherit;
 }
+
+/* Corner marks. The owner supplied top-right; the other three mirror it — each
+   takes the two borders meeting at its own corner and rounds only that one. */
+.corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+}
+
+.corner.top.left {
+  top: 0;
+  left: 0;
+  border-top: var(--corner-border-width) solid var(--corner-color);
+  border-left: var(--corner-border-width) solid var(--corner-color);
+  border-radius: 2px 0 0 0;
+}
+
+.corner.top.right {
+  top: 0;
+  right: 0;
+  border-top: var(--corner-border-width) solid var(--corner-color);
+  border-right: var(--corner-border-width) solid var(--corner-color);
+  border-radius: 0 2px 0 0;
+}
+
+.corner.bottom.left {
+  bottom: 0;
+  left: 0;
+  border-bottom: var(--corner-border-width) solid var(--corner-color);
+  border-left: var(--corner-border-width) solid var(--corner-color);
+  border-radius: 0 0 0 2px;
+}
+
+.corner.bottom.right {
+  bottom: 0;
+  right: 0;
+  border-bottom: var(--corner-border-width) solid var(--corner-color);
+  border-right: var(--corner-border-width) solid var(--corner-color);
+  border-radius: 0 0 2px 0;
+}
