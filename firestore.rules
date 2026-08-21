@@ -15,6 +15,14 @@ service cloud.firestore {
       allow write: if isOwner();
     }
 
+    // Blog posts. A draft must be unreadable to the public, and that has to be
+    // enforced here rather than by filtering in the browser: a client-side
+    // filter still ships the draft to anyone who queries the collection.
+    match /posts/{slug} {
+      allow read: if resource.data.published == true || isOwner();
+      allow write: if isOwner();
+    }
+
     // Visitor counter: anonymous visitors must be able to increment it, but must
     // not be able to set it to an arbitrary value or add other fields.
     match /stats/visitorCount {

@@ -19,6 +19,7 @@ const UsesLayout = lazyWithDelay(() => import('./pages/uses/UsesLayout'));
 const ResumeLayout = lazyWithDelay(() => import('./pages/resume/ResumeLayout'));
 const AdminLogin = lazyWithDelay(() => import('./pages/admin/AdminLogin'));
 const AdminLayout = lazyWithDelay(() => import('./pages/admin/AdminLayout'));
+const BlogPostPage = lazyWithDelay(() => import('./pages/blogs/BlogPostPage'));
 const PageNotFound = lazyWithDelay(() => import('./pages/notFound/PageNotFound'));
 
 /** Resets scroll on route change. Needs router context, so it lives inside
@@ -73,6 +74,10 @@ function App() {
                     path="/blogs/how-i-plan-before-i-build"
                     element={<HowIPlanBeforeIBuild />}
                   />
+                  {/* After the hand-written post above, so that file keeps its
+                      own URL; everything else under /blogs/ comes from the
+                      editor. */}
+                  <Route path="/blogs/:slug" element={<BlogPostPage />} />
                   <Route path="/uses" element={<UsesLayout />} />
                   <Route path="/resume" element={<ResumeLayout />} />
                   <Route path="/admin/login" element={<AdminLogin />} />

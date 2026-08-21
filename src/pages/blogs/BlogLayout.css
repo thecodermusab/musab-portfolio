@@ -1,0 +1,45 @@
+.blog-list-page {
+  margin-top: var(--section-gap);
+  padding-bottom: var(--space-24);
+}
+
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dashed frame, matching the cards used elsewhere on the site. The inline
+   styles this replaces could not express a hover state. */
+.blog-list-card {
+  display: block;
+  border: 1.5px dashed #444;
+  padding: 18px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.3s ease;
+}
+
+.blog-list-card:hover {
+  border-color: #888;
+}
+
+.blog-list-title {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.blog-list-desc {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  color: #8c8c8c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-list-card {
+    transition-duration: 0.01ms;
+  }
+}

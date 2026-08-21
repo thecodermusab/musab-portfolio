@@ -10,6 +10,7 @@ import {
   HiOutlineSquares2X2,
   HiOutlineBriefcase,
   HiOutlineWrenchScrewdriver,
+  HiOutlinePencilSquare,
 } from 'react-icons/hi2';
 import { signOutUser } from '../../firebase/auth';
 import { useAuth } from '../../contexts/AuthContext';
@@ -22,6 +23,7 @@ import { UsesEditor } from './sections/UsesEditor';
 import { ProjectsEditor } from './sections/ProjectsEditor';
 import { ExperienceEditor } from './sections/ExperienceEditor';
 import { FeaturedSocialsEditor } from './sections/FeaturedSocialsEditor';
+import { BlogEditor } from './sections/BlogEditor';
 import './admin.css';
 
 const SECTIONS = [
@@ -62,6 +64,12 @@ const SECTIONS = [
     hint: 'Your work history entries and their bullet points.',
   },
   {
+    key: 'blog',
+    label: 'Blog',
+    icon: HiOutlinePencilSquare,
+    hint: 'Write and publish posts. Unpublished posts stay off /blogs.',
+  },
+  {
     key: 'uses',
     label: 'Uses',
     icon: HiOutlineWrenchScrewdriver,
@@ -85,6 +93,8 @@ function renderEditor(key: SectionKey) {
       return <ProjectsEditor />;
     case 'experience':
       return <ExperienceEditor />;
+    case 'blog':
+      return <BlogEditor />;
     case 'uses':
       return <UsesEditor />;
   }

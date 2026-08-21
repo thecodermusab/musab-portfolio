@@ -654,3 +654,30 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* ---------- Blog editor ---------- */
+
+.blog-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.blog-post-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-primary);
+}
+
+.blog-state-live {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--accent-green);
+}
+
+.blog-state-draft {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
