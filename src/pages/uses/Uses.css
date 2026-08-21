@@ -19,7 +19,7 @@
 .uses-category-title {
   font-family: var(--font-ui);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0 0 var(--space-6);
 }

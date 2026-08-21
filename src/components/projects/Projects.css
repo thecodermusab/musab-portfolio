@@ -92,7 +92,7 @@
   gap: var(--space-4);
   font-family: var(--font-ui);
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   min-width: 0;
 }

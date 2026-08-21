@@ -86,11 +86,12 @@
   color: var(--text-secondary);
 }
 
-/* `**bold**` runs in a bio line. The line itself is secondary grey, so the
-   emphasis reads by stepping up to primary rather than by weight alone. */
+/* `**...**` runs in a bio line. The owner does not want bold anywhere, so the
+   emphasis is carried entirely by the colour step from secondary grey to
+   primary — <strong> is bold by default, hence the explicit normal weight. */
 .hero-bio li strong {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .hero-bio li::before {
