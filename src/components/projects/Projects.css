@@ -16,8 +16,11 @@
 .project-card {
   display: flex;
   flex-direction: row;
-  margin-top: 12px;
-  margin-bottom: 24px;
+  /* The spec's 12/24 came to 36px between cards; the owner asked for 26, so
+     the pair is scaled to 8/18 rather than re-adding a competing container
+     gap. */
+  margin-top: 8px;
+  margin-bottom: 18px;
   color: #fff;
   background: transparent;
   border: 1.5px dashed #444;
@@ -249,5 +252,25 @@
   .project-title-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Bottom navigation row spec supplied by the owner. */
+.view-all-projects {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -15px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 400px) {
+  .view-all-projects {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+
+  .view-all-projects .projects-view-all {
+    justify-content: center;
   }
 }

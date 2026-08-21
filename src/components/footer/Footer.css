@@ -1,6 +1,14 @@
+/* Footer spec supplied by the owner. It supplies its own 700px width and
+   padding, so the .container class it also carries would double the horizontal
+   inset -- the padding here is the spec's 18px, not the sum. */
 .footer {
-  margin-top: var(--section-gap);
-  padding-bottom: var(--space-24);
+  background: transparent;
+  padding: 32px 18px;
+  max-width: 700px;
+  margin: var(--section-gap) auto 0;
+  width: 100%;
+  font-family: var(--font-ui);
+  box-sizing: border-box;
   text-align: center;
 }
 

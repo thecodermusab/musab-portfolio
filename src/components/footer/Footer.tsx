@@ -19,8 +19,11 @@ function Footer() {
     second: '2-digit',
   });
 
+  // No `container` class here: the footer spec supplies its own 700px width and
+  // 18px padding, and both rules are single-class selectors — which one won
+  // would come down to stylesheet order rather than intent.
   return (
-    <footer className="footer container">
+    <footer className="footer">
       <p className="footer-quote">"Nothing Is Perfect — But You Can Make It Better."</p>
       <p className="footer-attribution">
         Designed &amp; Made with{' '}
