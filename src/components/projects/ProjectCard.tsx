@@ -1,4 +1,4 @@
-import { FaGithub, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLock, FaInfoCircle } from 'react-icons/fa';
 import type { ProjectData } from '../../data/projects';
 import './Projects.css';
 
@@ -46,7 +46,18 @@ function ProjectCard({
           <TitleTag className="project-name">
             {name}
             {isPrivate && (
-              <FaLock className="project-lock" role="img" aria-label="Private repository" />
+              <FaLock
+                className="project-status-icon project-status-icon-green"
+                role="img"
+                aria-label="Private repository"
+              />
+            )}
+            {isUnderDevelopment && (
+              <FaInfoCircle
+                className="project-status-icon project-status-icon-yellow"
+                role="img"
+                aria-label="Still under development"
+              />
             )}
           </TitleTag>
           <div className="project-links">
@@ -60,7 +71,6 @@ function ProjectCard({
             </a>
           </div>
         </div>
-        {isUnderDevelopment && <span className="project-badge">Under development</span>}
         <p className="project-desc">{desc}</p>
         <p className="project-tech-label">Technologies Used:</p>
         <div className="project-tech-list">

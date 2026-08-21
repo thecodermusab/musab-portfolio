@@ -67,21 +67,23 @@
   font-size: var(--text-base-sm);
 }
 
+/* Stats badge spec supplied by the owner. */
 .project-stats-badge {
   position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  background: var(--bg-primary);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3) var(--space-5);
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+  padding: 3px 8px 3px 6px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px #00000080;
+  cursor: default;
+  z-index: 5;
   font-family: var(--font-ui);
-  font-size: var(--text-base-sm);
-  font-weight: 500;
+  font-size: var(--text-xs);
   color: var(--text-primary);
   white-space: nowrap;
-  max-width: calc(100% - var(--space-8));
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .project-info {
@@ -100,23 +102,34 @@
   gap: var(--space-4);
 }
 
+/* Name spec supplied by the owner. */
 .project-name {
+  font-size: 1.1rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  font-family: var(--font-ui);
-  font-size: var(--text-xl);
-  font-weight: 500;
-  color: var(--text-primary);
+  gap: 6px;
+  position: relative;
   min-width: 0;
+  color: #fff;
 }
 
-/* Private repos get a lock beside the title rather than a "Private project"
-   text badge on its own line, which cost a whole row for one bit of state. */
-.project-lock {
-  color: var(--accent-green);
+/* Status icon spec supplied by the owner: green padlock for a private repo,
+   yellow warning for one still in development. Both sit beside the title
+   rather than as text badges on their own line. */
+.project-status-icon {
+  font-size: 0.9rem;
+  cursor: help;
+  margin-left: 4px;
   flex: none;
-  font-size: 0.7em;
+}
+
+.project-status-icon-green {
+  color: #1ef801;
+}
+
+.project-status-icon-yellow {
+  color: #fbbf24;
 }
 
 .project-links {
@@ -146,15 +159,6 @@
   transition:
     background 0.2s,
     color 0.2s;
-}
-
-.project-badge {
-  align-self: flex-start;
-  font-size: var(--text-xs);
-  color: var(--accent-yellow);
-  background: color-mix(in srgb, var(--accent-yellow) 10%, transparent);
-  border-radius: var(--radius-lg);
-  padding: var(--space-1) var(--space-3);
 }
 
 .project-desc {

@@ -2,28 +2,55 @@
   margin-top: var(--section-gap);
 }
 
+/* Content spec supplied by the owner. Left-aligned: the spec has no
+   text-align or align-items, and its link is align-self: flex-start. */
 .uses-teaser-card {
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-16);
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
-  text-align: center;
-  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 24px;
+  color: #8c8c8c;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.7;
+  background: transparent;
+  border: 1.5px dashed #444;
+  padding: 18px;
+  box-sizing: border-box;
+  gap: 16px;
 }
 
-.uses-teaser-card p {
-  color: var(--text-secondary);
-  font-size: var(--text-body);
-}
-
+/* Link spec supplied by the owner. */
 .uses-teaser-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-8);
-  color: var(--text-primary);
+  gap: 8px;
+  padding: 3px 12px;
+  background: #1a1b1c;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  transition: all 0.3s ease;
+  border: 1.5px dashed #444;
+  box-shadow: 0 4px 16px #0000001a;
+  align-self: flex-start;
+}
+
+.uses-teaser-link:hover {
+  border-color: #888;
+}
+
+.uses-teaser-link svg {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uses-teaser-link,
+  .uses-teaser-link svg {
+    transition-duration: 0.01ms;
+  }
 }
