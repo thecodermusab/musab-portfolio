@@ -8,6 +8,8 @@ import { ProfileEditor } from './sections/ProfileEditor';
 import { SocialLinksEditor } from './sections/SocialLinksEditor';
 import { SkillsEditor } from './sections/SkillsEditor';
 import { UsesEditor } from './sections/UsesEditor';
+import { ProjectsEditor } from './sections/ProjectsEditor';
+import { ExperienceEditor } from './sections/ExperienceEditor';
 import './admin.css';
 
 const SECTIONS = [
@@ -69,10 +71,9 @@ function AdminLayout() {
         {active === 'profile' && <ProfileEditor />}
         {active === 'socialLinks' && <SocialLinksEditor />}
         {active === 'skills' && <SkillsEditor />}
+        {active === 'projects' && <ProjectsEditor />}
+        {active === 'experience' && <ExperienceEditor />}
         {active === 'uses' && <UsesEditor />}
-        {(active === 'projects' || active === 'experience') && (
-          <p className="admin-placeholder">Editor coming in a later task.</p>
-        )}
       </section>
     </main>
   );

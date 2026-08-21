@@ -155,11 +155,6 @@
   margin-bottom: var(--space-10);
 }
 
-.admin-placeholder {
-  color: var(--text-dim);
-  font-size: var(--text-base-sm);
-}
-
 .admin-list {
   display: flex;
   flex-direction: column;
@@ -272,4 +267,13 @@
 
 .admin-subheading:first-child {
   margin-top: 0;
+}
+
+.admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  color: var(--text-secondary);
 }
