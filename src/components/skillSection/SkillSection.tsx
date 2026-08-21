@@ -15,10 +15,13 @@ function MarqueeRow({ items, reverse }: { items: SkillItem[]; reverse?: boolean 
             <span
               key={`${item.name}-${i}`}
               className="skill-pill"
-              style={{ color: item.color }}
               aria-hidden={i >= items.length ? true : undefined}
             >
-              <Icon /> {item.name}
+              {/* The brand colour is on the icon only. Tinting the label too
+                  drops several of them well below readable contrast on this
+                  background -- Node's green and Python's yellow especially. */}
+              <Icon style={{ color: item.color }} />
+              <span className="skill-name">{item.name}</span>
             </span>
           );
         })}
