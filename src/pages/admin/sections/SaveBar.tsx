@@ -1,10 +1,6 @@
-export function SaveBar({
-  status,
-  onSave,
-}: {
-  status: 'idle' | 'saving' | 'saved' | 'error';
-  onSave: () => void;
-}) {
+import type { SectionStatus } from './useSectionEditor';
+
+export function SaveBar({ status, onSave }: { status: SectionStatus; onSave: () => void }) {
   return (
     <div className="admin-actions">
       <button

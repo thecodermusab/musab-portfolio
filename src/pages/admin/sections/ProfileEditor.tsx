@@ -5,6 +5,23 @@ import { SaveBar } from './SaveBar';
 export function ProfileEditor() {
   const { draft, setDraft, status, save, saving } = useSectionEditor('profile');
 
+  const handleSave = () => {
+    // Trim and drop blank lines only at save time, not on every keystroke.
+    // Filtering in the textarea's onChange was tried and reverted: it strips
+    // the blank line a trailing Enter creates before the user has typed its
+    // content, so the next character lands back on the previous line instead
+    // of a new one (confirmed by reproduction: typing "Hello", Enter,
+    // "World" produced the single line "HelloWorld"). Filtering here instead
+    // keeps typing natural while still guaranteeing the published bio never
+    // carries an empty entry — HeroSection renders each line as
+    // <li key={line}>, so a blank one is both a stray bullet and a
+    // duplicate-key collision.
+    save({
+      ...draft,
+      bioLines: draft.bioLines.map((l) => l.trim()).filter((l) => l.length > 0),
+    });
+  };
+
   return (
     <>
       <fieldset className="admin-fieldset" disabled={saving}>
@@ -58,7 +75,7 @@ export function ProfileEditor() {
           />
         </div>
       </fieldset>
-      <SaveBar status={status} onSave={save} />
+      <SaveBar status={status} onSave={handleSave} />
     </>
   );
 }
