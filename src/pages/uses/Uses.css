@@ -1,0 +1,164 @@
+.uses-page {
+  margin-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.uses-intro {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  margin: var(--space-10) 0 var(--space-20);
+}
+
+.uses-category {
+  margin-bottom: var(--space-20);
+}
+
+.uses-category-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-6);
+}
+
+.uses-table {
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.uses-row {
+  display: grid;
+  /* label | rule | name | link. The label column is proportional rather than
+     fixed so long labels ("Coding / Development") and short ones ("Music") both
+     keep their names on one vertical line. */
+  grid-template-columns: minmax(0, 0.85fr) var(--space-10) minmax(0, 1.6fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--space-10);
+}
+
+/* Separator between rows only — a border on every row would double up against
+   the container's own dashed edge at the top and bottom. */
+.uses-row + .uses-row {
+  border-top: 1px dashed var(--border-default);
+}
+
+.uses-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.uses-dash {
+  height: 1px;
+  background: var(--border-hover);
+  opacity: 0.7;
+}
+
+.uses-name {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.uses-link,
+.uses-link-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.uses-link {
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) ease;
+}
+
+.uses-link:hover {
+  color: var(--text-primary);
+}
+
+.uses-link:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.uses-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+}
+
+.uses-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-8);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.uses-nav-btn:hover {
+  border-color: var(--border-hover);
+}
+
+/* The four-column row stops working once the name has nowhere to go. Drop the
+   decorative rule and stack label over name, keeping the link on the right. */
+@media (max-width: 560px) {
+  .uses-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-5);
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .uses-dash {
+    display: none;
+  }
+
+  .uses-label {
+    grid-column: 1;
+    font-size: var(--text-base-sm);
+  }
+
+  .uses-name {
+    grid-column: 1;
+  }
+
+  .uses-link,
+  .uses-link-placeholder {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 400px) {
+  .uses-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .uses-nav-btn {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uses-link,
+  .uses-nav-btn {
+    transition-duration: 0.01ms;
+  }
+}
