@@ -49,7 +49,11 @@ export async function fetchPost(slug: string): Promise<BlogPost | null> {
 
 export async function savePost(post: BlogPost): Promise<void> {
   if (!db) throw new Error('Firestore is not configured.');
-  await setDoc(doc(db, POSTS, post.slug), { ...post, updatedAt: serverTimestamp() });
+  // Normalised here, not only when the field was left blank. A hand-typed slug
+  // with spaces produced a document id that no URL could ever resolve.
+  const slug = toSlug(post.slug || post.title);
+  if (!slug) throw new Error('A post needs a title or a slug.');
+  await setDoc(doc(db, POSTS, slug), { ...post, slug, updatedAt: serverTimestamp() });
 }
 
 export async function deletePost(slug: string): Promise<void> {

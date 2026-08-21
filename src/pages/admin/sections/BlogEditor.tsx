@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  HiOutlinePlus,
-  HiOutlineTrash,
-  HiOutlineArrowUp,
-  HiOutlineArrowDown,
-} from 'react-icons/hi2';
+import { HiOutlinePlus, HiOutlineTrash } from 'react-icons/hi2';
 import { TextField, TextAreaField, CheckboxField } from '../../../components/admin/Field';
 import { SaveBar } from './SaveBar';
-import { BlockFields } from './BlockFields';
-import { BLOCK_PALETTE, type BlogBlock, type BlogPost } from '../../../data/blogBlocks';
+import type { BlogPost } from '../../../data/blogBlocks';
 import { AddBlockBar } from '../../../blog/AddBlockBar';
-import { createBlock, getBlock } from '../../../blog/registry';
+import { createBlock, newId } from '../../../blog/registry';
+import { BlockEditorRow } from '../../../blog/BlockEditorRow';
+import type { AnyBlock } from '../../../blog/types';
 import '../../../blog/blocks';
 import { deletePost, fetchAllPosts, savePost, toSlug } from '../../../firebase/postsService';
 import type { SectionStatus } from './useSectionEditor';
@@ -79,7 +75,7 @@ export function BlogEditor() {
     }
   };
 
-  const updateBlock = (i: number, next: BlogBlock) => {
+  const updateBlock = (i: number, next: AnyBlock) => {
     if (!draft) return;
     const blocks = [...draft.blocks];
     blocks[i] = next;
@@ -92,6 +88,16 @@ export function BlogEditor() {
     if (target < 0 || target >= draft.blocks.length) return;
     const blocks = [...draft.blocks];
     [blocks[i], blocks[target]] = [blocks[target], blocks[i]];
+    setDraft({ ...draft, blocks });
+  };
+
+  const duplicateBlock = (i: number) => {
+    if (!draft) return;
+    const source = draft.blocks[i];
+    const blocks = [...draft.blocks];
+    // A fresh id: two blocks sharing one would break React's keys and the
+    // drag-and-drop identity that replaces the arrows later.
+    blocks.splice(i + 1, 0, { ...source, id: newId() });
     setDraft({ ...draft, blocks });
   };
 
@@ -169,62 +175,23 @@ export function BlogEditor() {
           </p>
 
           <AddBlockBar
-            onInsert={(type) => {
-              const def = getBlock(type);
-              if (!def) return;
-              const block = createBlock(type);
-              // The registry's blocks and the original sixteen coexist while
-              // the rest of the spec's types are ported, so both shapes are
-              // appended to the same list and told apart by the presence of an
-              // id.
-              setDraft({
-                ...draft,
-                blocks: [...draft.blocks, block as unknown as BlogBlock],
-              });
-            }}
+            onInsert={(type) =>
+              setDraft({ ...draft, blocks: [...draft.blocks, createBlock(type)] })
+            }
           />
 
           <div className="admin-list">
-            {/* Index keys: blocks are reorderable and carry no id, but the list
-                re-renders from a replaced array and no block holds internal
-                state, so index is the identity that matters. */}
             {draft.blocks.map((block, i) => (
-              <div className="admin-list-item" key={i}>
-                <div className="admin-list-item-header">
-                  <span className="admin-list-item-label">
-                    {BLOCK_PALETTE.find((p) => p.type === block.type)?.label ?? block.type}
-                  </span>
-                  <div className="admin-list-item-actions">
-                    <button
-                      type="button"
-                      className="admin-icon-button"
-                      onClick={() => moveBlock(i, -1)}
-                      disabled={i === 0}
-                      aria-label={`Move ${block.type} block up`}
-                    >
-                      <HiOutlineArrowUp aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="admin-icon-button"
-                      onClick={() => moveBlock(i, 1)}
-                      disabled={i === draft.blocks.length - 1}
-                      aria-label={`Move ${block.type} block down`}
-                    >
-                      <HiOutlineArrowDown aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="admin-icon-button admin-icon-button-danger"
-                      onClick={() => removeBlock(i)}
-                      aria-label={`Remove ${block.type} block`}
-                    >
-                      <HiOutlineTrash aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-                <BlockFields block={block} update={(next) => updateBlock(i, next)} />
-              </div>
+              <BlockEditorRow
+                key={block.id}
+                block={block}
+                index={i}
+                total={draft.blocks.length}
+                onChange={(next) => updateBlock(i, next)}
+                onMove={(delta) => moveBlock(i, delta)}
+                onDuplicate={() => duplicateBlock(i)}
+                onRemove={() => removeBlock(i)}
+              />
             ))}
           </div>
 

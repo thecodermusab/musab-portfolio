@@ -1,0 +1,199 @@
+/* Rendered block styles. Shared by the published article and the editor's live
+   preview, so the preview cannot drift from what a reader sees. */
+
+.blog-body {
+  font-family: var(--font-ui);
+  color: #b3b3b3;
+  line-height: 1.75;
+}
+
+.blog-paragraph {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.blog-heading {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 32px 0 12px;
+  scroll-margin-top: 80px;
+}
+
+h2.blog-heading {
+  font-size: 1.4rem;
+}
+h3.blog-heading {
+  font-size: 1.15rem;
+}
+h4.blog-heading {
+  font-size: 1rem;
+}
+
+.blog-quote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 2px solid var(--border-hover);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.blog-quote-cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.blog-divider {
+  border: 0;
+  height: 1px;
+  margin: 28px 0;
+  background: linear-gradient(90deg, transparent, #444 50%, transparent);
+}
+
+.blog-list {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.blog-list li {
+  margin-bottom: 8px;
+}
+
+.blog-list-bullet {
+  list-style: disc;
+}
+.blog-list-numbered {
+  list-style: decimal;
+}
+
+.blog-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.blog-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.blog-checklist .is-done,
+.blog-checklist li.is-done {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.blog-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  flex: none;
+  border: 1px solid var(--border-default);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--accent-green);
+}
+
+/* One callout, nine variants. Border, icon and ground all derive from the
+   single --callout-hue the variant sets, so a new variant needs one colour
+   rather than three rules. */
+.blog-callout {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--callout-hue) 40%, transparent);
+  border-left-width: 3px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--callout-hue) 7%, transparent);
+}
+
+.blog-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--callout-hue);
+}
+
+.blog-callout-body {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.blog-callout-body :last-child {
+  margin-bottom: 0;
+}
+
+/* Inline */
+
+.blog-mark {
+  background: color-mix(in srgb, var(--accent-yellow) 22%, transparent);
+  color: var(--text-primary);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.blog-inline-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-inline-emoji {
+  display: inline-block;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+
+.blog-inline-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin: 0 2px;
+  border-radius: 3px;
+  background: #1a1b1c;
+  color: #fff;
+  font-size: 0.9em;
+  text-decoration: none;
+  box-shadow: var(--shadow-raised);
+}
+
+/* The editor's per-block preview */
+
+.block-preview {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.block-preview-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin-bottom: var(--space-5);
+}
+
+.block-preview .blog-body > :first-child {
+  margin-top: 0;
+}
+.block-preview .blog-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Text, not an icon, so it needs to size to its label rather than the 30px
+   square the icon buttons use. */
+.block-toggle-preview {
+  width: auto;
+  padding: 0 var(--space-5);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+}

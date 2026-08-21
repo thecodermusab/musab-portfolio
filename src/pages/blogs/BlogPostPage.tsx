@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import BlogLayoutContainer from '../../components/blogs/BlogLayoutContainer';
-import BlogRenderer from '../../components/blogs/BlogRenderer';
+import { BlockRenderer } from '../../blog/BlockRenderer';
+import '../../blog/blocks';
 import { fetchPost } from '../../firebase/postsService';
 import type { BlogPost } from '../../data/blogBlocks';
 
@@ -44,7 +45,7 @@ function BlogPostPage() {
 
   return (
     <BlogLayoutContainer>
-      <BlogRenderer blocks={post.blocks} />
+      <BlockRenderer blocks={post.blocks} />
     </BlogLayoutContainer>
   );
 }
