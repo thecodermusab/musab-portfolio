@@ -16,8 +16,8 @@ export const profile: Profile = {
   name: 'Musab Moahmed',
   handle: '@Maahir.03',
   role: 'Full Stack Developer',
-  // `**text**` renders bold — see src/utils/inlineText.tsx. The emphasis lives
-  // in the string so these stay plain data rather than markup.
+  // `**text**` renders bold — see src/utils/inlineText.tsx. Editable as plain
+  // text in /admin, so the emphasis has to live in the string itself.
   bioLines: [
     'Hi, I am a **Full Stack Developer** based in **Turkey**',
     'Building **MemoryOS**, a personal memory system for the things you learn',

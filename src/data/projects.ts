@@ -12,10 +12,10 @@ export interface ProjectData {
   stats?: string;
 }
 
-// Placeholder content, written to be replaced by editing this file. `banner`
-// points at a generated stand-in in public/images/projects/ — drop a real
-// screenshot in at 300x170 and nothing about the layout moves. `stats` renders
-// as the pill on the banner.
+// Placeholder content, written to be replaced. Every field here is editable from
+// /admin, and `banner` points at a generated stand-in image in
+// public/images/projects/ — swap in a real screenshot at the same 600x316 aspect
+// and nothing about the layout moves. `stats` renders as the pill on the banner.
 export const featuredProjects: ProjectData[] = [
   {
     banner: userImages.projects.memoryos,
