@@ -18,9 +18,9 @@ export function BlockRenderer({ blocks }: { blocks: AnyBlock[] }) {
       {blocks.map((block) => {
         const def = getBlock(block.type);
         if (!def) return null;
-        const { View } = def;
+        const { Block } = def;
         return (
-          <View key={block.id} data={block.data as never} settings={block.settings as never} />
+          <Block key={block.id} data={block.data as never} settings={block.settings as never} />
         );
       })}
     </>

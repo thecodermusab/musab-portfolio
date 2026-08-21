@@ -3,10 +3,7 @@ import { HiOutlinePlus, HiOutlineTrash } from 'react-icons/hi2';
 import { TextField, TextAreaField, CheckboxField } from '../../../components/admin/Field';
 import { SaveBar } from './SaveBar';
 import type { BlogPost } from '../../../data/blogBlocks';
-import { AddBlockBar } from '../../../blog/AddBlockBar';
-import { createBlock, newId } from '../../../blog/registry';
-import { BlockEditorRow } from '../../../blog/BlockEditorRow';
-import type { AnyBlock } from '../../../blog/types';
+import { ArticleEditor } from '../../../blog/ArticleEditor';
 import '../../../blog/blocks';
 import { deletePost, fetchAllPosts, savePost, toSlug } from '../../../firebase/postsService';
 import type { SectionStatus } from './useSectionEditor';
@@ -74,35 +71,6 @@ export function BlogEditor() {
       setStatus('error');
     }
   };
-
-  const updateBlock = (i: number, next: AnyBlock) => {
-    if (!draft) return;
-    const blocks = [...draft.blocks];
-    blocks[i] = next;
-    setDraft({ ...draft, blocks });
-  };
-
-  const moveBlock = (i: number, delta: number) => {
-    if (!draft) return;
-    const target = i + delta;
-    if (target < 0 || target >= draft.blocks.length) return;
-    const blocks = [...draft.blocks];
-    [blocks[i], blocks[target]] = [blocks[target], blocks[i]];
-    setDraft({ ...draft, blocks });
-  };
-
-  const duplicateBlock = (i: number) => {
-    if (!draft) return;
-    const source = draft.blocks[i];
-    const blocks = [...draft.blocks];
-    // A fresh id: two blocks sharing one would break React's keys and the
-    // drag-and-drop identity that replaces the arrows later.
-    blocks.splice(i + 1, 0, { ...source, id: newId() });
-    setDraft({ ...draft, blocks });
-  };
-
-  const removeBlock = (i: number) =>
-    draft && setDraft({ ...draft, blocks: draft.blocks.filter((_, n) => n !== i) });
 
   if (loading) return <p className="admin-notice">Loading posts…</p>;
 
@@ -174,26 +142,10 @@ export function BlogEditor() {
             below to pick any other block.
           </p>
 
-          <AddBlockBar
-            onInsert={(type) =>
-              setDraft({ ...draft, blocks: [...draft.blocks, createBlock(type)] })
-            }
+          <ArticleEditor
+            blocks={draft.blocks}
+            onChange={(blocks) => setDraft({ ...draft, blocks })}
           />
-
-          <div className="admin-list">
-            {draft.blocks.map((block, i) => (
-              <BlockEditorRow
-                key={block.id}
-                block={block}
-                index={i}
-                total={draft.blocks.length}
-                onChange={(next) => updateBlock(i, next)}
-                onMove={(delta) => moveBlock(i, delta)}
-                onDuplicate={() => duplicateBlock(i)}
-                onRemove={() => removeBlock(i)}
-              />
-            ))}
-          </div>
 
           <SaveBar status={status} onSave={() => void save()} />
         </>

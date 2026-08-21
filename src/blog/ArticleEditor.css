@@ -1,0 +1,222 @@
+/* One continuous document. The blocks carry their own look; this file only
+   handles the editing chrome around them. */
+
+.article-editor {
+  max-width: 100%;
+}
+
+.article-block {
+  position: relative;
+  padding: 2px 0 2px 34px;
+  margin: 0;
+  border-radius: var(--radius-lg);
+}
+
+/* Controls appear on hover or when the caret is inside, and are invisible
+   otherwise — permanently visible buttons on every block is the clutter this
+   editor exists to remove. */
+.article-block-handles {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.article-block:hover .article-block-handles,
+.article-block.is-active .article-block-handles,
+.article-block-handles:focus-within {
+  opacity: 1;
+}
+
+.article-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--text-faint);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.article-handle:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* The editable surface. Transparent and borderless so the block's own styling
+   is what the author sees; it inherits type from whatever wraps it. */
+.inline-text {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+
+.inline-text:focus {
+  outline: none;
+}
+
+.inline-text::placeholder {
+  color: var(--text-ghost);
+}
+
+.blog-heading-edit {
+  position: relative;
+}
+
+/* The level control sits on the block rather than in a form. */
+.blog-level-select {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 2px 4px;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.article-block:hover .blog-level-select,
+.article-block.is-active .blog-level-select,
+.blog-level-select:focus {
+  opacity: 1;
+}
+
+.blog-heading-h2 {
+  font-size: 1.4rem;
+}
+.blog-heading-h3 {
+  font-size: 1.15rem;
+}
+.blog-heading-h4 {
+  font-size: 1rem;
+}
+
+.blog-callout-title-input {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+
+.blog-callout-title-input:focus {
+  outline: none;
+}
+
+.blog-callout-title-input::placeholder {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.blog-list-edit {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.blog-list-marker {
+  color: var(--text-faint);
+  line-height: 1.75;
+  flex: none;
+}
+
+.blog-divider-edit {
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+}
+
+.blog-divider-edit:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 2px;
+}
+
+/* Popovers */
+
+.article-slash-menu,
+.article-block-menu {
+  position: absolute;
+  z-index: 50;
+  left: 34px;
+  top: 100%;
+}
+
+.article-block-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.article-block-menu button {
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.article-block-menu button:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+}
+
+.article-block-menu button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.article-block-menu .is-danger {
+  color: var(--accent-red);
+}
+
+.article-unknown {
+  color: var(--text-secondary);
+  font-size: var(--text-base-sm);
+}
+
+@media (max-width: 560px) {
+  .article-block {
+    padding-left: 26px;
+  }
+
+  .article-slash-menu,
+  .article-block-menu {
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-block-handles,
+  .article-handle,
+  .blog-level-select {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,8 +1,8 @@
-import { TextField, TextAreaField, SelectField } from '../../components/admin/Field';
 import { resolveIcon } from '../../data/iconRegistry';
 import { renderRich } from '../renderRich';
 import { registerBlock } from '../registry';
-import type { BlockEditorProps, BlockViewProps } from '../types';
+import { InlineText } from '../InlineText';
+import type { BlockProps } from '../types';
 
 /**
  * One callout component, nine variants.
@@ -38,9 +38,18 @@ interface CalloutSettings {
   variant: CalloutVariant;
 }
 
-function CalloutView({ data, settings }: BlockViewProps<CalloutData, CalloutSettings>) {
+function Callout({
+  data,
+  settings,
+  editing,
+  onChange,
+  onEnter,
+  onRemove,
+  autoFocus,
+}: BlockProps<CalloutData, CalloutSettings>) {
   const v = CALLOUT_VARIANTS[settings.variant] ?? CALLOUT_VARIANTS.note;
   const Icon = resolveIcon(v.icon);
+
   return (
     <aside
       className="blog-callout"
@@ -50,51 +59,48 @@ function CalloutView({ data, settings }: BlockViewProps<CalloutData, CalloutSett
     >
       <p className="blog-callout-head">
         <Icon aria-hidden="true" />
-        {data.title || v.label}
+        {editing ? (
+          <input
+            className="blog-callout-title-input"
+            value={data.title}
+            placeholder={v.label}
+            aria-label="Callout title"
+            onChange={(e) => onChange?.({ data: { ...data, title: e.target.value }, settings })}
+          />
+        ) : (
+          data.title || v.label
+        )}
       </p>
-      <div className="blog-callout-body">{renderRich(data.text)}</div>
+
+      <div className="blog-callout-body">
+        {editing ? (
+          <InlineText
+            ariaLabel={`${v.label} text`}
+            placeholder={`Type your ${v.label.toLowerCase()} here…`}
+            value={data.text}
+            autoFocus={autoFocus}
+            onChange={(text) => onChange?.({ data: { ...data, text }, settings })}
+            onEnter={onEnter}
+            onBackspaceEmpty={onRemove}
+          />
+        ) : (
+          renderRich(data.text)
+        )}
+      </div>
     </aside>
   );
 }
 
-function CalloutEditor({
-  data,
-  settings,
-  onChange,
-}: BlockEditorProps<CalloutData, CalloutSettings>) {
-  return (
-    <div className="admin-form">
-      <SelectField
-        label="Variant"
-        value={settings.variant}
-        onChange={(v) => onChange({ data, settings: { variant: v as CalloutVariant } })}
-        options={VARIANT_KEYS}
-      />
-      <TextField
-        label="Title (blank uses the variant name)"
-        placeholder={CALLOUT_VARIANTS[settings.variant]?.label}
-        value={data.title}
-        onChange={(title) => onChange({ data: { ...data, title }, settings })}
-      />
-      <TextAreaField
-        label="Text"
-        value={data.text}
-        onChange={(text) => onChange({ data: { ...data, text }, settings })}
-      />
-    </div>
-  );
-}
-
-/* Each variant is registered as its own picker entry so "/warning" inserts a
-   warning directly, rather than inserting a generic callout the author then has
-   to configure. They all share one component and one settings shape. */
+/* Each variant is its own picker entry so "/warning" inserts a warning
+   directly, rather than a generic callout the author then has to configure.
+   They all share this one component and one settings shape. */
 VARIANT_KEYS.forEach((variant) => {
   const v = CALLOUT_VARIANTS[variant];
   registerBlock<CalloutData, CalloutSettings>({
     meta: {
       type: `callout:${variant}`,
       label: v.label,
-      // "an idea" / "an error" — the article has to follow the word, not be
+      // "an idea" / "an error" — the article follows the word rather than being
       // hardcoded, since variants are added by editing the table above.
       description: `${/^[aeiou]/i.test(v.label) ? 'An' : 'A'} ${v.label.toLowerCase()} callout.`,
       category: 'Callouts',
@@ -102,7 +108,6 @@ VARIANT_KEYS.forEach((variant) => {
       keywords: ['callout', 'admonition', 'aside', variant],
     },
     create: () => ({ data: { title: '', text: '' }, settings: { variant } }),
-    View: CalloutView,
-    Editor: CalloutEditor,
+    Block: Callout,
   });
 });

@@ -1,64 +1,7 @@
-import { TextField, TextAreaField, SelectField } from '../../components/admin/Field';
+import { InlineText } from '../InlineText';
 import { renderRich } from '../renderRich';
 import { registerBlock } from '../registry';
-import type { BlockEditorProps, BlockViewProps } from '../types';
-
-const INLINE_HINT = '**bold** · ~~mark~~ · {{#f00:colour}} · [text](url) · `code`';
-
-/* ---------- Paragraph ---------- */
-
-interface ParagraphData {
-  text: string;
-}
-
-function ParagraphView({ data }: BlockViewProps<ParagraphData>) {
-  return <p className="blog-paragraph">{renderRich(data.text)}</p>;
-}
-
-function ParagraphEditor({ data, settings, onChange }: BlockEditorProps<ParagraphData, object>) {
-  return (
-    <TextAreaField
-      label="Text"
-      hint={INLINE_HINT}
-      value={data.text}
-      onChange={(text) => onChange({ data: { text }, settings })}
-    />
-  );
-}
-
-registerBlock<ParagraphData, object>({
-  meta: {
-    type: 'paragraph',
-    label: 'Paragraph',
-    description: 'Plain body text.',
-    category: 'Basic',
-    icon: 'HiOutlineBars3BottomLeft',
-    keywords: ['text', 'body', 'p'],
-  },
-  create: () => ({ data: { text: '' }, settings: {} }),
-  View: ParagraphView,
-  Editor: ParagraphEditor,
-});
-
-/* ---------- Heading ---------- */
-
-interface HeadingData {
-  text: string;
-}
-interface HeadingSettings {
-  level: '2' | '3' | '4';
-}
-
-function HeadingView({ data, settings }: BlockViewProps<HeadingData, HeadingSettings>) {
-  // A heading's level is chosen by the author, so it is clamped to h2–h4: the
-  // page's h1 is the article title, and allowing h1 here would give a post two.
-  const Tag = `h${settings.level}` as 'h2' | 'h3' | 'h4';
-  return (
-    <Tag className="blog-heading" id={slugifyHeading(data.text)}>
-      {renderRich(data.text)}
-    </Tag>
-  );
-}
+import type { BlockProps } from '../types';
 
 /** Heading ids double as the table of contents' scroll targets. */
 export function slugifyHeading(text: string): string {
@@ -68,29 +11,109 @@ export function slugifyHeading(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function HeadingEditor({
+/* ---------- Paragraph ---------- */
+
+interface TextData {
+  text: string;
+}
+
+function Paragraph({
   data,
   settings,
+  editing,
   onChange,
-}: BlockEditorProps<HeadingData, HeadingSettings>) {
+  onEnter,
+  onRemove,
+  onSlash,
+  autoFocus,
+}: BlockProps<TextData, object>) {
+  if (!editing) return <p className="blog-paragraph">{renderRich(data.text)}</p>;
   return (
-    <div className="admin-form">
-      <TextField
-        label="Heading"
-        value={data.text}
-        onChange={(text) => onChange({ data: { text }, settings })}
-      />
-      <SelectField
-        label="Level"
+    <InlineText
+      className="blog-paragraph"
+      ariaLabel="Paragraph"
+      placeholder="Write, or press / for blocks…"
+      value={data.text}
+      autoFocus={autoFocus}
+      onChange={(text) => onChange?.({ data: { text }, settings })}
+      onEnter={onEnter}
+      onBackspaceEmpty={onRemove}
+      onSlash={onSlash}
+    />
+  );
+}
+
+registerBlock<TextData, object>({
+  meta: {
+    type: 'paragraph',
+    label: 'Paragraph',
+    description: 'Plain body text.',
+    category: 'Basic',
+    icon: 'HiOutlineBars3BottomLeft',
+    keywords: ['text', 'body', 'p'],
+  },
+  create: () => ({ data: { text: '' }, settings: {} }),
+  Block: Paragraph,
+});
+
+/* ---------- Heading ---------- */
+
+interface HeadingSettings {
+  level: '2' | '3' | '4';
+}
+
+function Heading({
+  data,
+  settings,
+  editing,
+  onChange,
+  onEnter,
+  onRemove,
+  autoFocus,
+}: BlockProps<TextData, HeadingSettings>) {
+  // Clamped to h2–h4: the page's h1 is the article title, and allowing h1 here
+  // would give a post two.
+  const Tag = `h${settings.level}` as 'h2' | 'h3' | 'h4';
+
+  if (!editing) {
+    return (
+      <Tag className="blog-heading" id={slugifyHeading(data.text)}>
+        {renderRich(data.text)}
+      </Tag>
+    );
+  }
+
+  return (
+    <div className="blog-heading-edit">
+      {/* Level lives in a small control on the block, not a form field in a
+          separate card. */}
+      <select
+        className="blog-level-select"
         value={settings.level}
-        onChange={(v) => onChange({ data, settings: { level: v as HeadingSettings['level'] } })}
-        options={['2', '3', '4']}
+        aria-label="Heading level"
+        onChange={(e) =>
+          onChange?.({ data, settings: { level: e.target.value as HeadingSettings['level'] } })
+        }
+      >
+        <option value="2">H2</option>
+        <option value="3">H3</option>
+        <option value="4">H4</option>
+      </select>
+      <InlineText
+        className={`blog-heading blog-heading-h${settings.level}`}
+        ariaLabel="Heading text"
+        placeholder="Heading…"
+        value={data.text}
+        autoFocus={autoFocus}
+        onChange={(text) => onChange?.({ data: { text }, settings })}
+        onEnter={onEnter}
+        onBackspaceEmpty={onRemove}
       />
     </div>
   );
 }
 
-registerBlock<HeadingData, HeadingSettings>({
+registerBlock<TextData, HeadingSettings>({
   meta: {
     type: 'heading',
     label: 'Heading',
@@ -100,66 +123,75 @@ registerBlock<HeadingData, HeadingSettings>({
     keywords: ['title', 'h2', 'h3', 'section'],
   },
   create: () => ({ data: { text: '' }, settings: { level: '2' } }),
-  View: HeadingView,
-  Editor: HeadingEditor,
+  Block: Heading,
 });
 
 /* ---------- Quote ---------- */
 
-interface QuoteData {
-  text: string;
-  attribution: string;
-}
-
-function QuoteView({ data }: BlockViewProps<QuoteData>) {
+function Quote({
+  data,
+  settings,
+  editing,
+  onChange,
+  onEnter,
+  onRemove,
+  autoFocus,
+}: BlockProps<TextData, object>) {
+  if (!editing) {
+    return (
+      <blockquote className="blog-quote">
+        <p>{renderRich(data.text)}</p>
+      </blockquote>
+    );
+  }
   return (
     <blockquote className="blog-quote">
-      <p>{renderRich(data.text)}</p>
-      {data.attribution && <cite className="blog-quote-cite">{data.attribution}</cite>}
+      <InlineText
+        ariaLabel="Quote"
+        placeholder="Quote…"
+        value={data.text}
+        autoFocus={autoFocus}
+        onChange={(text) => onChange?.({ data: { text }, settings })}
+        onEnter={onEnter}
+        onBackspaceEmpty={onRemove}
+      />
     </blockquote>
   );
 }
 
-function QuoteEditor({ data, settings, onChange }: BlockEditorProps<QuoteData, object>) {
-  return (
-    <div className="admin-form">
-      <TextAreaField
-        label="Quote"
-        hint={INLINE_HINT}
-        value={data.text}
-        onChange={(text) => onChange({ data: { ...data, text }, settings })}
-      />
-      <TextField
-        label="Attribution (optional)"
-        value={data.attribution}
-        onChange={(attribution) => onChange({ data: { ...data, attribution }, settings })}
-      />
-    </div>
-  );
-}
-
-registerBlock<QuoteData, object>({
+registerBlock<TextData, object>({
   meta: {
     type: 'quote',
     label: 'Quote',
-    description: 'A pulled quote with optional attribution.',
-    category: 'Text',
+    description: 'A pulled quote.',
+    category: 'Basic',
     icon: 'HiOutlineChatBubbleLeftRight',
     keywords: ['blockquote', 'citation'],
   },
-  create: () => ({ data: { text: '', attribution: '' }, settings: {} }),
-  View: QuoteView,
-  Editor: QuoteEditor,
+  create: () => ({ data: { text: '' }, settings: {} }),
+  Block: Quote,
 });
 
 /* ---------- Divider ---------- */
 
-function DividerView() {
-  return <hr className="blog-divider" />;
-}
-
-function DividerEditor() {
-  return <p className="admin-field-hint">No settings — a divider is just a rule.</p>;
+function Divider({ editing, onRemove }: BlockProps<object, object>) {
+  if (!editing) return <hr className="blog-divider" />;
+  return (
+    <div
+      className="blog-divider-edit"
+      tabIndex={0}
+      role="separator"
+      aria-label="Divider. Press backspace to remove."
+      onKeyDown={(e) => {
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          onRemove?.();
+        }
+      }}
+    >
+      <hr className="blog-divider" />
+    </div>
+  );
 }
 
 registerBlock<object, object>({
@@ -172,6 +204,5 @@ registerBlock<object, object>({
     keywords: ['hr', 'rule', 'separator', 'line'],
   },
   create: () => ({ data: {}, settings: {} }),
-  View: DividerView,
-  Editor: DividerEditor,
+  Block: Divider,
 });

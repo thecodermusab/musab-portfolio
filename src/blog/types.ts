@@ -46,17 +46,26 @@ export interface BlockMeta {
   keywords?: string[];
 }
 
-/** Props every block's read-only view receives. */
-export interface BlockViewProps<TData = unknown, TSettings = unknown> {
+/**
+ * Props every block component receives.
+ *
+ * One component serves both the published article and the editor. Two -- a view
+ * and a separate form -- meant the author edited fields beside a preview rather
+ * than inside the block, and left the two free to drift apart. When `editing`
+ * is false the callbacks are absent and the block renders as a reader sees it.
+ */
+export interface BlockProps<TData = unknown, TSettings = unknown> {
   data: TData;
   settings: TSettings;
-}
-
-/** Props every block's editor receives. */
-export interface BlockEditorProps<TData = unknown, TSettings = unknown> {
-  data: TData;
-  settings: TSettings;
-  onChange: (next: { data: TData; settings: TSettings }) => void;
+  editing?: boolean;
+  onChange?: (next: { data: TData; settings: TSettings }) => void;
+  /** Enter at the end of the block: start a paragraph beneath it. */
+  onEnter?: () => void;
+  /** Backspace in an empty block: remove it and focus the one before. */
+  onRemove?: () => void;
+  /** "/" typed in an empty block: open the picker at the cursor. */
+  onSlash?: () => void;
+  autoFocus?: boolean;
 }
 
 /**
@@ -69,8 +78,11 @@ export interface BlockDefinition<TData = unknown, TSettings = unknown> {
   meta: BlockMeta;
   /** Starting content for a freshly inserted block. */
   create: () => { data: TData; settings: TSettings };
-  View: ComponentType<BlockViewProps<TData, TSettings>>;
-  Editor: ComponentType<BlockEditorProps<TData, TSettings>>;
+  /** The block itself, editable in place. */
+  Block: ComponentType<BlockProps<TData, TSettings>>;
+  /** Placeholder shown in the empty block, so a fresh Tip reads as a Tip
+   *  rather than as an empty box. */
+  placeholder?: string;
 }
 
 export type PostStatus = 'draft' | 'published' | 'scheduled' | 'archived';
