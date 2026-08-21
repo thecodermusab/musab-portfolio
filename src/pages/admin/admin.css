@@ -252,3 +252,12 @@
 .admin-status-ok {
   color: var(--status-role);
 }
+
+/* Fieldset is used purely to disable a whole editor while it saves, so strip
+   its default chrome. */
+.admin-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}

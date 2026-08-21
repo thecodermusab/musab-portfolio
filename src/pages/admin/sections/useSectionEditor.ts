@@ -28,5 +28,5 @@ export function useSectionEditor<K extends SectionKey>(key: K) {
     }
   };
 
-  return { draft, setDraft, status, save };
+  return { draft, setDraft, status, save, saving: status === 'saving' };
 }
