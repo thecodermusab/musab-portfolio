@@ -55,3 +55,65 @@ ul,
 ol {
   list-style: none;
 }
+
+/* Page chrome supplied by the owner: a thin custom scrollbar and a neutral
+   selection colour. `overflow-x: clip` rather than `hidden` so it cannot create
+   a scroll container and break `position: sticky` on descendants. */
+html {
+  scroll-padding: 2rem;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100vw;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) rgba(255, 255, 255, 0.02);
+}
+
+body {
+  width: 100%;
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ffffff1a, #ffffff26, #ffffff1a);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 4px 16px #0003,
+    inset 0 1px #fff3,
+    inset 0 -1px #0000001a;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ffffff26, #ffffff40, #ffffff26);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 6px 20px #0000004d,
+    inset 0 1px #ffffff4d,
+    inset 0 -1px #0000001a,
+    0 0 20px #ffffff1a;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff05;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::selection {
+  background: #b4b4b44d;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::-webkit-scrollbar-thumb {
+    transition-duration: 0.01ms;
+  }
+}
