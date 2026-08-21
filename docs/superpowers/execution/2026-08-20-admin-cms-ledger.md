@@ -177,3 +177,50 @@ Implementer also self-flagged an over-broad `pkill -f 'vite'` during cleanup rat
 Final fix wave complete — 6 commits (8e9a449, e8502c1, 9a2379a, d0ca22b, 4f0dab5, 669ff09).
 Implementer exceeded the stated pathspec on the last commit to also fix a code comment in AdminLogin.tsx asserting the now-removed robots.txt protection, and FLAGGED that it had done so, offering to split it. Correct call and correctly disclosed — a comment claiming a protection that no longer exists is exactly how someone re-adds the bad line in six months.
 CONTROLLER FINAL VERIFICATION: all four gates PASS; .env untracked; OWNER_UID placeholder intact (2); zero admin references in robots.txt or sitemap.xml; SaveBar now wraps onSave with a comment explaining the trap; all six editors pass a zero-arg handler; ZERO occurrences of filter(Boolean) inside an onChange. Tree clean, 29 commits on the branch.
+
+## Phase 1 verification against a real Firebase project (2026-08-21)
+
+The Phase 2/3 spec made this a BLOCKING prerequisite: "Phase 1's save path
+has never been executed... No Phase 2 or 3 implementation begins until Phase 1
+is verified end to end." Owner supplied config and deployed the rules. Results:
+
+Rules, tested adversarially against the live database (not the simulator):
+- unauthenticated READ of `content/profile` — 403 before deploy, 404 after. The
+  flip is the proof the rules took effect; 404 means "allowed, no doc yet".
+- unauthenticated WRITE setting name to "HACKED" — PERMISSION_DENIED.
+- `stats/visitorCount` create at 9999 — DENIED. Create at 1 — allowed.
+  Jump to 500 — DENIED. Increment to 2 — allowed. Delete — DENIED.
+  Every branch of the hardened counter rule exercised, both directions.
+
+Application, in a real browser against the live project:
+- Firebase initializes with no console errors; the login page now renders a
+  real enabled form where it previously rendered the "not configured" notice.
+- The home page issues Firestore Listen channels AND a Write channel (200),
+  and the counter advanced 2 -> 4 across two page loads. The app's write path
+  works through the deployed rules end to end.
+- `/admin` while signed out redirects to `/admin/login`. (`/admin/*` subpaths
+  404 rather than redirect — correct: `/admin` is one route with internal
+  tabs, not nested routes. Not a defect.)
+- The public site renders fully with Firestore reachable but EMPTY, proving
+  the fallback-to-compiled-defaults path under live conditions rather than
+  only under the no-config path verified earlier.
+
+Secret hygiene re-verified after config landed: `.env` git-ignored and
+untracked; the repo's `firestore.rules` still holds the OWNER_UID placeholder
+(2 occurrences); the real UID and the API key appear in NO tracked file.
+
+NOT verified, and cannot be by me: the authenticated save path — sign in, edit,
+Save, confirm live reflection and persistence. That requires the owner's
+password, which I must never hold. Handed to the owner as a checklist. Both
+Phase 1 Criticals lived in exactly this unexercised path, so the owner's pass
+over all SIX editors is the real gate, not a formality.
+
+Ruling: Phase 1 is verified to the limit of what is verifiable without the
+owner's credentials. Phase 2B may begin once the owner confirms the six-editor
+save pass. Cost if wrong: building on a save path that still has a defect —
+which is precisely the failure the spec's prerequisite exists to prevent, so
+this one waits for the human.
+
+Also corrected: ADMIN_SETUP.md's storageBucket example said `.appspot.com`;
+the owner's real value is `.firebasestorage.app` (8653a45). Firebase changed
+the bucket domain for new projects and the guide had the stale form.
