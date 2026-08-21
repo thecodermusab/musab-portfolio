@@ -107,9 +107,9 @@
   position: relative;
   padding-left: var(--space-8);
   font-family: var(--font-ui);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed, 1.6);
-  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  color: #8c8c8c;
 }
 
 /* `**...**` runs in a bio line. The owner does not want bold anywhere, so the

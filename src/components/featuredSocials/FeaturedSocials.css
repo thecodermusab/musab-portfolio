@@ -9,19 +9,20 @@
      child, and the margin stacked on top of it for a 36px gap. */
 }
 
+/* Card spec supplied by the owner, applied verbatim. flex: 1 replaces the
+   fixed 328px: two cards splitting a 664px row with an 8px gap land on 328
+   each anyway, and the flex version keeps doing so if the container changes.
+   No border-radius in the spec, so the corners are square. */
 .featured-social {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  /* 328x63 exactly, as specified. box-sizing is border-box globally, so the
-     dashed border sits inside those numbers rather than adding to them. */
-  width: 328px;
-  height: 63px;
-  max-width: 100%;
-  /* Dashed, to match the section frames used elsewhere on the site. */
-  border: 1px dashed var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: 0 var(--space-5);
+  flex: 1;
+  padding: 8px 12px;
+  gap: 10px;
+  border: 1.5px dashed #444;
+  background: transparent;
+  text-decoration: none;
+  transition: border-color 0.3s ease;
   min-width: 0;
 }
 
@@ -93,19 +94,22 @@
   flex: none;
 }
 
+/* Follow button spec, applied verbatim. Square corners, dashed edge, 700
+   weight. A card carrying a brand colour overrides the fill and edge inline --
+   see the solid-border rule below. */
 .featured-social-btn {
-  border: 1px dashed var(--border-default);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3) var(--space-6);
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1.5px dashed #444;
   font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: #1a1b1c;
+  cursor: pointer;
   white-space: nowrap;
   flex: none;
-  transition:
-    border-color var(--duration-fast) ease,
-    opacity var(--duration-fast) ease;
+  transition: all 0.3s ease;
 }
 
 .featured-social-btn:hover {
@@ -113,8 +117,13 @@
   opacity: 0.9;
 }
 
-/* A card carrying a filled button gets a solid edge — a dashed outline around a
-   solid fill reads as unfinished. */
+.featured-social:hover {
+  border-color: var(--border-hover);
+}
+
+/* A brand-coloured button gets a solid edge: a dashed outline around a solid
+   fill reads as unfinished. The dashed default still applies to any card the
+   owner adds without a colour. */
 .featured-social-btn[style*='background'] {
   border-style: solid;
 }
