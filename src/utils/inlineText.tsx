@@ -9,9 +9,8 @@ const BOLD = /\*\*(.+?)\*\*/g;
  * Renders a plain string with `**bold**` runs turned into `<strong>`.
  *
  * The emphasis has to live *inside* the string rather than as markup, because
- * these strings round-trip through Firestore and are edited in a plain
- * textarea in /admin. Same syntax the blog editor will use, so there is one
- * parser rather than two.
+ * these strings live in src/data/profile.ts and are edited as plain text.
+ * Markup there would have to be escaped through the data layer; syntax does not.
  *
  * Unmatched or half-typed syntax renders literally and never throws — a bio
  * saved mid-edit as `Hi, I am a **Full Stack` must still display.

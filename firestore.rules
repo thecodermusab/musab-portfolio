@@ -3,17 +3,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Replace OWNER_UID with the owner's Firebase Auth UID before deploying.
-    function isOwner() {
-      return request.auth != null && request.auth.uid == 'OWNER_UID';
-    }
-
-    // Site content: world-readable (the public site reads it unauthenticated),
-    // owner-only writable.
-    match /content/{document} {
-      allow read: if true;
-      allow write: if isOwner();
-    }
+    // Site content is no longer stored here. It lives in src/data/ and is
+    // compiled into the bundle, so the repo is the only source of truth. The
+    // catch-all below therefore denies the `content` collection outright — no
+    // owner, no auth, nothing to write.
 
     // Visitor counter: anonymous visitors must be able to increment it, but must
     // not be able to set it to an arbitrary value or add other fields.

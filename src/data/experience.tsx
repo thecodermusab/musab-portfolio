@@ -35,8 +35,8 @@ export const experienceEntries: ExperienceEntry[] = [
       },
     ],
   },
-  // Placeholder entry, as the owner asked — replace it from /admin. `dates` is
-  // free text rather than a parsed range, so any format reads fine.
+  // Placeholder entry — edit this file to replace it. `dates` is free text
+  // rather than a parsed range, so any format reads fine.
   {
     company: 'Freelance',
     role: 'Full Stack Developer',
