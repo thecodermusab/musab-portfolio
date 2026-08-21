@@ -8,7 +8,10 @@ import './admin.css';
 
 function AdminLogin() {
   // noindex: a sign-in form on a personal portfolio has no business in search
-  // results. robots.txt disallows /admin as well.
+  // results. This meta is the whole mechanism — robots.txt deliberately does NOT
+  // disallow /admin, because a disallowed crawler never fetches the page and so
+  // never reads this tag (and robots.txt is public, so listing the path there
+  // would advertise it). Please don't "also" add a Disallow line.
   usePageMeta('Sign in — Musab Moahmed', undefined, true);
   const { user, loading } = useAuth();
   const location = useLocation();
