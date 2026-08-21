@@ -4,6 +4,8 @@ import { signOutUser } from '../../firebase/auth';
 import { useAuth } from '../../contexts/AuthContext';
 import { useContent } from '../../contexts/ContentContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { ProfileEditor } from './sections/ProfileEditor';
+import { SocialLinksEditor } from './sections/SocialLinksEditor';
 import './admin.css';
 
 const SECTIONS = [
@@ -29,7 +31,16 @@ function AdminLayout() {
         <h1 className="admin-title">Admin</h1>
         <div className="admin-user">
           <span>{user?.email}</span>
-          <button className="admin-button" onClick={() => void signOutUser()}>
+          <button
+            type="button"
+            className="admin-button"
+            onClick={() => {
+              signOutUser().catch(() => {
+                // Sign-out is best-effort; a network failure here shouldn't surface as an
+                // unhandled rejection. The auth listener still clears local state.
+              });
+            }}
+          >
             <HiOutlineArrowRightOnRectangle aria-hidden="true" /> Sign out
           </button>
         </div>
@@ -41,6 +52,7 @@ function AdminLayout() {
         {SECTIONS.map((s) => (
           <button
             key={s.key}
+            type="button"
             className={`admin-tab${active === s.key ? ' admin-tab-active' : ''}`}
             aria-current={active === s.key ? 'true' : undefined}
             onClick={() => setActive(s.key)}
@@ -50,9 +62,13 @@ function AdminLayout() {
         ))}
       </nav>
 
-      <section className="admin-section" aria-live="polite">
+      <section className="admin-section">
         <h2 className="admin-section-title">{SECTIONS.find((s) => s.key === active)?.label}</h2>
-        <p className="admin-placeholder">Editor coming in a later task.</p>
+        {active === 'profile' && <ProfileEditor />}
+        {active === 'socialLinks' && <SocialLinksEditor />}
+        {active !== 'profile' && active !== 'socialLinks' && (
+          <p className="admin-placeholder">Editor coming in a later task.</p>
+        )}
       </section>
     </main>
   );
