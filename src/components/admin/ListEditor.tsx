@@ -47,6 +47,7 @@ export function ListEditor<T>({
             <span className="admin-list-item-label">{itemLabel?.(item, i) ?? `Item ${i + 1}`}</span>
             <div className="admin-list-item-actions">
               <button
+                type="button"
                 className="admin-icon-button"
                 onClick={() => move(i, -1)}
                 disabled={i === 0}
@@ -55,6 +56,7 @@ export function ListEditor<T>({
                 <HiOutlineArrowUp aria-hidden="true" />
               </button>
               <button
+                type="button"
                 className="admin-icon-button"
                 onClick={() => move(i, 1)}
                 disabled={i === items.length - 1}
@@ -63,6 +65,7 @@ export function ListEditor<T>({
                 <HiOutlineArrowDown aria-hidden="true" />
               </button>
               <button
+                type="button"
                 className="admin-icon-button admin-icon-button-danger"
                 onClick={() => remove(i)}
                 aria-label={`Remove ${itemLabel?.(item, i) ?? `item ${i + 1}`}`}
@@ -75,7 +78,11 @@ export function ListEditor<T>({
         </div>
       ))}
 
-      <button className="admin-button" onClick={() => onChange([...items, newItem()])}>
+      <button
+        type="button"
+        className="admin-button"
+        onClick={() => onChange([...items, newItem()])}
+      >
         <HiOutlinePlus aria-hidden="true" /> {addLabel}
       </button>
     </div>
