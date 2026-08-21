@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/navbar/Navbar';
+import Footer from './components/footer/Footer';
 import Loading from './components/loading/Loading';
 import ClickSpark from './components/ClickSpark';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -34,10 +35,23 @@ function ScrollToTop() {
  *  own header and sidebar, and Home/Projects/Blog links are noise once you are
  *  signed in and editing. Matched exactly rather than by `startsWith('/admin')`,
  *  which would also swallow an unrelated future route like `/administration`. */
+function isAdminRoute(pathname: string) {
+  return pathname === '/admin' || pathname.startsWith('/admin/');
+}
+
 function SiteNavbar() {
   const { pathname } = useLocation();
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) return null;
+  if (isAdminRoute(pathname)) return null;
   return <Navbar />;
+}
+
+/** Footer used to live inside Home, so it appeared on the home page only. It
+ *  belongs to the app shell alongside the navbar — every public route gets it,
+ *  the admin gets neither. */
+function SiteFooter() {
+  const { pathname } = useLocation();
+  if (isAdminRoute(pathname)) return null;
+  return <Footer />;
 }
 
 function App() {
@@ -74,6 +88,7 @@ function App() {
                 </Routes>
               </ErrorBoundary>
             </Suspense>
+            <SiteFooter />
             <Analytics />
           </ClickSpark>
         </ContentProvider>
