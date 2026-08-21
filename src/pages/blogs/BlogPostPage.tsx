@@ -45,7 +45,13 @@ function BlogPostPage() {
 
   return (
     <BlogLayoutContainer>
-      <BlockRenderer blocks={post.blocks} />
+      <header className="blog-article-header">
+        <h1 className="blog-article-title">{post.title}</h1>
+        {post.desc && <p className="blog-article-desc">{post.desc}</p>}
+      </header>
+      <div className="blog-body">
+        <BlockRenderer blocks={post.blocks} />
+      </div>
     </BlogLayoutContainer>
   );
 }

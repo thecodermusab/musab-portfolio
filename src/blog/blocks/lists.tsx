@@ -3,17 +3,25 @@ import { renderRich } from '../renderRich';
 import { registerBlock } from '../registry';
 import type { BlockProps } from '../types';
 
+interface ListItem {
+  text: string;
+  done: boolean;
+}
 interface ListData {
-  items: string[];
+  items: ListItem[];
 }
 
 /**
- * Bullet and numbered lists.
+ * Bullet, numbered and check lists.
  *
- * Edited as one field, one item per line, inside the rendered list's own
- * typography. Splitting on newline without filtering: dropping empty entries
- * destroys the newline as it is typed, which makes a second item impossible to
- * add — a bug that shipped three times in this project before.
+ * Each item is its own row with its own marker and its own editable field, not
+ * one textarea holding every line. A single field meant Enter added an
+ * invisible newline: the author saw no new bullet and no moved caret, so it
+ * read as nothing happening at all.
+ *
+ * Enter adds an item after the current one. Backspace in an empty item removes
+ * it, and removing the last one leaves the block via onRemove — the same
+ * gesture that gets you out of any other empty block.
  */
 function List({
   data,
@@ -23,38 +31,84 @@ function List({
   onEnter,
   onRemove,
   autoFocus,
-  ordered,
-}: BlockProps<ListData, object> & { ordered: boolean }) {
-  const Tag = ordered ? 'ol' : 'ul';
-  const cls = `blog-list ${ordered ? 'blog-list-numbered' : 'blog-list-bullet'}`;
+  kind,
+}: BlockProps<ListData, object> & { kind: 'bullet' | 'number' | 'check' }) {
+  const items = data.items.length > 0 ? data.items : [{ text: '', done: false }];
+  const set = (next: ListItem[]) => onChange?.({ data: { items: next }, settings });
 
   if (!editing) {
+    const Tag = kind === 'number' ? 'ol' : 'ul';
     return (
-      <Tag className={cls}>
-        {data.items.map((it, i) => (
-          <li key={i}>{renderRich(it)}</li>
+      <Tag className={`blog-list blog-list-${kind}`}>
+        {items.map((it, i) => (
+          <li key={i} className={kind === 'check' && it.done ? 'is-done' : undefined}>
+            {kind === 'check' && (
+              // Presentational: a reader ticking a box in a published article
+              // would change nothing, so it is not a real control.
+              <span className="blog-check" aria-hidden="true">
+                {it.done ? '✓' : ''}
+              </span>
+            )}
+            <span>{renderRich(it.text)}</span>
+          </li>
         ))}
       </Tag>
     );
   }
 
   return (
-    <div className="blog-list-edit">
-      <span className="blog-list-marker" aria-hidden="true">
-        {ordered ? '1.' : '•'}
-      </span>
-      <InlineText
-        ariaLabel={ordered ? 'Numbered list items' : 'Bullet list items'}
-        placeholder="List item… (one per line)"
-        value={data.items.join('\n')}
-        autoFocus={autoFocus}
-        /* Enter adds an item rather than leaving the block — that is what Enter
-           means inside a list. */
-        enterMakesNewBlock={false}
-        onChange={(v) => onChange?.({ data: { items: v.split('\n') }, settings })}
-        onEnter={onEnter}
-        onBackspaceEmpty={onRemove}
-      />
+    <div className={`blog-list-editing blog-list-${kind}`}>
+      {items.map((it, i) => (
+        <div className="blog-list-row" key={i}>
+          {kind === 'check' ? (
+            <button
+              type="button"
+              className={`blog-check blog-check-button${it.done ? ' is-done' : ''}`}
+              aria-pressed={it.done}
+              aria-label={`Mark item ${i + 1} ${it.done ? 'not done' : 'done'}`}
+              onClick={() => set(items.map((x, n) => (n === i ? { ...x, done: !x.done } : x)))}
+            >
+              {it.done ? '✓' : ''}
+            </button>
+          ) : (
+            <span className="blog-list-marker" aria-hidden="true">
+              {kind === 'number' ? `${i + 1}.` : '•'}
+            </span>
+          )}
+
+          <InlineText
+            className={kind === 'check' && it.done ? 'is-done' : ''}
+            ariaLabel={`List item ${i + 1}`}
+            placeholder={i === 0 ? 'List item…' : ''}
+            value={it.text}
+            autoFocus={autoFocus && i === items.length - 1}
+            onChange={(text) => set(items.map((x, n) => (n === i ? { ...x, text } : x)))}
+            onEnter={() => {
+              const next = [...items];
+              next.splice(i + 1, 0, { text: '', done: false });
+              set(next);
+            }}
+            onBackspaceEmpty={() => {
+              // The last empty item leaves the block entirely, rather than
+              // trapping the caret in a list that cannot be escaped.
+              if (items.length === 1) {
+                onRemove?.();
+                return;
+              }
+              set(items.filter((_, n) => n !== i));
+            }}
+          />
+        </div>
+      ))}
+
+      <button
+        type="button"
+        className="blog-list-exit"
+        onClick={() => onEnter?.()}
+        aria-label="Finish the list and continue writing"
+      >
+        Continue writing ↵
+      </button>
     </div>
   );
 }
@@ -68,8 +122,8 @@ registerBlock<ListData, object>({
     icon: 'HiOutlineListBullet',
     keywords: ['ul', 'unordered', 'points', 'list'],
   },
-  create: () => ({ data: { items: [''] }, settings: {} }),
-  Block: (p: BlockProps<ListData, object>) => <List {...p} ordered={false} />,
+  create: () => ({ data: { items: [{ text: '', done: false }] }, settings: {} }),
+  Block: (p: BlockProps<ListData, object>) => <List {...p} kind="bullet" />,
 });
 
 registerBlock<ListData, object>({
@@ -81,80 +135,19 @@ registerBlock<ListData, object>({
     icon: 'HiOutlineNumberedList',
     keywords: ['ol', 'ordered', 'steps', 'list'],
   },
-  create: () => ({ data: { items: [''] }, settings: {} }),
-  Block: (p: BlockProps<ListData, object>) => <List {...p} ordered={true} />,
+  create: () => ({ data: { items: [{ text: '', done: false }] }, settings: {} }),
+  Block: (p: BlockProps<ListData, object>) => <List {...p} kind="number" />,
 });
 
-/* ---------- Checklist ---------- */
-
-interface ChecklistData {
-  items: { text: string; done: boolean }[];
-}
-
-function Checklist({
-  data,
-  settings,
-  editing,
-  onChange,
-  onEnter,
-  onRemove,
-  autoFocus,
-}: BlockProps<ChecklistData, object>) {
-  if (!editing) {
-    return (
-      <ul className="blog-list blog-checklist">
-        {data.items.map((it, i) => (
-          <li key={i} className={it.done ? 'is-done' : undefined}>
-            {/* Presentational, not interactive: a reader ticking a box in an
-                article would change nothing. */}
-            <span className="blog-check" aria-hidden="true">
-              {it.done ? '✓' : ''}
-            </span>
-            <span>{renderRich(it.text)}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <div className="blog-list-edit">
-      <span className="blog-list-marker" aria-hidden="true">
-        ☐
-      </span>
-      <InlineText
-        ariaLabel="Checklist items"
-        placeholder="Task… (prefix a line with x for ticked)"
-        value={data.items.map((i) => (i.done ? `x ${i.text}` : i.text)).join('\n')}
-        autoFocus={autoFocus}
-        enterMakesNewBlock={false}
-        onChange={(v) =>
-          onChange?.({
-            data: {
-              items: v.split('\n').map((line) => {
-                const done = /^x\s/i.test(line);
-                return { text: done ? line.slice(2) : line, done };
-              }),
-            },
-            settings,
-          })
-        }
-        onEnter={onEnter}
-        onBackspaceEmpty={onRemove}
-      />
-    </div>
-  );
-}
-
-registerBlock<ChecklistData, object>({
+registerBlock<ListData, object>({
   meta: {
     type: 'checklist',
     label: 'Checklist',
-    description: 'A to-do list with ticked and unticked items.',
+    description: 'A to-do list you can tick while writing.',
     category: 'Basic',
     icon: 'HiOutlineCheckCircle',
     keywords: ['todo', 'task', 'tick', 'checkbox', 'list'],
   },
   create: () => ({ data: { items: [{ text: '', done: false }] }, settings: {} }),
-  Block: Checklist,
+  Block: (p: BlockProps<ListData, object>) => <List {...p} kind="check" />,
 });

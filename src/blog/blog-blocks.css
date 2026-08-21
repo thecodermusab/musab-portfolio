@@ -197,3 +197,123 @@ h4.blog-heading {
   font-family: var(--font-ui);
   font-size: var(--text-xs);
 }
+
+/* Article header. The page previously rendered only blocks, so a post opened
+   with no title at all — the h1 the route needs was missing too. */
+.blog-article-header {
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed #444;
+}
+
+.blog-article-title {
+  font-family: var(--font-ui);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.blog-article-desc {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #8c8c8c;
+}
+
+/* Lists while editing: one row, one marker, one field per item. */
+.blog-list-editing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blog-list-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.blog-list-marker {
+  color: var(--text-faint);
+  line-height: 1.75;
+  min-width: 16px;
+  flex: none;
+}
+
+.blog-check-button {
+  margin-top: 5px;
+  cursor: pointer;
+  background: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.blog-check-button:hover {
+  border-color: var(--border-hover);
+}
+
+.blog-check-button.is-done {
+  border-color: var(--accent-green);
+}
+
+.inline-text.is-done {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.blog-list-exit {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-faint);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.blog-list-exit:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.blog-divider-edit {
+  position: relative;
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+}
+
+.blog-divider-hint {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  background: var(--bg-primary);
+  color: var(--text-ghost);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.blog-divider-edit:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 2px;
+}
+
+.blog-divider-edit:focus-visible .blog-divider-hint,
+.blog-divider-edit:hover .blog-divider-hint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-check-button,
+  .blog-divider-hint,
+  .blog-list-exit {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { InlineText } from '../InlineText';
 import { renderRich } from '../renderRich';
 import { registerBlock } from '../registry';
@@ -174,22 +175,37 @@ registerBlock<TextData, object>({
 
 /* ---------- Divider ---------- */
 
-function Divider({ editing, onRemove }: BlockProps<object, object>) {
+function Divider({ editing, onEnter, onRemove, autoFocus }: BlockProps<object, object>) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // `autoFocus` is a form-element attribute, so the browser ignores it on a
+  // div. Insert a divider and focus went nowhere: the block was keyboard-ready
+  // but nothing was listening, which read as Enter doing nothing at all.
+  useEffect(() => {
+    if (editing && autoFocus) ref.current?.focus();
+  }, [editing, autoFocus]);
+
   if (!editing) return <hr className="blog-divider" />;
   return (
     <div
       className="blog-divider-edit"
+      ref={ref}
+      // Focusable so the caret has somewhere to land after insertion.
       tabIndex={0}
       role="separator"
-      aria-label="Divider. Press backspace to remove."
+      aria-label="Divider. Press enter to continue writing, backspace to remove."
       onKeyDown={(e) => {
-        if (e.key === 'Backspace') {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          onEnter?.();
+        } else if (e.key === 'Backspace') {
           e.preventDefault();
           onRemove?.();
         }
       }}
     >
       <hr className="blog-divider" />
+      <span className="blog-divider-hint">Press enter to continue writing</span>
     </div>
   );
 }
