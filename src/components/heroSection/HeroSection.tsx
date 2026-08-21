@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { HiOutlineQrCode, HiOutlineEnvelope } from 'react-icons/hi2';
+import {
+  HiOutlineQrCode,
+  HiOutlineEnvelope,
+  HiOutlineMapPin,
+  HiOutlineClock,
+} from 'react-icons/hi2';
 import { useContent } from '../../contexts/ContentContext';
 import { userImages } from '../../data/images';
 import { resolveIcon } from '../../data/iconRegistry';
@@ -26,33 +31,43 @@ function HeroSection() {
 
   return (
     <section className="hero-section container">
-      <div className="hero-avatar-wrap">
-        <img
-          className="hero-avatar"
-          src={showQR ? userImages.profile.qrCode : userImages.profile.avatar}
-          alt={showQR ? `QR code linking to ${profile.name}’s GitHub profile` : profile.name}
-          width={140}
-          height={140}
-        />
-        <Tooltip text={showQR ? 'Show photo' : 'Show QR code'}>
-          <button
-            className="hero-qr-toggle"
-            onClick={() => setShowQR((v) => !v)}
-            aria-label="Toggle QR code"
-            aria-pressed={showQR}
-          >
-            <HiOutlineQrCode />
-          </button>
-        </Tooltip>
-      </div>
+      {/* Avatar and identity sit side by side; the bio runs full width beneath
+          them both. */}
+      <div className="hero-top">
+        <div className="hero-avatar-wrap">
+          <img
+            className="hero-avatar"
+            src={showQR ? userImages.profile.qrCode : userImages.profile.avatar}
+            alt={showQR ? `QR code linking to ${profile.name}’s GitHub profile` : profile.name}
+            width={140}
+            height={140}
+          />
+          <Tooltip text={showQR ? 'Show photo' : 'Show QR code'}>
+            <button
+              className="hero-qr-toggle"
+              onClick={() => setShowQR((v) => !v)}
+              aria-label="Toggle QR code"
+              aria-pressed={showQR}
+            >
+              <HiOutlineQrCode />
+            </button>
+          </Tooltip>
+        </div>
 
-      <div className="hero-identity">
-        <h1 className="hero-name">{profile.name}</h1>
-        <p className="hero-handle">{profile.handle}</p>
-        <p className="hero-status">{profile.status.text}</p>
-        <p className="hero-meta">
-          {profile.location} · <span className="hero-clock">{timeString}</span>
-        </p>
+        <div className="hero-identity">
+          <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-handle">{profile.handle}</p>
+          <p className="hero-status">{profile.status.text}</p>
+          <p className="hero-meta">
+            <HiOutlineMapPin aria-hidden="true" />
+            {profile.location}
+            <span className="hero-meta-sep" aria-hidden="true">
+              ·
+            </span>
+            <HiOutlineClock aria-hidden="true" />
+            <span className="hero-clock">{timeString}</span>
+          </p>
+        </div>
       </div>
 
       <ul className="hero-bio">

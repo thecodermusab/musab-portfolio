@@ -23,17 +23,20 @@
   border-color: var(--border-hover);
 }
 
-/* The banner takes a share of the row rather than a fixed 300px, so the card
-   keeps the same proportions from 700px up to the container's full width. */
+/* 302x172 exactly, as specified by the owner. Fixed rather than proportional so
+   a real screenshot at those dimensions renders 1:1 with no resampling. */
 .project-banner-wrap {
   position: relative;
-  flex: 0 0 44%;
-  min-width: 0;
+  flex: 0 0 302px;
+  max-width: 100%;
 }
 
 .project-banner {
   display: block;
-  width: 100%;
+  width: 302px;
+  max-width: 100%;
+  height: 172px;
+  object-fit: cover;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
 }
@@ -45,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 300 / 158;
+  aspect-ratio: 302 / 172;
   background: var(--bg-skeleton);
   border: 1px dashed var(--border-default);
   color: var(--text-dim);

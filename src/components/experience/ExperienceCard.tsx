@@ -63,16 +63,6 @@ function ExperienceCard({
           })}
         </div>
         <p className="experience-role">{role}</p>
-        <div
-          className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}
-          inert={!isExpanded}
-        >
-          <ul className="experience-desc">
-            {description.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       {/* Dates and the disclosure share one control on the right of the row.
@@ -88,6 +78,20 @@ function ExperienceCard({
         <span className="experience-dates">{dates}</span>
         <HiChevronDown aria-hidden="true" className={isExpanded ? 'experience-chevron-open' : ''} />
       </button>
+
+      {/* A direct child of the card, not of .experience-body — `grid-area: desc`
+          only applies to the grid's own children, and nesting it inside the body
+          pinned it to the body column instead of starting under the logo. */}
+      <div
+        className={`experience-desc-wrap${isExpanded ? ' experience-desc-open' : ''}`}
+        inert={!isExpanded}
+      >
+        <ul className="experience-desc">
+          {description.map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

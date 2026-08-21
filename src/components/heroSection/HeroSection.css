@@ -5,9 +5,21 @@
   gap: var(--space-10);
 }
 
+/* Avatar beside the identity block, bio full-width beneath both. */
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.hero-identity {
+  min-width: 0;
+}
+
 .hero-avatar-wrap {
   position: relative;
   width: 140px;
+  flex: none;
 }
 
 .hero-avatar {
@@ -22,8 +34,8 @@
    the wrapper itself so the button lands on the avatar's corner. */
 .hero-avatar-wrap > .tooltip-wrapper {
   position: absolute;
-  bottom: -10px;
-  right: -10px;
+  top: var(--space-4);
+  right: var(--space-4);
   z-index: 2;
 }
 
@@ -46,9 +58,10 @@
 
 .hero-name {
   font-family: var(--font-ui);
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
   font-weight: 700;
   color: var(--text-primary);
+  margin: 0;
 }
 
 .hero-handle {
@@ -65,10 +78,23 @@
 }
 
 .hero-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
   font-family: var(--font-mono-alt);
   font-size: var(--text-sm);
   color: var(--text-muted);
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.hero-meta svg {
+  flex: none;
+  font-size: 1.05em;
+}
+
+.hero-meta-sep {
+  margin-inline: var(--space-2);
 }
 
 .hero-bio {
@@ -166,5 +192,19 @@
 @media (max-width: 400px) {
   .hero-section {
     padding-top: var(--space-16);
+  }
+}
+
+/* The avatar and identity stop fitting side by side once the name has to wrap
+   inside what is left of a 700px container. Stack them instead. */
+@media (max-width: 520px) {
+  .hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .hero-name {
+    font-size: var(--text-2xl);
   }
 }
