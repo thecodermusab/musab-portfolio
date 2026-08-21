@@ -6,6 +6,8 @@ import { useContent } from '../../contexts/ContentContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { ProfileEditor } from './sections/ProfileEditor';
 import { SocialLinksEditor } from './sections/SocialLinksEditor';
+import { SkillsEditor } from './sections/SkillsEditor';
+import { UsesEditor } from './sections/UsesEditor';
 import './admin.css';
 
 const SECTIONS = [
@@ -66,7 +68,9 @@ function AdminLayout() {
         <h2 className="admin-section-title">{SECTIONS.find((s) => s.key === active)?.label}</h2>
         {active === 'profile' && <ProfileEditor />}
         {active === 'socialLinks' && <SocialLinksEditor />}
-        {active !== 'profile' && active !== 'socialLinks' && (
+        {active === 'skills' && <SkillsEditor />}
+        {active === 'uses' && <UsesEditor />}
+        {(active === 'projects' || active === 'experience') && (
           <p className="admin-placeholder">Editor coming in a later task.</p>
         )}
       </section>

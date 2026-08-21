@@ -261,3 +261,15 @@
   margin: 0;
   min-width: 0;
 }
+
+.admin-subheading {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: var(--space-16) 0 var(--space-8);
+}
+
+.admin-subheading:first-child {
+  margin-top: 0;
+}
