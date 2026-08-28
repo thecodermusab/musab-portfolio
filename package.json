@@ -27,7 +27,7 @@
     "@vercel/analytics": "^1.5.0",
     "firebase": "^12.2.1",
     "katex": "^0.18.4",
-    "mermaid": "^11.17.0",
+    "mermaid": "^11.17.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-github-calendar": "^4.5.10",
